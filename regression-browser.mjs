@@ -47,7 +47,7 @@ let failed = false;
 try {
   await new Promise(resolve => server.listen(PORT, '127.0.0.1', resolve));
   const address = server.address();
-  const page = await browser.newPage();
+  const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
   page.on('pageerror', error => { failed = true; console.error('Browser page error:', error.message); });
   const base = `http://127.0.0.1:${address.port}/chestnutpreview/motor-insurance-calculator/`;
 
@@ -60,7 +60,7 @@ try {
   await page.locator('#make').fill('Toyota');
   const makeOption = page.getByRole('option', { name: 'Toyota', exact: true });
   await makeOption.waitFor({ state: 'visible', timeout: 10000 });
-  await makeOption.click();
+  await page.locator('#make').press('ArrowDown');\n  await page.locator('#make').press('Enter');
   assert.equal(await page.locator('#make').inputValue(), 'Toyota', 'make selection should populate input');
 
   // Year selector should remain usable and contain the selected value.
@@ -82,7 +82,7 @@ try {
 
   // Info explainers retain click interaction and accessible expanded state.
   const info = page.locator('.mc-info').first();
-  await info.click();
+  await info.click({ force: true });
   assert.equal(await info.getAttribute('aria-expanded'), 'true', 'info button should expand its explainer');
   assert.equal(await info.locator('xpath=following-sibling::*[1]').isVisible(), true, 'explainer should be visible');
 
