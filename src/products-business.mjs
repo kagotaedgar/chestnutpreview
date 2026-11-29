@@ -41,7 +41,8 @@ export const business = [
     faqs: [
       ['What insurance does a business in Kenya actually need?', 'It depends on the business, but most employers need work injury cover (WIBA), and most businesses with premises or stock need property cover. Customer-facing businesses usually need public liability. Professional firms should consider professional indemnity. A short risk review is the quickest way to find your list.'],
       ['Can I put everything on one policy?', 'Some insurers offer combined packages for small and medium businesses, which can be convenient. Larger or more specialised risks often need separate covers. The choice depends on what is available from insurers for your type of business.'],
-      ['I already have insurance. Is a review still useful?', 'Yes. A review compares what you have with what you own and what your contracts require. It looks for gaps, overlaps and values that have gone out of date, ahead of renewal.']
+      ['I already have insurance. Is a review still useful?', 'Yes. A review compares what you have with what you own and what your contracts require. It looks for gaps, overlaps and values that have gone out of date, ahead of renewal.'],
+      ['What should I prepare for a business insurance review?', 'Prepare a list of assets and replacement values, employee and payroll details, business activities, contracts or tender requirements, existing policies, renewal dates and recent claims. The review can then focus on actual exposures rather than guesswork.']
     ],
     related: ['/sme-insurance-kenya/', '/wiba-insurance-kenya/', '/public-liability-insurance-kenya/', '/professional-indemnity-insurance-kenya/', '/business-property-insurance/fire/', '/insurance-portfolio-review/', '/insurance-by-industry/', '/machinery-breakdown-insurance-kenya/', '/project-bonds-insurance-kenya/', '/corporate-liability-insurance/', '/employee-benefits-insurance/', '/political-violence-terrorism-insurance-kenya/', '/event-liability-insurance-kenya/', '/employment-practices-liability-insurance-kenya/', '/key-person-insurance-kenya/',],
     guides: ['/sme-insurance-kenya/checklist/', '/business-insurance-kenya/renewal-checklist/']
@@ -76,7 +77,8 @@ export const business = [
     info: ['Business type and trading address', 'Estimated stock and equipment values', 'Number of employees and rough annual payroll', 'Security arrangements (alarm, guards, shutters)', 'Existing cover and renewal date, if any'],
     faqs: [
       ['Is SME insurance a single product?', 'Some insurers offer combined SME packages, while other covers may be arranged separately. We assess the business and recommend a combination based on its risks and what insurers offer.'],
-      ['I run a one-person business. Do I still need cover?', 'If you hold stock, serve customers, or work from premises, some cover is usually sensible. If you employ anyone, work injury cover is generally a legal duty. We can help you separate what is required from what is advisable.']
+      ['I run a one-person business. Do I still need cover?', 'If you hold stock, serve customers, or work from premises, some cover is usually sensible. If you employ anyone, work injury cover is generally a legal duty. We can help you separate what is required from what is advisable.'],
+      ['Can I get insurance for a small shop or salon?', 'Yes, depending on the insurer and the risk. We can review your stock, equipment, premises, customer exposure, staff and money-handling arrangements and help identify options to discuss.']
     ],
     related: ['/business-insurance-kenya/', '/business-property-insurance/fire/', '/public-liability-insurance-kenya/', '/wiba-insurance-kenya/',],
     guides: ['/sme-insurance-kenya/checklist/']
@@ -111,7 +113,8 @@ export const business = [
     faqs: [
       ['Is WIBA compulsory in Kenya?', 'The Work Injury Benefits Act places the obligation to compensate on the employer and requires employers to insure that liability. Details and enforcement are set by the law and the relevant authority, so confirm your specific position with an advisor.'],
       ['What is the difference between WIBA and group personal accident?', 'WIBA is built around the statutory compensation framework for work injury. Group personal accident is a contractual benefit that can respond to accidents more broadly, depending on the wording. Many employers use WIBA as the foundation and add other benefits.'],
-      ['Does WIBA cover a staff member hurt outside work?', 'Generally no. WIBA relates to injury or disease arising out of and in the course of employment.']
+      ['Does WIBA cover a staff member hurt outside work?', 'Generally no. WIBA relates to injury or disease arising out of and in the course of employment.'],
+      ['What information is needed to arrange WIBA?', 'Prepare employee numbers, payroll totals, job descriptions or categories, work locations and details of any hazardous or field duties. Accurate workforce information helps the insurer assess the risk.']
     ],
     guides: ['/wiba-insurance-kenya/guide/'],
     related: ['/employers-liability-insurance-kenya/', '/group-life-insurance-kenya/', '/sme-insurance-kenya/', '/medical-insurance-kenya/group/'],
@@ -201,7 +204,8 @@ export const business = [
     faqs: [
       ['What does claims-made mean?', 'The policy responds to claims first made against you during the policy period, subject to its retroactive date. If you cancel or move cover, ask about run-off or retroactive continuity.'],
       ['Is PI mandatory for my profession?', 'Some professions, regulators or contracts require it, others do not. We can help you check what applies, and you should also confirm with your professional body.'],
-      ['Can one policy cover a whole firm?', 'Often yes. A firm policy can cover the practice and its professionals. The structure depends on the insurer and the size of the firm.']
+      ['Can one policy cover a whole firm?', 'Often yes. A firm policy can cover the practice and its professionals. The structure depends on the insurer and the size of the firm.'],
+      ['What should I disclose when arranging PI?', 'Describe the professional services you actually provide, client types, contracts, turnover, qualifications, subcontracting arrangements, previous claims and any circumstances you already know could lead to a claim. Claims-made cover can have important continuity and reporting conditions.']
     ],
     related: ['/public-liability-insurance-kenya/', '/directors-officers-insurance-kenya/', '/cyber-insurance-kenya/', '/business-insurance-kenya/', '/employment-practices-liability-insurance-kenya/', '/event-liability-insurance-kenya/', '/project-bonds-insurance-kenya/'],
     guides: ['/professional-indemnity-insurance-kenya/guide/', '/insurance-guides/public-liability-vs-professional-indemnity/']
