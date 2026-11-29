@@ -78,3 +78,8 @@ Both initial content additions are now in the repository. The build, site checks
 ## Third implementation
 
 A hotel business interruption recovery-period guide has been added at `/insurance-for-hotels-kenya/business-interruption-guide/` and linked from the hospitality industry page. It explains scenario-based restoration timelines, seasonality, the indemnity period, continuing costs, financial information to prepare and policy caveats. The guide deliberately avoids promising compensation for all revenue loss or all closures.
+
+
+## Workflow note
+
+The three implementation commits in this batch were followed by a final roadmap update so the latest repository state receives a fresh CI/deployment run. Earlier runs were cancelled by the workflow's concurrency setting; the final run is the acceptance check for the batch.
