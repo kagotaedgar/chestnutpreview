@@ -6,6 +6,7 @@ import { business } from './src/products-business.mjs';
 import { personal, financial } from './src/products-personal.mjs';
 import { guides } from './src/guides.mjs';
 import { industries } from './src/industries.mjs';
+import { specialBusiness } from './src/special-business.mjs';
 import { legacy } from './src/redirects.mjs';
 import {
   esc, abs, registry, layout, crumbTrail, crumbsHtml, crumbsSchema, faqHtml, faqSchema, ul, indexList,
@@ -149,7 +150,7 @@ services.push(
 services.forEach((s) => add(s.path, s.label, '/insurance-advisory-services/', blurbOf(s.lead)));
 
 const personalHub = new Set(personal.filter((p) => p.parent === '/personal-insurance/' || p.path.startsWith('/motor') || p.path.startsWith('/medical') || p.path.startsWith('/travel')).map((p) => p.path));
-const allProducts = [...business, ...personal, ...financial];
+const allProducts = [...business, ...personal, ...financial, ...specialBusiness];
 allProducts.forEach((p) => add(p.path, p.label, p.parent, blurbOf(p.lead)));
 industries.forEach((p) => add(p.path, p.label, p.parent, blurbOf(p.lead)));
 guides.forEach((g) => add(g.path, g.h1.replace(/^./, (c) => c.toUpperCase()), g.parent));
