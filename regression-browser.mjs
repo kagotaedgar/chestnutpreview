@@ -111,6 +111,10 @@ try {
   assert.equal(await mobileMenu.isVisible(), false, 'Escape should close mobile menu');
   assert.equal(await menuButton.getAttribute('aria-expanded'), 'false', 'mobile menu expanded state should reset');
   assert.equal(await page.evaluate(() => document.activeElement.classList.contains('menu-btn')), true, 'focus should return to menu button after Escape');
+  // Use the full site header for destination coverage (the calculator intentionally has a reduced menu).
+  await page.goto(siteBase + '/', { waitUntil: 'domcontentloaded' });
+  await page.setViewportSize({ width: 390, height: 844 });
+
   // Test each mobile navigation destination and verify the menu closes after selection.
   const expectedMobileRoutes = ['/', '/insurance-solutions/', '/business-insurance-kenya/', '/insurance-advisory-services/', '/insurance-guides/', '/contact-us/'];
   const navLinks = mobileMenu.locator('a');
