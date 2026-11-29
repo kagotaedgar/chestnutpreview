@@ -118,7 +118,7 @@ services.push(
     need: ['Current programme or draft requirements', 'Procurement timeline and evaluation criteria', 'Asset, payroll, turnover or exposure information relevant to the covers'],
     steps: [['Define','Clarify the organisation’s risk and insurance requirements.'],['Request','Seek quotations from suitable insurers where instructed.'],['Compare','Prepare a structured comparison of terms and pricing.'],['Decide','Support your team with questions and next steps.']],
     limits: ['Insurer participation and quotation availability are not guaranteed.', 'Procurement rules and the organisation’s internal approvals remain the client’s responsibility.'],
-    faqs: [['Can you help us compare quotations we already have?','Yes. We can review the quotations and compare the coverage, terms, exclusions, limits and excesses—not just price.']]
+    faqs: [['Can you help us compare quotations we already have?','Yes. We can review the quotations and compare the coverage, terms, exclusions, limits and excesses, not just price.']]
   },
   {
     path: '/insurance-programme-management/', label: 'Insurance Programme Management', kind: 'generic',
