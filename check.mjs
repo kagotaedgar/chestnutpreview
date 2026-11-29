@@ -10,7 +10,7 @@ const exists = (u) => { let clean = u.split('#')[0].split('?')[0]; if (clean.sta
   if (/\.[a-z0-9]+$/i.test(clean)) return fs.existsSync(path.join(DIST, clean));
   return fs.existsSync(path.join(DIST, clean, 'index.html')); };
 const errs = [], titles = new Map(), descs = new Map();
-const imageAudit = { total: 0, missingDimensions: 0, missingLoading: 0, emptyAlt: 0 };
+const imageAudit = { total: 0, missingDimensions: 0, missingLoading: 0, missingAlt: 0, emptyAlt: 0, informativeAlt: 0 };
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8'), url = toUrl(f);
   const m = (re) => (html.match(re) || [])[1];
@@ -31,7 +31,10 @@ for (const f of files) {
     imageAudit.total++;
     if (!/\bwidth=/.test(tag) || !/\bheight=/.test(tag)) imageAudit.missingDimensions++;
     if (!/\bloading=/.test(tag)) imageAudit.missingLoading++;
-    if (!/\balt="[^"]+"/.test(tag)) { imageAudit.emptyAlt++; errs.push(`${url}: img without alt`); }
+    const altMatch = tag.match(/\balt="([^"]*)"/);
+    if (!altMatch) { imageAudit.missingAlt++; errs.push(`${url}: img missing alt attribute`); }
+    else if (altMatch[1] === '') imageAudit.emptyAlt++;
+    else imageAudit.informativeAlt++;
   }
   if (/[\u2014\u2013]/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) errs.push(`${url}: contains a long dash`);
   for (const [, j] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(j); } catch { errs.push(`${url}: invalid JSON-LD`); } }
@@ -43,5 +46,5 @@ for (const line of fs.readFileSync(path.join(DIST, '_redirects'), 'utf8').split(
 const linked = new Set(); for (const f of files) for (const [, h] of fs.readFileSync(f, 'utf8').matchAll(/href="(\/[^"#?]*)"/g)) linked.add(h.startsWith(basePrefix + '/') ? h.slice(basePrefix.length) : h);
 for (const f of files) { const u = toUrl(f); if (u !== '/' && !u.endsWith('404.html') && !linked.has(u)) errs.push(`orphan page (no internal links): ${u}`); }
 console.log(`Checked ${files.length} pages.`);
-console.log(`Image audit: ${imageAudit.total} images; ${imageAudit.missingDimensions} missing width/height; ${imageAudit.missingLoading} missing loading attribute; ${imageAudit.emptyAlt} missing/empty alt.`);
+console.log(`Image audit: ${imageAudit.total} images; ${imageAudit.missingDimensions} missing width/height; ${imageAudit.missingLoading} missing loading attribute; ${imageAudit.missingAlt} missing alt attribute; ${imageAudit.emptyAlt} decorative empty alt; ${imageAudit.informativeAlt} informative alt.`);
 if (errs.length) { console.log(errs.join('\n')); process.exit(1); } else console.log('All checks passed.');
