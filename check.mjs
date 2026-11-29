@@ -34,7 +34,7 @@ const sm = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
 for (const [, loc] of sm.matchAll(/<loc>(.*?)<\/loc>/g)) { const p = loc.replace(/^https?:\/\/[^/]+/, ''); if (!exists(p)) errs.push(`sitemap: ${p} not built`); }
 for (const line of fs.readFileSync(path.join(DIST, '_redirects'), 'utf8').split('\n').filter(Boolean)) { const [, to] = line.split(' '); if (!exists(to)) errs.push(`redirect target missing: ${line}`); if (to === '/') errs.push(`redirect to homepage: ${line}`); }
 // every indexable page should be linked from somewhere
-const linked = new Set(); for (const f of files) for (const [, h] of fs.readFileSync(f, 'utf8').matchAll(/href="(\/[^"#?]*)"/g)) linked.add(h);
+const linked = new Set(); for (const f of files) for (const [, h] of fs.readFileSync(f, 'utf8').matchAll(/href="(\/[^"#?]*)"/g)) linked.add(h.startsWith(basePrefix + '/') ? h.slice(basePrefix.length) : h);
 for (const f of files) { const u = toUrl(f); if (u !== '/' && !u.endsWith('404.html') && !linked.has(u)) errs.push(`orphan page (no internal links): ${u}`); }
 console.log(`Checked ${files.length} pages.`);
 if (errs.length) { console.log(errs.join('\n')); process.exit(1); } else console.log('All checks passed.');
