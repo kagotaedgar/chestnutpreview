@@ -175,11 +175,11 @@ function industryPages() {
 <h2>Risks to consider</h2>${p.risks.map(([h,t])=>`<div class="risk"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}
 <h2>Insurance covers to discuss</h2>${ul(p.covers)}
 <h2>What to have ready</h2>${ul(p.info)}
-<h2>How Chestnut can help</h2><p>We can review your activities, property, people, contracts and existing insurance, then help you request and compare suitable options. The appropriate cover depends on the details of your risk and insurer underwriting.</p>
+<h2>How Chestnut can help</h2><p>We can review your activities, property, people, contracts and existing insurance, then help you request and compare suitable options. The appropriate cover depends on the details of your risk and insurer underwriting.</p>${p.faqs?.length ? `<h2>Frequently asked questions</h2>${faqHtml(p.faqs)}` : ""}
 <p class="callout callout-teal"><strong>Important:</strong> The appropriate cover depends on your activities, policy terms, insurer underwriting and availability. This page is general information, not a guarantee that any particular risk is covered.</p>
 </article><aside class="aside"><div class="aside-box"><h2>Related insurance</h2>${indexList(p.related)}</div><div class="aside-box"><h2>Start a conversation</h2><p>Tell us about your operations and what you need to protect.</p><a class="btn btn-primary" href="/get-a-quote/?cover=${encodeURIComponent(p.path)}">Request a quote</a></div></aside></div></div></section>
 ${ctaBand('Let us review your business risks.', 'Share your business details and we will help you identify the insurance options to discuss.')}`;
-    emit(p.path, layout({ path:p.path, title:p.title, desc:p.desc, body, schema:[{ '@type':indexPage?'CollectionPage':'WebPage', '@id':abs(p.path)+'#page', url:abs(p.path), name:p.title, description:p.desc, isPartOf:{'@id':abs('/#website')} }, crumbsSchema(trail)] }));
+    emit(p.path, layout({ path:p.path, title:p.title, desc:p.desc, body, schema:[{ '@type':indexPage?'CollectionPage':'WebPage', '@id':abs(p.path)+'#page', url:abs(p.path), name:p.title, description:p.desc, isPartOf:{'@id':abs('/#website')} }, crumbsSchema(trail), faqSchema(p.faqs)] }));
   }
 }
 industryPages();
