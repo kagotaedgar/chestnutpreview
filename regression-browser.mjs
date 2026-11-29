@@ -1,0 +1,98 @@
+/**
+ * Phase 1 browser regression smoke tests for Chestnut's motor calculator.
+ * Run after build.mjs and github-preview.mjs with Playwright/Chromium installed.
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { chromium } from 'playwright';
+
+const DIST = path.resolve('dist');
+const PORT = 0;
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+};
+
+const server = http.createServer((req, res) => {
+  try {
+    let urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    urlPath = urlPath.replace(/^\/chestnutpreview(?=\/|$)/, '') || '/';
+    let target = path.resolve(DIST, '.' + urlPath);
+    if (!target.startsWith(DIST + path.sep) && target !== DIST) {
+      res.writeHead(403).end('Forbidden');
+      return;
+    }
+    if (fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
+    if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
+      res.writeHead(404).end('Not found');
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(target)] || 'application/octet-stream' });
+    fs.createReadStream(target).pipe(res);
+  } catch {
+    res.writeHead(400).end('Bad request');
+  }
+});
+
+const browser = await chromium.launch({ headless: true });
+let failed = false;
+try {
+  await new Promise(resolve => server.listen(PORT, '127.0.0.1', resolve));
+  const address = server.address();
+  const page = await browser.newPage();
+  page.on('pageerror', error => { failed = true; console.error('Browser page error:', error.message); });
+  const base = `http://127.0.0.1:${address.port}/chestnutpreview/motor-insurance-calculator/`;
+
+  await page.goto(base, { waitUntil: 'networkidle' });
+  assert.equal(await page.locator('#mc-form').count(), 1, 'calculator form should load');
+  assert.ok(await page.locator('#year option').count() > 40, 'year selector should be populated');
+  assert.ok(await page.locator('#make').getAttribute('role') === 'combobox', 'make field should retain accessible combobox role');
+
+  // Vehicle make search/selection: verifies the catalogue fetch and custom dropdown.
+  await page.locator('#make').fill('Toyota');
+  const makeOption = page.getByRole('option', { name: 'Toyota', exact: true });
+  await makeOption.waitFor({ state: 'visible', timeout: 10000 });
+  await makeOption.click();
+  assert.equal(await page.locator('#make').inputValue(), 'Toyota', 'make selection should populate input');
+
+  // Year selector should remain usable and contain the selected value.
+  await page.locator('#year').selectOption('2018');
+  assert.equal(await page.locator('#year').inputValue(), '2018', 'year selector should accept a year');
+
+  // Comprehensive calculation must return insurer estimates.
+  await page.locator('#si').fill('2500000');
+  await page.locator('.mc-submit').click();
+  await page.locator('.mc-results .mc-q').first().waitFor({ state: 'visible', timeout: 10000 });
+  assert.ok(await page.locator('.mc-results .mc-q').count() > 0, 'calculation should produce insurer results');
+  assert.match(await page.locator('#mc-results').innerText(), /KES/i, 'results should display KES premiums');
+
+  // Cover switching must still hide/show the correct controls.
+  await page.locator('input[name="cover"][value="tp"]').check();
+  assert.equal(await page.locator('#value-field').isHidden(), true, 'value field should hide for Third Party');
+  await page.locator('input[name="cover"][value="comp"]').check();
+  assert.equal(await page.locator('#value-field').isVisible(), true, 'value field should return for Comprehensive');
+
+  // Info explainers retain click interaction and accessible expanded state.
+  const info = page.locator('.mc-info').first();
+  await info.click();
+  assert.equal(await info.getAttribute('aria-expanded'), 'true', 'info button should expand its explainer');
+  assert.ok(await info.nextElementSibling?.isVisible?.(), 'explainer should be visible'); // optional DOM API check
+
+  assert.equal(failed, false, 'no uncaught browser errors should occur');
+  console.log('PASS: calculator load, vehicle make search, year selection, comprehensive calculation, cover toggling, and info explainer.');
+} catch (error) {
+  failed = true;
+  console.error(error);
+} finally {
+  await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}
+if (failed) process.exit(1);
