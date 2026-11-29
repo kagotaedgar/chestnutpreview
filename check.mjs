@@ -29,8 +29,8 @@ for (const f of files) {
   for (const [, id] of html.matchAll(/aria-controls="([^"]+)"/g)) if (!html.includes(`id="${id}"`)) errs.push(`${url}: aria-controls target missing ${id}`);
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
     imageAudit.total++;
-    if (!/\bwidth=/.test(tag) || !/\bheight=/.test(tag)) imageAudit.missingDimensions++;
-    if (!/\bloading=/.test(tag)) imageAudit.missingLoading++;
+    if (!/\bwidth=/.test(tag) || !/\bheight=/.test(tag)) { imageAudit.missingDimensions++; errs.push(`${url}: img missing width/height dimensions`); }
+    if (!/\bloading=/.test(tag)) { imageAudit.missingLoading++; errs.push(`${url}: img missing loading attribute`); }
     const altMatch = tag.match(/\balt="([^"]*)"/);
     if (!altMatch) { imageAudit.missingAlt++; errs.push(`${url}: img missing alt attribute`); }
     else if (altMatch[1] === '') imageAudit.emptyAlt++;
