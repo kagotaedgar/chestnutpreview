@@ -15,7 +15,7 @@ export const industries = [
   },
   {
     path:'/insurance-for-airbnb-kenya/', parent:'/insurance-by-industry/', label:'Airbnb & Short-Stay Accommodation',
-    title:'Airbnb and Short-Stay Insurance Kenya | Chestnut Insurance Agency',
+    title:'Airbnb & Short-Stay Insurance Kenya | Chestnut',
     h1:'Insurance for Airbnb and Short-Stay Hosts in Kenya',
     desc:'Insurance considerations for Airbnb hosts and short-stay accommodation owners in Kenya, including property, guest liability, contents and interruption.',
     lead:'Short-stay accommodation is not always the same risk as an owner-occupied home. Frequent guests, furnished units, cleaning staff, shared facilities and platform bookings can affect how insurers view the property. Disclose how the premises are used and confirm that the policy responds to short-stay activity.',
@@ -32,7 +32,7 @@ export const industries = [
   },
   {
     path:'/insurance-for-hotels-kenya/', parent:'/insurance-by-industry/', label:'Hotels & Hospitality',
-    title:'Hotel and Hospitality Insurance Kenya | Chestnut Insurance Agency',
+    title:'Hotel & Hospitality Insurance Kenya | Chestnut',
     h1:'Insurance for Hotels and Hospitality Businesses in Kenya',
     desc:'Insurance solutions for hotels, lodges, restaurants and hospitality businesses in Kenya, including property, liability, employees and business interruption.',
     lead:'Hospitality businesses operate around guests, property, food, employees, equipment and changing occupancy. A suitable insurance programme should reflect the actual premises, services, assets and contractual responsibilities, not just a generic business package.',
@@ -49,7 +49,7 @@ export const industries = [
   },
   {
     path:'/insurance-for-schools-kenya/', parent:'/insurance-by-industry/', label:'Schools & Colleges',
-    title:'School Insurance Kenya | Insurance for Schools and Colleges | Chestnut',
+    title:'School Insurance Kenya | Schools & Colleges | Chestnut',
     h1:'Insurance for Schools and Colleges in Kenya',
     desc:'Insurance considerations for schools, colleges and education institutions in Kenya, including property, students, employees, vehicles and liability.',
     lead:'Schools and colleges combine buildings, learners, staff, transport, laboratories, sports, boarding facilities and events. Insurance should reflect the institution’s facilities, activities and responsibilities, with cover reviewed against actual operations.',
