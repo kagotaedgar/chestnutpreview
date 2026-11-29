@@ -194,7 +194,7 @@ ${ga}
 <header class="site-header"><div class="wrap">
   <div class="nav-bar">
     <a class="brand" href="/" aria-label="${esc(site.name)} home">
-      <img class="brand-logo" src="/images/chestnut-logo-correct.png" alt="Chestnut Insurance Agency">
+      <img class="brand-logo" src="/images/chestnut-logo-correct.png" alt="Chestnut Insurance Agency" width="400" height="120" decoding="async">
     </a>
     <nav aria-label="Primary"><ul class="nav-list">${navHtml}</ul></nav>
     <a class="btn btn-primary nav-cta" href="/get-a-quote/">Get a quote</a>
