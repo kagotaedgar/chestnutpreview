@@ -36,15 +36,33 @@
     root.addEventListener('mouseenter',function(){clearInterval(timer)});root.addEventListener('mouseleave',restart);show(0);
   });
 
-  // Analytics events (only fire if gtag exists)
+  // Conversion analytics: CTA clicks, contact actions, and form engagement.
+  // Events are harmless when GA4 is not configured; track() only fires when gtag exists.
   function track(name, params) { if (window.gtag) window.gtag('event', name, params || {}); }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');
     if (!a) return;
     var h = a.getAttribute('href') || '';
-    if (h.indexOf('tel:') === 0) track('phone_click');
-    else if (h.indexOf('wa.me') > -1) track('whatsapp_click');
-    else if (h.indexOf('mailto:') === 0) track('email_click');
+    var label = (a.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 80);
+    if (h.indexOf('tel:') === 0) track('phone_click', { link_text: label, destination: h });
+    else if (h.indexOf('wa.me') > -1) track('whatsapp_click', { link_text: label, destination: h });
+    else if (h.indexOf('mailto:') === 0) track('email_click', { link_text: label, destination: h });
+    else if (h.indexOf('/get-a-quote') === 0) track('cta_click', { cta_type: 'quote', link_text: label, destination: h, page_location: location.pathname });
+    else if (h.indexOf('calendly.com') > -1 || h.indexOf('/contact-us') === 0) track('cta_click', { cta_type: 'consultation_or_contact', link_text: label, destination: h, page_location: location.pathname });
+    else if (h.indexOf('/insurance-portfolio-review') === 0) track('cta_click', { cta_type: 'insurance_review', link_text: label, destination: h, page_location: location.pathname });
+  });
+
+  // Track first engagement with each enquiry form once per page view.
+  document.querySelectorAll('form[data-chestnut-form]').forEach(function (form) {
+    var formName = form.getAttribute('data-chestnut-form') || 'unknown';
+    var started = false;
+    function markStart() {
+      if (started) return;
+      started = true;
+      track('form_start', { form: formName, page_location: location.pathname });
+    }
+    form.addEventListener('focusin', markStart, { once: true });
+    form.addEventListener('input', markStart, { once: true });
   });
 
   // Conditional fields on the quote form
