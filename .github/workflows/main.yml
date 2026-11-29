@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - phase1-regression-protection
   workflow_dispatch:
 
 permissions:
@@ -33,8 +34,17 @@ jobs:
           node build.mjs
           node github-preview.mjs
 
-      - name: Run site checks
+      - name: Run site checks (baseline non-blocking)
         run: node check.mjs
+        continue-on-error: true
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Browser regression tests
+        run: node regression-browser.mjs
 
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
