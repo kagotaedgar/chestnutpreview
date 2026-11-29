@@ -45,6 +45,26 @@ export const guides = [
   },
 
   {
+    path: '/insurance-for-hotels-kenya/business-interruption-guide/',
+    parent: '/insurance-for-hotels-kenya/',
+    category: 'Hospitality',
+    title: 'Hotel Business Interruption Insurance Kenya | Recovery Period Guide',
+    h1: 'Hotel business interruption: how to estimate your recovery period',
+    desc: 'How Kenyan hotels can estimate business interruption recovery time, review indemnity periods, seasonality, fixed costs and policy conditions.',
+    answer: 'The recovery period should reflect the time a hotel may realistically need to recover after a covered property loss—not simply the number of days required to repair visible damage. Consider approvals, equipment replacement, rebuilding, reopening, occupancy recovery, seasonal demand, fixed costs and the policy’s indemnity-period definition. The actual response depends on the insured event, policy wording, limits and conditions.',
+    sections: [
+      { h: '1. Start with the damage scenario', p: ['Estimate likely disruption for scenarios such as a kitchen fire, damage to guest rooms, a major water loss or essential equipment damage. Partial closure may affect only some rooms or facilities, while a larger event could prevent the entire property from operating.'] },
+      { h: '2. Build a restoration timeline', ul: ['Emergency response, clean-up and loss assessment', 'Specialist inspections and approvals', 'Procurement of replacement materials', 'Repair or rebuilding work and contractor availability', 'Replacement or installation of specialist equipment', 'Testing, staff preparation and reopening', 'Gradual return to normal occupancy and revenue levels'] },
+      { h: '3. Account for seasonality', p: ['Revenue may vary by month, holiday period, events, destination demand and booking patterns. Prepare monthly revenue and occupancy information and discuss how the policy calculation treats seasonal variation.'] },
+      { h: '4. Understand the indemnity period', p: ['The indemnity period is policy-defined and is not necessarily the same as physical repair time. Check the wording, start point, selected period, waiting period, limits and basis of settlement.'] },
+      { h: '5. Identify continuing costs and dependencies', ul: ['Payroll and essential staffing', 'Rent, loan or other contractual obligations', 'Utilities, security and maintenance costs', 'Suppliers, booking channels and service dependencies', 'Temporary facilities or operating arrangements where feasible', 'Restoration costs, subject to policy terms'] },
+      { h: '6. Prepare financial information', ul: ['Monthly revenue, occupancy and room-rate history', 'Restaurant, events, spa or ancillary revenue where applicable', 'Budgets and forecasts', 'Payroll and continuing-cost information', 'Existing policy schedules and business interruption wording', 'Realistic repair, replacement and reopening milestones'] },
+      { h: '7. Questions to ask before renewal', ul: ['What insured events trigger business interruption cover?', 'How is loss of revenue or gross profit calculated?', 'Is the indemnity period long enough for the realistic recovery timeline?', 'Are there waiting periods, deductibles, sub-limits or special conditions?', 'How are seasonality and dependencies treated?', 'Are declared activities, facilities and revenue streams accurate?', 'What records help support a claim?'] },
+      { h: 'Important policy note', p: ['Business interruption is not a guarantee that all lost revenue or every closure will be compensated. Cover is subject to the insured cause of loss, policy wording, exclusions, conditions, limits, waiting periods and insurer assessment. This guide is general information, not a substitute for reviewing your policy.'] }
+    ],
+    related: ['/insurance-for-hotels-kenya/', '/insurance-for-hotels-kenya/checklist/', '/business-property-insurance/business-interruption/', '/business-property-insurance/', '/public-liability-insurance-kenya/']
+  },
+  {
     path: '/wiba-insurance-kenya/guide/',
     parent: '/wiba-insurance-kenya/',
     category: 'Employers',
