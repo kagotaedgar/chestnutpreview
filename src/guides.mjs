@@ -101,4 +101,57 @@ export const guides = [
     ],
     related: ['/insurance-portfolio-review/', '/business-insurance-kenya/', '/business-property-insurance/fire/']
   }
+  ,
+  {
+    path:'/medical-insurance-kenya/guides/',
+    parent:'/medical-insurance-kenya/',
+    category:'Individuals and families',
+    title:'How to Choose Medical Insurance in Kenya | Chestnut Guide',
+    h1:'How to choose medical insurance in Kenya',
+    desc:'Compare medical insurance in Kenya by hospital network, limits, waiting periods, exclusions, pre-existing conditions and out-of-pocket costs.',
+    answer:'The best medical insurance for you depends on who needs cover, the hospitals you use, your budget and the policy limits. Compare the benefits and exclusions, not just the premium. A cheaper policy can have a smaller network, lower limits or more restrictions.',
+    sections:[
+      {h:'Start with who needs cover',p:['Individual, family, employer and group medical plans can be structured differently. List the people to be covered, their ages and any specific needs before comparing options.']},
+      {h:'Check hospital access',ul:['Confirm hospitals and clinics you actually use are in the provider network','Understand whether treatment is cashless, reimbursement-based or both','Check referral requirements and how emergencies are handled']},
+      {h:'Compare limits and benefits',ul:['Overall annual limit and sub-limits','Inpatient and outpatient benefits','Maternity, dental, optical and specialist treatment, if included','Chronic and pre-existing conditions provisions','Emergency treatment and evacuation, where relevant']},
+      {h:'Understand waiting periods and exclusions',p:['Waiting periods may apply to specific benefits. Pre-existing conditions, chronic conditions, maternity, dental, optical and other services can be treated differently. Read the schedule and wording and ask the insurer to explain restrictions relevant to your situation.']},
+      {h:'Look beyond the quoted premium',ul:['Excesses, co-payments and benefit limits','Hospital network and service arrangements','Renewal terms and eligibility rules','Claims and pre-authorisation procedures','Whether benefits match your expected use']},
+      {h:'What to prepare for a comparison',ul:['People to be insured and ages','Preferred hospitals','Existing cover and renewal date','Budget range and priority benefits','Any provider-required medical information']}
+    ],
+    related:['/medical-insurance-kenya/','/medical-insurance-kenya/individual-family/','/medical-insurance-kenya/group/']
+  },
+  {
+    path:'/motor-insurance-kenya/guide/',
+    parent:'/motor-insurance-kenya/',
+    category:'Motor',
+    title:'How to Compare Motor Insurance in Kenya | Chestnut Guide',
+    h1:'How to compare motor insurance in Kenya',
+    desc:'A practical checklist for comparing motor insurance in Kenya: cover type, vehicle value, excess, extensions, claims service and declared use.',
+    answer:'Do not compare motor insurance by premium alone. Check that the cover type, vehicle value, declared use, excesses, extensions and policy conditions are comparable. The lowest quotation may not provide the protection or service you need.',
+    sections:[
+      {h:'Compare like-for-like cover',ul:['Third party only','Third party, fire and theft, where available','Comprehensive cover for insured damage to your own vehicle as well as third-party liability']},
+      {h:'Check the vehicle value and declared use',p:['Confirm the make, model, year, value and use are accurate. Private, commercial, PSV, hire or delivery use can affect eligibility, pricing and policy terms.']},
+      {h:'Review the excess and extensions',ul:['Accidental damage excess and any special excesses','Windscreen and window limits','Towing or roadside assistance','Loss of use or courtesy car benefits, where offered','Other extensions and their limits']},
+      {h:'Ask about claims handling',ul:['How claims are reported','Approved repairers and repair process','Documents required after an accident','How the insurer communicates during the claim']},
+      {h:'Use a comparison checklist',p:['Ask for quotations on the same cover type, vehicle value, use and extensions. Compare the policy wording and schedule. Confirm any benefit limits and exclusions before paying.']}
+    ],
+    related:['/motor-insurance-kenya/','/motor-insurance-kenya/private-car/','/motor-insurance-kenya/commercial-fleet/']
+  },
+  {
+    path:'/employee-benefits/group-life-vs-wiba/',
+    parent:'/employee-benefits-insurance/',
+    category:'Employers',
+    title:'Group Life vs WIBA Insurance in Kenya | Chestnut',
+    h1:'Group life insurance vs WIBA in Kenya',
+    desc:'Understand the difference between WIBA insurance and group life insurance for Kenyan employers, including purpose, benefits and employee eligibility.',
+    answer:'WIBA and group life insurance serve different purposes. WIBA addresses an employer’s statutory liability for work-related injury or disease. Group life is an employee benefit that provides a death benefit under the scheme terms. One does not replace the other.',
+    sections:[
+      {h:'What WIBA does',p:['WIBA insurance is arranged to insure the employer’s liability under the Work Injury Benefits Act for covered work-related injury or occupational disease. The workforce, payroll and job categories should be accurately declared.']},
+      {h:'What group life does',p:['Group life is a benefit arranged for eligible employees under the scheme terms. It generally provides a death benefit, with eligibility, benefit amounts, exclusions and other conditions set by the arrangement.']},
+      {h:'Why employers may arrange both',p:['WIBA addresses the statutory work-injury framework, while group life can form part of an employee benefits package. Employers should review each benefit separately and confirm the scope and conditions.']},
+      {h:'Questions to ask when reviewing staff cover',ul:['Does the WIBA schedule reflect all employees, payroll and work categories?','Who is eligible for group life and what benefit applies?','Are employees and beneficiaries aware of the claims process?','Are policy periods, exclusions and conditions clear?','Do other benefits such as medical or group personal accident have a distinct purpose?']}
+    ],
+    related:['/wiba-insurance-kenya/','/wiba-insurance-kenya/guide/','/group-life-insurance-kenya/','/employee-benefits-insurance/']
+  }
+
 ];
