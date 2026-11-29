@@ -126,6 +126,7 @@ export const personal = [
     factors: ['Number of employees', 'Age and gender profile', 'Benefit design and limits', 'Claims history', 'Dependants covered'],
     info: ['Employee count and demographic summary', 'Current benefits and renewal date', 'Claims experience summary, if available', 'Budget and priorities'],
     faqs: [['How early should we review before renewal?', 'Ideally two to three months. That leaves time to gather claims data and approach insurers.']],
+    guides: ['/medical-insurance-kenya/guides/'],
     related: ['/group-life-insurance-kenya/', '/wiba-insurance-kenya/', '/insurance-portfolio-review/'],
     guides: []
   },
@@ -216,6 +217,7 @@ export const personal = [
     factors: ['Occupation', 'Benefit levels', 'Age', 'Number of people'],
     info: ['Occupation', 'Age and benefit amounts wanted', 'Activities such as motorcycling or sports'],
     faqs: [['How is personal accident different from life insurance?', 'Life insurance pays on death from most causes. Personal accident pays for accidents only, but may include disability. Many people hold both.']],
+    guides: ['/wiba-insurance-kenya/guide/'],
     related: ['/medical-insurance-kenya/', '/group-life-insurance-kenya/', '/home-insurance-kenya/'],
     guides: []
   },
@@ -234,6 +236,7 @@ export const personal = [
     factors: ['Number of employees', 'Salary roll', 'Benefit multiple', 'Age profile'],
     info: ['Employee numbers and salary roll', 'Benefit multiple wanted', 'Existing scheme details'],
     faqs: [['Is group life the same as WIBA?', 'No. Group life pays on death from most causes. WIBA addresses work injury and disease. Employers often have both.']],
+    guides: ['/employee-benefits/group-life-vs-wiba/'],
     related: ['/wiba-insurance-kenya/', '/medical-insurance-kenya/group/', '/personal-accident-insurance-kenya/'],
     guides: ['/wiba-insurance-kenya/guide/']
   }
