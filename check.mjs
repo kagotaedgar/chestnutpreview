@@ -53,6 +53,22 @@ for (const line of fs.readFileSync(path.join(DIST, '_redirects'), 'utf8').split(
 // every indexable page should be linked from somewhere
 const linked = new Set(); for (const f of files) for (const [, h] of fs.readFileSync(f, 'utf8').matchAll(/href="(\/[^"#?]*)"/g)) linked.add(h.startsWith(basePrefix + '/') ? h.slice(basePrefix.length) : h);
 for (const f of files) { const u = toUrl(f); if (u !== '/' && !u.endsWith('404.html') && !linked.has(u)) errs.push(`orphan page (no internal links): ${u}`); }
+// SEO topic-cluster link coverage: key product pages should point to their supporting guides.
+const topicGuideCoverage = {
+  '/wiba-insurance-kenya/': ['/wiba-insurance-kenya/guide/'],
+  '/employers-liability-insurance-kenya/': ['/wiba-insurance-kenya/guide/'],
+  '/group-life-insurance-kenya/': ['/employee-benefits/group-life-vs-wiba/'],
+  '/medical-insurance-kenya/group/': ['/medical-insurance-kenya/guides/'],
+  '/business-property-insurance/business-interruption/': ['/business-insurance-kenya/renewal-checklist/'],
+  '/business-property-insurance/burglary/': ['/business-insurance-kenya/renewal-checklist/'],
+  '/personal-accident-insurance-kenya/': ['/wiba-insurance-kenya/guide/']
+};
+for (const [page, guidePaths] of Object.entries(topicGuideCoverage)) {
+  const file = path.join(DIST, page, 'index.html');
+  if (!fs.existsSync(file)) { errs.push(`topic-cluster page missing: ${page}`); continue; }
+  const html = fs.readFileSync(file, 'utf8');
+  for (const guide of guidePaths) if (!html.includes(`href="${guide}"`)) errs.push(`topic-cluster guide link missing from ${page}: ${guide}`);
+}
 console.log(`Checked ${files.length} pages.`);
 console.log(`Image audit: ${imageAudit.total} images; ${imageAudit.missingDimensions} missing width/height; ${imageAudit.missingLoading} missing loading attribute (optimization review); ${imageAudit.missingAltAttribute} missing alt attribute; ${imageAudit.emptyAlt} decorative empty alt; ${imageAudit.informativeAlt} informative alt.`);
 if (seoWarnings.length) { console.log(`SEO recommendations: ${seoWarnings.length}`); console.log(seoWarnings.slice(0, 40).join('\n')); if (seoWarnings.length > 40) console.log(`... ${seoWarnings.length - 40} more warnings`); }
