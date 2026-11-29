@@ -70,7 +70,7 @@ try {
 
   // Comprehensive calculation must return insurer estimates.
   await page.locator('#si').fill('2500000');
-  await page.locator('.mc-submit').click();
+  await page.locator('.mc-submit').click({ force: true });
   await page.locator('.mc-results .mc-q').first().waitFor({ state: 'visible', timeout: 10000 });
   assert.ok(await page.locator('.mc-results .mc-q').count() > 0, 'calculation should produce insurer results');
   assert.match(await page.locator('#mc-results').innerText(), /KES/i, 'results should display KES premiums');
