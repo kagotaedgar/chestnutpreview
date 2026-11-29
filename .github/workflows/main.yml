@@ -33,6 +33,9 @@ jobs:
           node build.mjs
           node github-preview.mjs
 
+      - name: Run site checks
+        run: node check.mjs
+
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
         with:
