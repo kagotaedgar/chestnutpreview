@@ -48,6 +48,7 @@ try {
   await new Promise(resolve => server.listen(PORT, '127.0.0.1', resolve));
   const address = server.address();
   const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  await page.addInitScript(() => { window.__chestnutEvents = []; window.gtag = function(){ window.__chestnutEvents.push(Array.from(arguments)); }; });
   page.on('pageerror', error => { failed = true; console.error('Browser page error:', error.message); });
   const base = `http://127.0.0.1:${address.port}/chestnutpreview/motor-insurance-calculator/`;
 
@@ -150,6 +151,18 @@ try {
   await quoteForm.locator('input[name="consent"]').check();
   await quoteForm.locator('button[type="submit"]').click();
   assert.match(await quoteForm.locator('.form-status').innerText(), /email app should now open|not connected/i, 'valid quote form should provide clear delivery status');
+
+  // Conversion tracking should capture first form engagement and key CTA intent.
+  await page.goto(siteBase + '/contact-us/', { waitUntil: 'domcontentloaded' });
+  await page.locator('#name').focus();
+  const formStartEvents = await page.evaluate(() => window.__chestnutEvents.filter(e => e[0] === 'event' && e[1] === 'form_start'));
+  assert.equal(formStartEvents.length, 1, 'first enquiry-form interaction should track one form_start event');
+  assert.equal(formStartEvents[0][2].form, 'contact', 'form_start should identify the contact form');
+  const reviewCta = page.locator('a[href="/insurance-portfolio-review/"]').first();
+  await reviewCta.click();
+  const ctaEvents = await page.evaluate(() => window.__chestnutEvents.filter(e => e[0] === 'event' && e[1] === 'cta_click'));
+  assert.ok(ctaEvents.some(e => e[2].cta_type === 'insurance_review'), 'insurance review CTA should track conversion intent');
+  await page.goto(siteBase + '/contact-us/', { waitUntil: 'domcontentloaded' });
 
   // Contact form validation and successful prefilled-email feedback.
   await page.goto(siteBase + '/contact-us/', { waitUntil: 'domcontentloaded' });
