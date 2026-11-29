@@ -60,7 +60,7 @@ export const guides = [
       { h: 'Practical checklist', ul: ['Confirm the policy period and renewal date', 'Check that payroll and job categories reflect today\u2019s workforce', 'Know how to notify the insurer of an injury and keep the contact on site', 'Keep injury records and report according to current legal requirements', 'Review cover after hiring surges or new site operations'] },
       { h: 'Check current requirements', p: ['Procedures and requirements can change. This guide is general education, not legal advice. Confirm current obligations with the relevant authority and your advisor.'] }
     ],
-    related: ['/wiba-insurance-kenya/', '/employers-liability-insurance-kenya/', '/group-life-insurance-kenya/']
+    related: ['/wiba-insurance-kenya/', '/wiba-insurance-kenya/casual-seasonal-workers-guide/', '/employers-liability-insurance-kenya/', '/group-life-insurance-kenya/']
   },
   {
     path: '/professional-indemnity-insurance-kenya/guide/',
