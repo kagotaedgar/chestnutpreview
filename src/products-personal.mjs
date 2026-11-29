@@ -90,6 +90,7 @@ export const personal = [
     info: ['Names, ages and dates of birth of members', 'Benefits wanted: inpatient, outpatient, maternity, dental, optical', 'Existing medical conditions to disclose', 'Preferred hospitals or regions', 'Current plan, if any'],
     faqs: [['Why do I need to disclose my medical history?', 'Insurers rely on accurate disclosure to price and accept cover. Non-disclosure can lead to a claim being declined. Tell us everything relevant and we will present it properly.'], ['Individual or group cover?', 'Employers with enough staff can often arrange group cover, which may offer broader acceptance terms. Individuals usually buy personal cover. We guide you on what is available.']],
     related: ['/medical-insurance-kenya/individual-family/', '/medical-insurance-kenya/group/', '/personal-accident-insurance-kenya/', '/travel-insurance-kenya/'],
+    guides: ['/medical-insurance-kenya/guides/'],
     guides: []
   },
   {
