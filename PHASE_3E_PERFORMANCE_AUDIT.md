@@ -25,3 +25,7 @@ Before/after launch:
 - Consider self-hosting a subset of Montserrat font files if external font latency/privacy trade-offs justify it.
 - Use responsive image formats/sizes for the largest hero and card imagery when production hosting supports a practical image pipeline.
 - Confirm real caching/compression/CDN behavior on the production host.
+
+
+## Automated verification
+The post-build checker now fails if the stylesheet reintroduces a duplicate Google Fonts import or if the application script loses its `defer` attribute. These checks are included in the normal CI build.
