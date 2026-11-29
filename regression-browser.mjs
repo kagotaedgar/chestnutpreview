@@ -116,7 +116,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
 
   // Test each mobile navigation destination and verify the menu closes after selection.
-  const expectedMobileRoutes = ['/', '/insurance-solutions/', '/business-insurance-kenya/', '/insurance-advisory-services/', '/insurance-guides/', '/contact-us/'];
+  const expectedMobileRoutes = ['/', '/motor-insurance-calculator/', '/insurance-solutions/', '/business-insurance-kenya/', '/insurance-advisory-services/', '/insurance-guides/', '/contact-us/'];
   const navLinks = mobileMenu.locator('a');
   assert.equal(await navLinks.count(), expectedMobileRoutes.length, 'mobile navigation should expose all expected destinations');
   for (let i = 0; i < expectedMobileRoutes.length; i++) {
