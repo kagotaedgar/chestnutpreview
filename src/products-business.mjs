@@ -113,6 +113,7 @@ export const business = [
       ['What is the difference between WIBA and group personal accident?', 'WIBA is built around the statutory compensation framework for work injury. Group personal accident is a contractual benefit that can respond to accidents more broadly, depending on the wording. Many employers use WIBA as the foundation and add other benefits.'],
       ['Does WIBA cover a staff member hurt outside work?', 'Generally no. WIBA relates to injury or disease arising out of and in the course of employment.']
     ],
+    guides: ['/wiba-insurance-kenya/guide/'],
     related: ['/employers-liability-insurance-kenya/', '/group-life-insurance-kenya/', '/sme-insurance-kenya/', '/medical-insurance-kenya/group/'],
     guides: ['/wiba-insurance-kenya/guide/']
   },
@@ -166,6 +167,7 @@ export const business = [
     factors: ['Nature of work', 'Number of employees', 'Payroll', 'Claims history', 'Safety controls in place'],
     info: ['Business activity and workforce size', 'Payroll', 'Current WIBA policy details', 'Claims history'],
     faqs: [['Do I need employer\u2019s liability as well as WIBA?', 'It depends on your activities and what your WIBA policy includes. A short review of your current wording will show whether a gap exists.']],
+    guides: ['/wiba-insurance-kenya/guide/'],
     related: ['/wiba-insurance-kenya/', '/public-liability-insurance-kenya/', '/group-life-insurance-kenya/'],
     guides: ['/wiba-insurance-kenya/guide/']
   },
@@ -291,6 +293,7 @@ export const business = [
     factors: ['Annual gross profit', 'Indemnity period', 'Dependency on key suppliers or customers', 'Underlying property cover'],
     info: ['Annual revenue and gross profit', 'Fixed costs', 'Realistic time to restart after a major loss', 'Underlying property insurance'],
     faqs: [['Does business interruption pay if I close because of a flood warning?', 'Usually not unless the policy specifically includes it. Cover generally needs insured physical damage. Check the wording.']],
+    guides: ['/business-insurance-kenya/renewal-checklist/'],
     related: ['/business-property-insurance/fire/', '/business-property-insurance/', '/sme-insurance-kenya/'],
     guides: []
   },
@@ -309,6 +312,7 @@ export const business = [
     factors: ['Stock value', 'Location and security', 'Type of goods', 'Claims history'],
     info: ['Premises description and security', 'Stock and contents values', 'Claims history'],
     faqs: [['Does burglary insurance cover theft by staff?', 'Not normally. Employee dishonesty is addressed by a fidelity guarantee policy.']],
+    guides: ['/business-insurance-kenya/renewal-checklist/'],
     related: ['/business-property-insurance/fire/', '/business-property-insurance/', '/sme-insurance-kenya/'],
     guides: []
   },
