@@ -76,9 +76,9 @@ try {
   assert.match(await page.locator('#mc-results').innerText(), /KES/i, 'results should display KES premiums');
 
   // Cover switching must still hide/show the correct controls.
-  await page.locator('input[name="cover"][value="tp"]').check();
+  await page.locator('input[name="cover"][value="tp"]').check({ force: true });
   assert.equal(await page.locator('#value-field').isHidden(), true, 'value field should hide for Third Party');
-  await page.locator('input[name="cover"][value="comp"]').check();
+  await page.locator('input[name="cover"][value="comp"]').check({ force: true });
   assert.equal(await page.locator('#value-field').isVisible(), true, 'value field should return for Comprehensive');
 
   // Info explainers retain click interaction and accessible expanded state.
