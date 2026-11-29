@@ -28,6 +28,7 @@ export const industries = [
     ],
     covers:['Property insurance suitable for the declared use','Contents and furnishings','Public liability','Business interruption or loss of rental income, where available','WIBA for eligible employees','Equipment cover where relevant'],
     info:['Property ownership or lease details','Location and construction details','Number of units and beds','Guest occupancy and booking pattern','Furniture, appliances and contents value','Cleaning and maintenance arrangements','Security and fire protection','Current policy and claims history'],
+    faqs:[["Does a normal home insurance policy automatically cover Airbnb use?","Not necessarily. Short-stay hosting may be treated differently from ordinary residential occupancy. Disclose the use, guest turnover, number of units and any staff, then confirm the policy wording and insurer acceptance."],["What should a short-stay host prepare for a review?","Prepare the property location and construction details, unit and bed count, contents values, occupancy pattern, guest and staff arrangements, security and fire protection, existing policies and claims history."]],
     related:['/business-property-insurance/','/public-liability-insurance-kenya/','/wiba-insurance-kenya/','/business-insurance-kenya/']
   },
   {
@@ -45,6 +46,7 @@ export const industries = [
     ],
     covers:['Property and fire insurance','Business interruption, where available and appropriately arranged','Public liability','WIBA and employee-related covers','Machinery breakdown and electronic equipment','Burglary and money','Motor and goods in transit where relevant'],
     info:['Buildings and improvements','Furniture, fixtures and equipment','Kitchen and refrigeration equipment','Stock and consumables','Payroll and employee numbers','Guest facilities and activities','Annual revenue and expected recovery period','Claims history'],
+    faqs:[["Does ordinary property insurance cover hotel guests and operations?","Property cover alone may not address guest injury, staff injury, liability or interruption. Review property, liability, employee and revenue exposures together and confirm how the insurer treats your declared hotel operations."],["What should a hotel prepare for an insurance review?","Prepare property and contents values, occupancy and room count, facilities, staff and payroll, security and fire protection, current policies, claims history and any contracts or lender requirements."]],
     related:['/business-property-insurance/','/business-property-insurance/business-interruption/','/public-liability-insurance-kenya/','/wiba-insurance-kenya/','/machinery-breakdown-insurance-kenya/']
   },
   {
@@ -79,6 +81,7 @@ export const industries = [
     ],
     covers:['Contractors All Risks','Erection All Risks where applicable','Public liability','WIBA','Employers liability where required','Contractors plant and machinery','Machinery breakdown','Motor and goods in transit'],
     info:['Contract and scope of works','Project location and duration','Contract price and materials values','Existing structures and adjacent property','Plant and equipment details','Worker numbers and subcontractors','Client insurance requirements','Claims history'],
+    faqs:[["What insurance may a construction contractor need?","Depending on the contract and project, discuss contractors all risks, plant and machinery, WIBA, public liability, motor and goods in transit. Contract conditions, site details and the work scope determine the appropriate covers and limits."],["What information is needed for a construction insurance quotation?","Prepare the contract value, project duration, scope of works, site location, contractor and subcontractor details, plant list, workforce and payroll, third-party exposures, existing cover and contract insurance clauses."]],
     related:['/contractors-all-risks-insurance-kenya/','/contractors-plant-machinery-insurance-kenya/','/engineering-insurance-kenya/','/wiba-insurance-kenya/','/public-liability-insurance-kenya/']
   }
 ];
