@@ -99,6 +99,10 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   const menuButton = page.locator('.menu-btn');
   const mobileMenu = page.locator('#mobile-menu');
+  const menuButtonHeight = await menuButton.evaluate(el => el.getBoundingClientRect().height);
+  assert.ok(menuButtonHeight >= 44, 'mobile menu button should meet minimum touch target height');
+  const mobileBarTargets = await page.locator('.mobile-bar .btn').evaluateAll(els => els.map(el => el.getBoundingClientRect().height));
+  assert.ok(mobileBarTargets.every(height => height >= 44), 'mobile sticky action buttons should meet minimum touch target height');
   await menuButton.click();
   assert.equal(await menuButton.getAttribute('aria-expanded'), 'true', 'mobile menu should expose expanded state');
   assert.equal(await mobileMenu.isVisible(), true, 'mobile menu should open');
