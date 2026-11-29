@@ -266,7 +266,7 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
 <header class="site-header">
 <div class="wrap">
 <div class="nav-bar">
-<a class="brand" href="../" aria-label="Chestnut home"><img class="brand-logo" src="../images/chestnut-logo-correct.png" alt="Chestnut Insurance Agency"></a>
+<a class="brand" href="../" aria-label="Chestnut home"><img class="brand-logo" src="../images/chestnut-logo-correct.png" alt="Chestnut Insurance Agency" width="400" height="120" loading="eager" decoding="async"></a>
 <nav aria-label="Primary">
 <ul class="nav-list">
 <li><a href="/">Home</a></li>
@@ -293,7 +293,7 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
 
 <main id="main" class="mc">
 <section class="mc-hero" aria-labelledby="mc-h1">
-  <img class="mc-hero-img" src="../images/motor-hero.webp" alt="" width="1272" height="354" fetchpriority="high" decoding="async">
+  <img class="mc-hero-img" src="../images/motor-hero.webp" alt="" width="1272" height="354" loading="eager" fetchpriority="high" decoding="async">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
       <ol>
@@ -514,7 +514,7 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
   <div class="quote-sheet">
     <div class="quote-head">
       <div style="display:flex;align-items:center;gap:12px">
-        <img id="quote-logo" src="" alt="">
+        <img id="quote-logo" src="" alt="" width="104" height="54" loading="lazy" decoding="async">
         <div>
           <p class="eyebrow">Chestnut Insurance Agency</p>
           <h2 id="quote-title" style="margin:0;font-size:1.35rem">Quotation details</h2>
@@ -736,7 +736,7 @@ function quotesFor(s) {
 }
 
 /* ---------- render ---------- */
-function logoHtml(n) { return '<img class="mc-q-logo" src="' + RATES[n].logo + '" alt="' + esc(n) + ' logo" loading="lazy">'; }
+function logoHtml(n) { return '<img class="mc-q-logo" src="' + RATES[n].logo + '" alt="' + esc(n) + ' logo" width="104" height="54" loading="lazy" decoding="async">'; }
 function render(s, quotes) {
   var benefits = benefitList(s), count = benefits.length;
   var list = showAll ? quotes : quotes.slice(0, SHOW_DEFAULT);
