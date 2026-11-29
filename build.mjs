@@ -193,11 +193,11 @@ function businessLandingPage(p) {
   ];
   const businessTypes = [
     ['Retail, wholesale and distribution', 'Stock, premises, customer liability, money, deliveries and employee risks.', '/images/website-generated/sme.jpg', 'retail'],
-    ['Hospitality, restaurants and accommodation', 'Property, interruption, guest liability, staff and day-to-day operations.', '/images/website-generated/home-business.jpg', 'hospitality'],
-    ['Contractors and project businesses', 'Contract works, plant, third-party liability, WIBA and tender requirements.', '/images/website-generated/construction.jpg', 'contractors'],
+    ['Hospitality, restaurants and accommodation', 'Property, interruption, guest liability, staff and day-to-day operations.', '/images/website-generated/home-business.jpg', 'hospitality', '/insurance-for-hotels-kenya/'],
+    ['Contractors and project businesses', 'Contract works, plant, third-party liability, WIBA and tender requirements.', '/images/website-generated/construction.jpg', 'contractors', '/insurance-for-contractors-kenya/'],
     ['Professional and service businesses', 'Professional indemnity, cyber, office assets, employee benefits and liability.', '/images/website-generated/professional.jpg', 'professional'],
     ['Manufacturing, workshops and logistics', 'Machinery, property, interruption, transit, fleet and workforce risks.', '/images/website-generated/cargo.jpg', 'logistics'],
-    ['Schools, clinics and organisations', 'Property, liability, employees, specialist equipment and service-related exposures.', '/images/website-generated/medical.jpg', 'organisations']
+    ['Schools, clinics and organisations', 'Property, liability, employees, specialist equipment and service-related exposures.', '/images/website-generated/medical.jpg', 'organisations', '/insurance-for-schools-kenya/']
   ];
   const coverLinks = (links) => links.filter(x => registry.has(x)).map(x => `<li><a href="${x}">${esc(registry.get(x).label)} <span aria-hidden="true">↗</span></a></li>`).join('');
   const body = `
@@ -225,7 +225,7 @@ function businessLandingPage(p) {
 </div></section>
 <section class="section section-warm biz-sectors"><div class="wrap">
   <div class="biz-section-heading"><div><p class="eyebrow">Industry and operations</p><h2>Insurance for different types of businesses</h2></div><p>Two businesses can own similar assets but face different risks. We consider how you work, who you serve and the contracts you need to meet.</p></div>
-  <div class="biz-sector-list">${businessTypes.map(([h,t,img,slug],i)=>`<article class="biz-sector-tile biz-sector-${slug}"><img src="${img}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div class="biz-sector-overlay"><span class="biz-sector-number">0${i+1}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div></article>`).join('')}</div>
+  <div class="biz-sector-list">${businessTypes.map(([h,t,img,slug,url],i)=>`<article class="biz-sector-tile biz-sector-${slug}"><img src="${img}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div class="biz-sector-overlay"><span class="biz-sector-number">0${i+1}</span><h3>${url ? `<a class="biz-sector-link" href="${url}">${esc(h)} <span aria-hidden="true">↗</span></a>` : esc(h)}</h3><p>${esc(t)}</p></div></article>`).join('')}</div><p class="biz-industry-more"><a class="btn btn-ghost" href="/insurance-by-industry/">Explore insurance by industry</a></p>
 </div></section>
 <section class="section biz-review"><div class="wrap">
   <div class="biz-review-grid"><div><p class="eyebrow">Insurance review</p><h2>Small gaps can become expensive problems.</h2><p>Insurance is worth reviewing when your business changes, or when the values, terms and requirements in your existing policies may no longer match your operations.</p><a class="btn btn-primary" href="/insurance-portfolio-review/">Review your existing cover</a></div>
