@@ -3,10 +3,22 @@
   // Mobile menu
   var btn = document.querySelector('.menu-btn'), menu = document.getElementById('mobile-menu');
   if (btn && menu) {
-    btn.addEventListener('click', function () {
-      var open = menu.classList.toggle('open');
+    function setMenuOpen(open) {
+      menu.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', String(open));
       btn.textContent = open ? 'Close' : 'Menu';
+    }
+    btn.addEventListener('click', function () {
+      setMenuOpen(!menu.classList.contains('open'));
+    });
+    menu.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('open')) {
+        setMenuOpen(false);
+        btn.focus();
+      }
+    });
+    menu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { setMenuOpen(false); });
     });
   }
 
