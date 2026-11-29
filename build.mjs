@@ -201,7 +201,7 @@ function businessLandingPage(p) {
 </div></section>
 <section class="section section-warm biz-sectors"><div class="wrap">
   <div class="biz-section-heading"><div><p class="eyebrow">Industry and operations</p><h2>Insurance for different types of businesses</h2></div><p>Two businesses can own similar assets but face different risks. We consider how you work, who you serve and the contracts you need to meet.</p></div>
-  <div class="biz-sector-list">${businessTypes.map(([h,t,img,slug],i)=>`<article class="biz-sector-tile biz-sector-${slug}"><img src="${img}" alt="" loading="lazy"><div class="biz-sector-overlay"><span class="biz-sector-number">0${i+1}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div></article>`).join('')}</div>
+  <div class="biz-sector-list">${businessTypes.map(([h,t,img,slug],i)=>`<article class="biz-sector-tile biz-sector-${slug}"><img src="${img}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div class="biz-sector-overlay"><span class="biz-sector-number">0${i+1}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div></article>`).join('')}</div>
 </div></section>
 <section class="section biz-review"><div class="wrap">
   <div class="biz-review-grid"><div><p class="eyebrow">Insurance review</p><h2>Small gaps can become expensive problems.</h2><p>Insurance is worth reviewing when your business changes, or when the values, terms and requirements in your existing policies may no longer match your operations.</p><a class="btn btn-primary" href="/insurance-portfolio-review/">Review your existing cover</a></div>
@@ -397,7 +397,7 @@ ${ctaBand()}`;
     h1: 'Insurance Blog: Guides, Risk Insights & Practical Advice for Kenya', lead: 'Insurance insights for Kenyan businesses, professionals, employers, families, motorists, importers and property owners. Explore practical guides, risk checklists, insurance costs, claims advice and cover requirements.',
     body: (() => {
       const imageFor = (category) => category === 'Motor' ? '/images/site/motor.jpg' : category === 'Employers' ? '/images/site/business.jpg' : category === 'Professionals' ? '/images/site/individuals.jpg' : category === 'Marine' ? '/images/site/marine.jpg' : category === 'Medical' ? '/images/site/medical.jpg' : category === 'Travel' ? '/images/site/travel.jpg' : category === 'Claims' ? '/images/site/claims.jpg' : category === 'SMEs' ? '/images/site/business.jpg' : '/images/site/wealth.jpg';
-      const card = (g, featured = false) => `<article class="blog-card${featured ? ' blog-card-featured' : ''}"><a class="blog-card-image" href="${g.path}"><img src="${imageFor(g.category)}" alt="" loading="lazy"><span class="blog-category">${esc(g.category)}</span></a><div class="blog-card-body"><p class="blog-meta">Chestnut Editorial · ${new Date(site.published).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</p><h3><a href="${g.path}">${esc(g.h1)}</a></h3><p>${esc(g.desc)}</p><a class="blog-read" href="${g.path}">Read more <span aria-hidden="true">→</span></a></div></article>`;
+      const card = (g, featured = false) => `<article class="blog-card${featured ? ' blog-card-featured' : ''}"><a class="blog-card-image" href="${g.path}"><img src="${imageFor(g.category)}" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="blog-category">${esc(g.category)}</span></a><div class="blog-card-body"><p class="blog-meta">Chestnut Editorial · ${new Date(site.published).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</p><h3><a href="${g.path}">${esc(g.h1)}</a></h3><p>${esc(g.desc)}</p><a class="blog-read" href="${g.path}">Read more <span aria-hidden="true">→</span></a></div></article>`;
       const featured = guides[0], rest = guides.slice(1);
       return `<section class="blog-listing"><div class="wrap"><div class="blog-featured">${card(featured,true)}</div><div class="blog-grid">${rest.map(g=>card(g)).join('')}</div></div></section>`;
     })()
@@ -529,9 +529,9 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
 <section class="section popular-covers-section chestnut-solutions"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Our insurance solutions</p><h2>Insurance for the way you live and work in Kenya</h2><p class="lead">Compare cover from Kenyan insurers with an advisor who explains the terms and stays with you at claim time.</p></div>
   <div class="solution-featured">
-    <a class="solution-feature" href="/motor-insurance-kenya/"><img src="/images/site/motor.jpg" alt="" loading="lazy"><div class="solution-feature-content"><span class="solution-icon" aria-hidden="true">🚘</span><div><h3>Motor Insurance</h3><p>Private, commercial, PSV and fleet cover.</p><span class="solution-link">Explore cover <span aria-hidden="true">→</span></span></div></div></a>
-    <a class="solution-feature" href="/medical-insurance-kenya/"><img src="/images/site/medical.jpg" alt="" loading="lazy"><div class="solution-feature-content"><span class="solution-icon" aria-hidden="true">♡</span><div><h3>Medical Insurance</h3><p>Individual, family and group cover for hospital and outpatient care.</p><span class="solution-link">Explore cover <span aria-hidden="true">→</span></span></div></div></a>
-    <a class="solution-feature" href="/business-insurance-kenya/"><img src="/images/site/business.jpg" alt="" loading="lazy"><div class="solution-feature-content"><span class="solution-icon" aria-hidden="true">▦</span><div><h3>Business Insurance</h3><p>Property, liability, equipment, stock and people in one programme.</p><span class="solution-link">Explore cover <span aria-hidden="true">→</span></span></div></div></a>
+    <a class="solution-feature" href="/motor-insurance-kenya/"><img src="/images/site/motor.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async"><div class="solution-feature-content"><span class="solution-icon" aria-hidden="true">🚘</span><div><h3>Motor Insurance</h3><p>Private, commercial, PSV and fleet cover.</p><span class="solution-link">Explore cover <span aria-hidden="true">→</span></span></div></div></a>
+    <a class="solution-feature" href="/medical-insurance-kenya/"><img src="/images/site/medical.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async"><div class="solution-feature-content"><span class="solution-icon" aria-hidden="true">♡</span><div><h3>Medical Insurance</h3><p>Individual, family and group cover for hospital and outpatient care.</p><span class="solution-link">Explore cover <span aria-hidden="true">→</span></span></div></div></a>
+    <a class="solution-feature" href="/business-insurance-kenya/"><img src="/images/site/business.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async"><div class="solution-feature-content"><span class="solution-icon" aria-hidden="true">▦</span><div><h3>Business Insurance</h3><p>Property, liability, equipment, stock and people in one programme.</p><span class="solution-link">Explore cover <span aria-hidden="true">→</span></span></div></div></a>
   </div>
   <div class="solution-groups">
     <div class="solution-group"><h3>For employers and businesses</h3><div class="solution-link-grid">
@@ -557,28 +557,28 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
   <div class="section-head"><p class="eyebrow">Our Insurance Partners</p><h2>We Work With Kenya's Established Insurance Companies</h2><p class="lead">We are an independent insurance agency, so we are geared towards serving the interests of our clients.</p><p>We partner with established insurance companies in Kenya, including Britam, CIC Insurance, Old Mutual, and others. Through these partnerships, we compare premiums and coverage, help you identify suitable options, and support you throughout the insurance process, including claims.</p><p><strong>You get access to trustworthy insurers, competitive options, and professional guidance throughout your insurance journey.</strong></p></div>
   <div class="partners-carousel" aria-label="Insurance partner logos">
     <div class="partners-track">
-      <div class="partner-logo"><img src="/images/partners/apa.png" alt="APA Insurance" loading="lazy"></div>
-      <div class="partner-logo"><img src="/images/partners/old-mutual.png" alt="Old Mutual" loading="lazy"></div>
-      <div class="partner-logo"><img src="/images/partners/cic.png" alt="CIC Insurance" loading="lazy"></div>
-      <div class="partner-logo"><img src="/images/partners/britam.png" alt="Britam" loading="lazy"></div>
-      <div class="partner-logo"><img src="/images/partners/icea-lion.jpg" alt="ICEA Lion" loading="lazy"></div>
-      <div class="partner-logo"><img src="/images/partners/first-assurance.png" alt="First Assurance" loading="lazy"></div>
-      <div class="partner-logo"><img src="/images/partners/ga-insurance.png" alt="GA Insurance" loading="lazy"></div>
-      <div class="partner-logo"><img src="/images/partners/jubilee.webp" alt="Jubilee Insurance" loading="lazy"></div>
-      <div class="partner-logo"><img src="/images/partners/fidelity.webp" alt="Fidelity Insurance" loading="lazy"></div>
-      <div class="partner-logo"><img src="/images/partners/aar.png" alt="AAR Insurance" loading="lazy"></div>
-      <div class="partner-logo"><img src="/images/partners/sanlam-allianz.png" alt="Sanlam Allianz" loading="lazy"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/apa.png" alt="" loading="lazy"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/old-mutual.png" alt="" loading="lazy"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/cic.png" alt="" loading="lazy"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/britam.png" alt="" loading="lazy"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/icea-lion.jpg" alt="" loading="lazy"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/first-assurance.png" alt="" loading="lazy"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/ga-insurance.png" alt="" loading="lazy"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/jubilee.webp" alt="" loading="lazy"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/fidelity.webp" alt="" loading="lazy"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/aar.png" alt="" loading="lazy"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/sanlam-allianz.png" alt="" loading="lazy"></div>
+      <div class="partner-logo"><img src="/images/partners/apa.png" alt="APA Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/old-mutual.png" alt="Old Mutual" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/cic.png" alt="CIC Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/britam.png" alt="Britam" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/icea-lion.jpg" alt="ICEA Lion" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/first-assurance.png" alt="First Assurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/ga-insurance.png" alt="GA Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/jubilee.webp" alt="Jubilee Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/fidelity.webp" alt="Fidelity Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/aar.png" alt="AAR Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/sanlam-allianz.png" alt="Sanlam Allianz" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/apa.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/old-mutual.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/cic.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/britam.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/icea-lion.jpg" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/first-assurance.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/ga-insurance.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/jubilee.webp" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/fidelity.webp" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/aar.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/sanlam-allianz.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </div></section>
@@ -622,7 +622,7 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
 <section class="section homepage-blog" id="blog-preview"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Our Blog</p><h2>Insurance insights for Kenyan businesses, professionals and households</h2><p class="lead">Practical guides to help you understand insurance and make informed decisions.</p><p><a class="textlink" href="/insurance-guides/">Explore all articles</a></p></div>
   <div class="home-blog-grid">
-    ${latest.slice(0,3).map((p) => { const g=guides.find((g) => g.path === p); const imageFor=(category)=>category === "Motor" ? "/images/site/motor.jpg" : category === "Employers" ? "/images/site/business.jpg" : category === "Professionals" ? "/images/site/individuals.jpg" : category === "Marine" ? "/images/site/marine.jpg" : category === "Medical" ? "/images/site/medical.jpg" : category === "Travel" ? "/images/site/travel.jpg" : category === "Claims" ? "/images/site/claims.jpg" : category === "SMEs" ? "/images/site/business.jpg" : "/images/site/wealth.jpg"; return `<article class="home-blog-card"><a class="home-blog-image" href="${g.path}"><img src="${imageFor(g.category)}" alt="" loading="lazy"><span class="blog-category">${esc(g.category)}</span></a><div class="home-blog-body"><h3><a href="${g.path}">${esc(g.h1)}</a></h3><p>${esc(g.desc)}</p><a class="blog-read" href="${g.path}">Read article <span aria-hidden="true">→</span></a></div></article>`; }).join("")} 
+    ${latest.slice(0,3).map((p) => { const g=guides.find((g) => g.path === p); const imageFor=(category)=>category === "Motor" ? "/images/site/motor.jpg" : category === "Employers" ? "/images/site/business.jpg" : category === "Professionals" ? "/images/site/individuals.jpg" : category === "Marine" ? "/images/site/marine.jpg" : category === "Medical" ? "/images/site/medical.jpg" : category === "Travel" ? "/images/site/travel.jpg" : category === "Claims" ? "/images/site/claims.jpg" : category === "SMEs" ? "/images/site/business.jpg" : "/images/site/wealth.jpg"; return `<article class="home-blog-card"><a class="home-blog-image" href="${g.path}"><img src="${imageFor(g.category)}" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="blog-category">${esc(g.category)}</span></a><div class="home-blog-body"><h3><a href="${g.path}">${esc(g.h1)}</a></h3><p>${esc(g.desc)}</p><a class="blog-read" href="${g.path}">Read article <span aria-hidden="true">→</span></a></div></article>`; }).join("")} 
   </div>
 </div></section>
 ${ctaBand()}`;
