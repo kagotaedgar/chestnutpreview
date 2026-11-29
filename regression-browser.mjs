@@ -52,6 +52,24 @@ try {
   const base = `http://127.0.0.1:${address.port}/chestnutpreview/motor-insurance-calculator/`;
 
   await page.goto(base, { waitUntil: 'networkidle' });
+  assert.equal(await page.locator('.skip[href="#main"]').count(), 1, 'calculator should include a skip-to-content link');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.classList.contains('skip')), true, 'skip link should be first keyboard focus target');
+
+  // Mobile navigation must expose state and support Escape dismissal with focus return.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const menuButton = page.locator('.menu-btn');
+  const mobileMenu = page.locator('#mobile-menu');
+  await menuButton.click();
+  assert.equal(await menuButton.getAttribute('aria-expanded'), 'true', 'mobile menu should expose expanded state');
+  assert.equal(await mobileMenu.isVisible(), true, 'mobile menu should open');
+  await mobileMenu.locator('a').first().focus();
+  await page.keyboard.press('Escape');
+  assert.equal(await mobileMenu.isVisible(), false, 'Escape should close mobile menu');
+  assert.equal(await menuButton.getAttribute('aria-expanded'), 'false', 'mobile menu expanded state should reset');
+  assert.equal(await page.evaluate(() => document.activeElement.classList.contains('menu-btn')), true, 'focus should return to menu button after Escape');
+  await page.setViewportSize({ width: 1365, height: 900 });
+
   assert.equal(await page.locator('#mc-form').count(), 1, 'calculator form should load');
   assert.ok(await page.locator('#year option').count() > 40, 'year selector should be populated');
   assert.ok(await page.locator('#make').getAttribute('role') === 'combobox', 'make field should retain accessible combobox role');
