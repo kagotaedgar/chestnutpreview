@@ -51,6 +51,19 @@ try {
   page.on('pageerror', error => { failed = true; console.error('Browser page error:', error.message); });
   const base = `http://127.0.0.1:${address.port}/chestnutpreview/motor-insurance-calculator/`;
 
+  const siteBase = `http://127.0.0.1:${address.port}/chestnutpreview`;
+  // Audit visible form controls on key enquiry pages for programmatic labels.
+  for (const route of ['/get-a-quote/', '/contact-us/']) {
+    await page.goto(siteBase + route, { waitUntil: 'domcontentloaded' });
+    const unlabeled = await page.locator('input:not([type="hidden"]), select, textarea').evaluateAll(els => els.filter(el => {
+      if (el.closest('[hidden], [aria-hidden="true"], .hp')) return false;
+      const style = getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden') return false;
+      return !(el.labels && el.labels.length) && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby');
+    }).map(el => el.id || el.name || el.tagName));
+    assert.deepEqual(unlabeled, [], `visible form controls on ${route} should have accessible labels`);
+  }
+
   await page.goto(base, { waitUntil: 'networkidle' });
   assert.equal(await page.locator('.skip[href="#main"]').count(), 1, 'calculator should include a skip-to-content link');
   await page.keyboard.press('Tab');
