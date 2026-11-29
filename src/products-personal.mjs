@@ -16,7 +16,8 @@ export const personal = [
     limits: ['Policies exclude certain situations such as driving under the influence or without a valid licence.', 'Excesses apply to claims.', 'Insurers set their own underwriting and pricing rules.'],
     factors: ['Vehicle make, model, age and value', 'Use: private, commercial, hire', 'Driver age and experience', 'Claims history', 'Cover type and extensions', 'Number of vehicles'],
     info: ['Vehicle registration number, make, model, year of manufacture', 'Estimated or valuation-based vehicle value', 'Use of the vehicle', 'Driver details and claims history', 'Copy of logbook and ID or PIN, when insuring'],
-    faqs: [['Comprehensive or third party?', 'If the vehicle matters to you financially, comprehensive cover is usually the safer choice. Third party suits older vehicles of low value, or temporary needs. Our guide sets out the trade-offs.'], ['Can I insure a financed vehicle?', 'Yes. Lenders often require comprehensive cover and may ask to be noted on the policy. Tell us at the time of quotation.']],
+    faqs: [['Comprehensive or third party?', 'If the vehicle matters to you financially, comprehensive cover is usually the safer choice. Third party suits older vehicles of low value, or temporary needs. Our guide sets out the trade-offs.'], ['Can I insure a financed vehicle?', 'Yes. Lenders often require comprehensive cover and may ask to be noted on the policy. Tell us at the time of quotation.'],
+      ['What should I do if my vehicle is used for business or ride-hailing?', 'Tell the advisor how the vehicle is used, including delivery, hire, ride-hailing or carrying passengers for a fare. A private-use policy may not be suitable for commercial use.']],
     related: ['/motor-insurance-kenya/private-car/', '/motor-insurance-kenya/commercial-fleet/', '/motor-insurance-kenya/psv/'],
     guides: ['/insurance-guides/comprehensive-vs-third-party-motor-insurance/']
   },
@@ -88,7 +89,8 @@ export const personal = [
     limits: ['Medical underwriting can lead to loadings, exclusions or declines.', 'Waiting periods may apply to certain benefits.', 'Benefits and premiums depend on the insurer and plan.'],
     factors: ['Age of each member', 'Inpatient and outpatient limits', 'Hospital network or region', 'Optional benefits', 'Medical history', 'Number of members'],
     info: ['Names, ages and dates of birth of members', 'Benefits wanted: inpatient, outpatient, maternity, dental, optical', 'Existing medical conditions to disclose', 'Preferred hospitals or regions', 'Current plan, if any'],
-    faqs: [['Why do I need to disclose my medical history?', 'Insurers rely on accurate disclosure to price and accept cover. Non-disclosure can lead to a claim being declined. Tell us everything relevant and we will present it properly.'], ['Individual or group cover?', 'Employers with enough staff can often arrange group cover, which may offer broader acceptance terms. Individuals usually buy personal cover. We guide you on what is available.']],
+    faqs: [['Why do I need to disclose my medical history?', 'Insurers rely on accurate disclosure to price and accept cover. Non-disclosure can lead to a claim being declined. Tell us everything relevant and we will present it properly.'], ['Individual or group cover?', 'Employers with enough staff can often arrange group cover, which may offer broader acceptance terms. Individuals usually buy personal cover. We guide you on what is available.'],
+      ['What should I compare besides the premium?', 'Compare inpatient and outpatient limits, hospital network, room limits, co-payments, exclusions, waiting periods, pre-existing-condition rules, dependant eligibility and how claims or pre-authorisation are handled.']],
     related: ['/medical-insurance-kenya/individual-family/', '/medical-insurance-kenya/group/', '/personal-accident-insurance-kenya/', '/travel-insurance-kenya/'],
     guides: ['/medical-insurance-kenya/guides/'],
     guides: []
@@ -144,7 +146,8 @@ export const personal = [
     limits: ['Plans have benefit limits, excesses and exclusions.', 'Cover rarely applies to events known before purchase.', 'Visa authorities set their own requirements. Check them for your trip.'],
     factors: ['Destination', 'Trip length', 'Traveller age', 'Benefit limits', 'Single trip or annual', 'Activities'],
     info: ['Destination and travel dates', 'Traveller details', 'Trip purpose and activities', 'Medical conditions to declare'],
-    faqs: [['Do I need travel insurance for every trip?', 'It is strongly advisable for international trips and is required for some visas. Check the requirements of the destination.'], ['Single trip or annual?', 'If you travel several times a year, annual cover can be more practical. We compare based on how often and how long you travel.']],
+    faqs: [['Do I need travel insurance for every trip?', 'It is strongly advisable for international trips and is required for some visas. Check the requirements of the destination.'], ['Single trip or annual?', 'If you travel several times a year, annual cover can be more practical. We compare based on how often and how long you travel.'],
+      ['What details should I provide before travel?', 'Provide destination, travel dates, traveller ages, trip purpose and any visa or embassy insurance requirements. Check that the policy covers the activities you plan to do and the full travel period.']],
     related: ['/travel-insurance-kenya/schengen/', '/travel-insurance-kenya/corporate/', '/medical-insurance-kenya/'],
     guides: []
   },
