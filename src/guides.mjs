@@ -3,6 +3,27 @@
 
 export const guides = [
   {
+    path: '/insurance-for-hotels-kenya/checklist/',
+    parent: '/insurance-for-hotels-kenya/',
+    category: 'Hospitality',
+    title: 'Hotel Insurance Checklist Kenya | Chestnut',
+    h1: 'Hotel and hospitality insurance checklist for Kenya',
+    desc: 'A practical hotel insurance checklist for Kenyan hotels, lodges and restaurants. Review property, interruption, guest liability, staff, equipment and renewals.',
+    answer: 'A hotel insurance review should cover the building and contents, stock, guest and public liability, employee exposures, equipment, money, vehicles and potential loss of revenue after an insured event. The checklist below helps hospitality businesses prepare for a renewal or insurance review; actual cover depends on insurer availability, underwriting and policy wording.',
+    sections: [
+      { h: '1. Start with your property and contents', ul: ['Buildings, extensions and improvements, where you are responsible for them', 'Furniture, fixtures, room equipment, kitchen equipment and laundry equipment', 'Stock, food, beverages, linen, cleaning supplies and other consumables', 'Guest-use equipment, recreational facilities and other declared assets', 'Values based on realistic replacement or reinstatement costs, not purchase price or book value alone'] },
+      { h: '2. Consider interruption and recovery time', p: ['A fire, major water damage or other insured event can close rooms, restaurants or facilities. If business interruption is available and appropriate, estimate how long it could take to repair, replace equipment, obtain approvals and restore normal operations. Review the indemnity period, insured causes of loss, dependencies and the basis used to calculate revenue or gross profit.'] },
+      { h: '3. Review guest, visitor and public liability', ul: ['Guest injuries in rooms, restaurants, pools, stairways and common areas', 'Food, beverage and event operations', 'Activities, excursions or facilities offered to guests', 'Contractual responsibilities to tour operators, booking platforms and event organisers', 'Limits required by leases, lenders, contracts or operating arrangements'] },
+      { h: '4. Check employee and contractor exposures', p: ['Prepare an accurate staff and payroll summary, including relevant job categories and seasonal or casual arrangements. Review WIBA and any additional employee benefits. Consider how maintenance contractors, security, cleaning and outsourced service providers work on your premises, and check contractual insurance requirements.'] },
+      { h: '5. Identify equipment and specialist risks', ul: ['Boilers, lifts, generators, refrigeration, kitchen machinery and laundry equipment', 'Electrical and electronic equipment, CCTV, access control and point-of-sale systems', 'Money handling, cash deposits and stock movement', 'Vehicles, deliveries and goods in transit where applicable', 'Cyber and data risks involving reservations, guest records, payment systems and business email'] },
+      { h: '6. Review fire, security and risk controls', p: ['Document fire detection and suppression, extinguishers, emergency exits, electrical inspections, security arrangements, CCTV, access control, water protection and maintenance schedules. Tell your advisor about any changes, renovations, new facilities, occupancy patterns or activities that may affect the risk.'] },
+      { h: '7. Gather information before renewal', ul: ['Current policies, schedules and relevant wording', 'Renewal dates, premiums, claims history and outstanding claims', 'Room count, occupancy, facilities, annual revenue and expected seasonal variation', 'Asset, stock and equipment schedules with values', 'Payroll, employee categories and contractors', 'Fire, security, maintenance and risk-control details', 'Contracts, lender requirements, tour-operator agreements and tender requirements'] },
+      { h: '8. Questions to ask your advisor', ul: ['Are the declared activities and facilities accurate?', 'Are sums insured based on realistic replacement values?', 'What exclusions, excesses, sub-limits and conditions are important?', 'How is business interruption calculated and what recovery period is appropriate?', 'Do guest activities, events, pools, excursions or outsourced services need to be declared?', 'What evidence of risk controls may the insurer request?', 'How should claims be notified and what records should be retained?'] }
+    ],
+    related: ['/insurance-for-hotels-kenya/', '/business-property-insurance/', '/business-property-insurance/business-interruption/', '/public-liability-insurance-kenya/', '/wiba-insurance-kenya/', '/machinery-breakdown-insurance-kenya/']
+  },
+
+  {
     path: '/wiba-insurance-kenya/guide/',
     parent: '/wiba-insurance-kenya/',
     category: 'Employers',
