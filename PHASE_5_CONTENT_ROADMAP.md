@@ -83,3 +83,12 @@ A hotel business interruption recovery-period guide has been added at `/insuranc
 ## Workflow note
 
 The three implementation commits in this batch were followed by a final roadmap update so the latest repository state receives a fresh CI/deployment run. Earlier runs were cancelled by the workflow's concurrency setting; the final run is the acceptance check for the batch.
+
+
+## Fourth implementation — WIBA seasonal workforce guide
+
+Added `/wiba-insurance-kenya/casual-seasonal-workers-guide/`, linked from the existing WIBA employer guide. The article focuses on actual worker duties and employment arrangements, headcount/payroll changes, job categories, work locations, safety induction, reporting and insurer review. It avoids treating the label “casual” as a legal conclusion and includes a general-information caveat.
+
+## Recovery of the hotel interruption guide
+
+The earlier hotel business interruption guide was not present in the current `main` branch despite the industry page linking to it. It has now been restored in the same content batch at `/insurance-for-hotels-kenya/business-interruption-guide/` so the hospitality cluster link is not left pointing to a missing article.
