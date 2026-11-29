@@ -132,7 +132,7 @@ try {
   // Sticky mobile actions should be present, correctly linked and usable.
   const quoteAction = page.locator('.mobile-bar a').filter({ hasText: 'Get a quote' });
   const whatsappAction = page.locator('.mobile-bar a').filter({ hasText: 'WhatsApp' });
-  assert.equal(await quoteAction.getAttribute('href'), '/get-a-quote/', 'sticky quote action should link to quote page');
+  assert.ok((await quoteAction.getAttribute('href')).endsWith('/get-a-quote/'), 'sticky quote action should link to quote page');
   assert.match(await whatsappAction.getAttribute('href'), /^https:\/\/wa\.me\/254721233951/, 'sticky WhatsApp action should use Chestnut contact');
   await quoteAction.click();
   assert.equal(new URL(page.url()).pathname.replace('/chestnutpreview', ''), '/get-a-quote/', 'sticky quote action should navigate to quote form');
