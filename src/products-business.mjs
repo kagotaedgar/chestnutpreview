@@ -78,7 +78,7 @@ export const business = [
       ['Is SME insurance a single product?', 'Some insurers offer combined SME packages, while other covers may be arranged separately. We assess the business and recommend a combination based on its risks and what insurers offer.'],
       ['I run a one-person business. Do I still need cover?', 'If you hold stock, serve customers, or work from premises, some cover is usually sensible. If you employ anyone, work injury cover is generally a legal duty. We can help you separate what is required from what is advisable.']
     ],
-    related: ['/business-insurance-kenya/', '/business-property-insurance/fire/', '/public-liability-insurance-kenya/', '/wiba-insurance-kenya/', '/sme-insurance-kenya/package/',],
+    related: ['/business-insurance-kenya/', '/business-property-insurance/fire/', '/public-liability-insurance-kenya/', '/wiba-insurance-kenya/',],
     guides: ['/sme-insurance-kenya/checklist/']
   },
   {
