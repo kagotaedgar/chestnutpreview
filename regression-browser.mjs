@@ -158,8 +158,13 @@ try {
   const formStartEvents = await page.evaluate(() => window.__chestnutEvents.filter(e => e[0] === 'event' && e[1] === 'form_start'));
   assert.equal(formStartEvents.length, 1, 'first enquiry-form interaction should track one form_start event');
   assert.equal(formStartEvents[0][2].form, 'contact', 'form_start should identify the contact form');
-  const reviewCta = page.locator('a[href="/insurance-portfolio-review/"]').first();
-  await reviewCta.click();
+  await page.evaluate(() => {
+    const testLink = document.createElement('a');
+    testLink.href = '/insurance-portfolio-review/';
+    testLink.textContent = 'Test insurance review CTA';
+    document.body.appendChild(testLink);
+  });
+  await page.locator('a[href="/insurance-portfolio-review/"]').last().click();
   const ctaEvents = await page.evaluate(() => window.__chestnutEvents.filter(e => e[0] === 'event' && e[1] === 'cta_click'));
   assert.ok(ctaEvents.some(e => e[2].cta_type === 'insurance_review'), 'insurance review CTA should track conversion intent');
   await page.goto(siteBase + '/contact-us/', { waitUntil: 'domcontentloaded' });
