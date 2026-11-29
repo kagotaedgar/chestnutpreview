@@ -47,7 +47,7 @@ export const industries = [
     covers:['Property and fire insurance','Business interruption, where available and appropriately arranged','Public liability','WIBA and employee-related covers','Machinery breakdown and electronic equipment','Burglary and money','Motor and goods in transit where relevant'],
     info:['Buildings and improvements','Furniture, fixtures and equipment','Kitchen and refrigeration equipment','Stock and consumables','Payroll and employee numbers','Guest facilities and activities','Annual revenue and expected recovery period','Claims history'],
     faqs:[["Does ordinary property insurance cover hotel guests and operations?","Property cover alone may not address guest injury, staff injury, liability or interruption. Review property, liability, employee and revenue exposures together and confirm how the insurer treats your declared hotel operations."],["What should a hotel prepare for an insurance review?","Prepare property and contents values, occupancy and room count, facilities, staff and payroll, security and fire protection, current policies, claims history and any contracts or lender requirements."]],
-    related:['/business-property-insurance/','/business-property-insurance/business-interruption/','/public-liability-insurance-kenya/','/wiba-insurance-kenya/','/machinery-breakdown-insurance-kenya/']
+    related:['/insurance-for-hotels-kenya/checklist/','/business-property-insurance/','/business-property-insurance/business-interruption/','/public-liability-insurance-kenya/','/wiba-insurance-kenya/','/machinery-breakdown-insurance-kenya/']
   },
   {
     path:'/insurance-for-schools-kenya/', parent:'/insurance-by-industry/', label:'Schools & Colleges',
