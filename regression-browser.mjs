@@ -166,6 +166,7 @@ try {
   await page.setViewportSize({ width: 1365, height: 900 });
 
   // Mobile motor calculator interaction at phone width.
+  await page.goto(base, { waitUntil: 'networkidle' });
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await page.locator('#mc-form').count(), 1, 'calculator should load on mobile');
   const mobileCalcControls = await page.locator('#make, #year, #si, .mc-submit').evaluateAll(els => els.map(el => {
