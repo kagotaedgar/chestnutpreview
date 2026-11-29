@@ -56,7 +56,7 @@ export const guides = [
     path: '/insurance-guides/comprehensive-vs-third-party-motor-insurance/',
     parent: '/insurance-guides/',
     category: 'Motor',
-    title: 'Comprehensive vs Third-Party Motor Insurance Kenya | Chestnut',
+    title: 'Comprehensive vs Third-Party Motor Cover | Kenya',
     h1: 'Comprehensive vs third-party motor insurance in Kenya',
     desc: 'Understand the difference between comprehensive and third-party motor cover in Kenya, and how to choose based on your vehicle and budget.',
     answer: 'Third-party cover pays for injury or damage you cause to other people and their property. Comprehensive cover does that and also protects your own vehicle against accidental damage, fire and theft. If losing the vehicle would hurt you financially, comprehensive cover is usually the safer choice.',
