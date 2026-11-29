@@ -47,7 +47,7 @@
     if (h.indexOf('tel:') === 0) track('phone_click', { link_text: label, destination: h });
     else if (h.indexOf('wa.me') > -1) track('whatsapp_click', { link_text: label, destination: h });
     else if (h.indexOf('mailto:') === 0) track('email_click', { link_text: label, destination: h });
-    else if (h.indexOf('/get-a-quote') === 0) track('cta_click', { cta_type: 'quote', link_text: label, destination: h, page_location: location.pathname });
+    else if (h.indexOf('/get-a-quote') === 0) { track('cta_click', { cta_type: 'quote', link_text: label, destination: h, page_location: location.pathname }); track('quote_cta_click', { link_text: label, page_location: location.pathname }); }
     else if (h.indexOf('calendly.com') > -1 || h.indexOf('/contact-us') === 0) track('cta_click', { cta_type: 'consultation_or_contact', link_text: label, destination: h, page_location: location.pathname });
     else if (h.indexOf('/insurance-portfolio-review') === 0) track('cta_click', { cta_type: 'insurance_review', link_text: label, destination: h, page_location: location.pathname });
   });
@@ -93,6 +93,7 @@
     form.setAttribute('novalidate', '');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      track('form_submit_attempt', { form: form.getAttribute('data-chestnut-form') || 'unknown', page_location: location.pathname });
       if (form.querySelector('.hp input') && form.querySelector('.hp input').value) return; // honeypot
       var bad = null;
       form.querySelectorAll('input, select, textarea').forEach(function (el) {
@@ -104,7 +105,7 @@
         else if (el.type === 'tel' && v && !/^[+\d][\d\s\-()]{6,}$/.test(v)) msg = 'Enter a valid phone number.';
         fieldErr(el, msg); if (msg && !bad) bad = el;
       });
-      if (bad) { bad.focus(); say('bad', 'Please check the highlighted fields.'); return; }
+      if (bad) { track('form_validation_error', { form: form.getAttribute('data-chestnut-form') || 'unknown', field: bad.name || bad.id || 'unknown' }); bad.focus(); say('bad', 'Please check the highlighted fields.'); return; }
 
       var data = {}; new FormData(form).forEach(function (v, k) { if (k !== 'website') data[k] = v; });
       data._form = form.getAttribute('data-chestnut-form'); data._page = location.pathname;
@@ -113,14 +114,15 @@
       if (endpoint) {
         say('warn', 'Sending...');
         fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); syncConditional(); track('form_submit', { form: data._form }); say('ok', 'Thank you. Your enquiry has been sent. An advisor will get back to you.'); })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); syncConditional(); track('form_submit', { form: data._form, delivery: 'endpoint' }); track('form_delivery_success', { form: data._form, delivery: 'endpoint' }); say('ok', 'Thank you. Your enquiry has been sent. An advisor will get back to you.'); })
           .catch(function () { say('bad', 'We could not send your enquiry. Please try again, or contact us directly using the details on this page.'); });
       } else if (email) {
         var lines = Object.keys(data).filter(function (k) { return k.charAt(0) !== '_' && data[k]; }).map(function (k) { return k + ': ' + data[k]; });
         location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(form.getAttribute('data-subject') || 'Enquiry') + '&body=' + encodeURIComponent(lines.join('\n'));
-        track('form_submit', { form: data._form, route: 'mailto' });
+        track('form_email_open', { form: data._form, delivery: 'mailto' });
         say('warn', 'Your email app should now open with your enquiry filled in. Nothing is sent until you press send in your email app. This website does not store your details.');
       } else {
+        track('form_delivery_unavailable', { form: data._form });
         say('warn', 'Your details look complete, but this form is not connected to an inbox yet, so nothing has been sent or stored. Please use the contact details on this site instead.');
       }
     });
