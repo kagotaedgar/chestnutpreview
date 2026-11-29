@@ -276,7 +276,6 @@ p { margin: 0 0 var(--s4); }
 @media print { .site-header, .mobile-bar, .site-footer, .cta-band { display: none; } }
 
 /* Requested revision: Montserrat and product emphasis */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 .solution-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; }
 .solution-card { display:block; padding:1.35rem; border:1px solid var(--line); background:var(--white); border-top:4px solid var(--teal); border-radius:var(--radius); text-decoration:none; color:var(--ink); transition:transform .15s,box-shadow .15s; }
 .solution-card:hover { transform:translateY(-3px); box-shadow:0 8px 25px rgba(0,0,0,.08); }
