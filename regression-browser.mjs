@@ -144,6 +144,10 @@ try {
   await quoteForm.locator('button[type="submit"]').click();
   assert.match(await quoteForm.locator('.form-status').innerText(), /check the highlighted fields/i, 'quote form should show validation feedback');
   assert.equal(await quoteForm.locator('#name').getAttribute('aria-invalid'), 'true', 'required fields should be marked invalid');
+  const validationEvents = await page.evaluate(() => window.__chestnutEvents.filter(e => e[0] === 'event' && e[1] === 'form_validation_error'));
+  assert.ok(validationEvents.some(e => e[2].form === 'quote' && e[2].field === 'name'), 'invalid form should track form and field without collecting field values');
+  const submitAttempts = await page.evaluate(() => window.__chestnutEvents.filter(e => e[0] === 'event' && e[1] === 'form_submit_attempt'));
+  assert.ok(submitAttempts.some(e => e[2].form === 'quote'), 'form submission attempt should be tracked');
   await quoteForm.locator('#name').fill('Test User');
   await quoteForm.locator('#phone').fill('0712345678');
   await quoteForm.locator('#email').fill('test@example.com');
@@ -151,6 +155,8 @@ try {
   await quoteForm.locator('input[name="consent"]').check();
   await quoteForm.locator('button[type="submit"]').click();
   assert.match(await quoteForm.locator('.form-status').innerText(), /email app should now open|not connected/i, 'valid quote form should provide clear delivery status');
+  const emailOpenEvents = await page.evaluate(() => window.__chestnutEvents.filter(e => e[0] === 'event' && e[1] === 'form_email_open'));
+  assert.ok(emailOpenEvents.some(e => e[2].form === 'quote'), 'mailto fallback should be tracked as email-app opening, not as confirmed submission');
 
   // Conversion tracking should capture first form engagement and key CTA intent.
   await page.goto(siteBase + '/contact-us/', { waitUntil: 'domcontentloaded' });
@@ -180,6 +186,8 @@ try {
   await contactForm.locator('input[name="consent"]').check();
   await contactForm.locator('button[type="submit"]').click();
   assert.match(await contactForm.locator('.form-status').innerText(), /email app should now open|not connected/i, 'valid contact form should explain email delivery');
+  const contactEmailEvents = await page.evaluate(() => window.__chestnutEvents.filter(e => e[0] === 'event' && e[1] === 'form_email_open'));
+  assert.ok(contactEmailEvents.some(e => e[2].form === 'contact'), 'contact mailto fallback should emit email_open event');
 
   await page.setViewportSize({ width: 1365, height: 900 });
 
