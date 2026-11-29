@@ -84,7 +84,7 @@ p { margin: 0 0 var(--s4); }
 .nav-list a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .98rem; padding: var(--s2) 0; border-bottom: 2px solid transparent; }
 .nav-list a:hover, .nav-list a[aria-current="page"] { border-bottom-color: var(--red); color: var(--ink); }
 .nav-cta { display: none; }
-.menu-btn { background: none; border: 2px solid var(--ink); border-radius: var(--radius); padding: .55rem .9rem; font: 600 .95rem var(--font-body); cursor: pointer; color: var(--ink); }
+.menu-btn { background: none; border: 2px solid var(--ink); border-radius: var(--radius); padding: .55rem .9rem; min-height: 44px; font: 600 .95rem var(--font-body); cursor: pointer; color: var(--ink); }
 .mobile-menu { display: none; border-top: 1px solid var(--line); background: var(--paper); }
 .mobile-menu.open { display: block; }
 .mobile-menu ul { list-style: none; margin: 0; padding: var(--s4) 0 var(--s5); }
