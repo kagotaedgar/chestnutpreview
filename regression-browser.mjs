@@ -142,7 +142,7 @@ try {
   await quoteForm.locator('#name').fill('Test User');
   await quoteForm.locator('#phone').fill('0712345678');
   await quoteForm.locator('#email').fill('test@example.com');
-  await quoteForm.locator('#cover').selectOption({ label: 'Motor Insurance' }).catch(async () => quoteForm.locator('#cover').selectOption({ label: 'Motor' }));
+  await quoteForm.locator('#cover').selectOption('/motor-insurance-kenya/private-car/');
   await quoteForm.locator('input[name="consent"]').check();
   await quoteForm.locator('button[type="submit"]').click();
   assert.match(await quoteForm.locator('.form-status').innerText(), /email app should now open|not connected/i, 'valid quote form should provide clear delivery status');
