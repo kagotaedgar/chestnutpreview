@@ -3,6 +3,27 @@
 
 export const guides = [
   {
+    path: '/insurance-for-contractors-kenya/tender-checklist/',
+    parent: '/insurance-for-contractors-kenya/',
+    category: 'Contractors',
+    title: 'Contractor Insurance Tender Checklist Kenya | Chestnut',
+    h1: 'Contractor insurance checklist before submitting a tender',
+    desc: 'Review common insurance requirements before a Kenyan construction or contractor tender. Check CAR, liability, WIBA, plant, PI and contract-specific limits.',
+    answer: 'Before submitting a construction or contractor tender in Kenya, review the tender document for required insurance classes, limits, policy periods, endorsements, certificates and evidence of cover. Common requirements can include Contractors All Risks, public liability, WIBA, plant and machinery, motor, and professional indemnity where design or professional services are involved. The tender and contract determine what is actually required.',
+    sections: [
+      { h: '1. Read the insurance clause carefully', ul: ['List each required insurance class and the limit or sum insured', 'Check when cover must start and how long it must remain in force', 'Identify required endorsements, additional insureds, waiver wording or other special terms', 'Check whether evidence must be provided at tender stage, before site access or before contract signing', 'Confirm whether the requirement applies to subcontractors as well as the main contractor'] },
+      { h: '2. Contractors All Risks (CAR)', p: ['CAR is commonly considered for construction projects and can be structured around the contract works, materials and related insured interests. Review the project scope, contract value, temporary works, materials on site or in transit, testing and commissioning, existing property and any required maintenance period. Do not assume every item is automatically included; confirm the policy schedule and wording.'] },
+      { h: '3. Third-party and public liability', p: ['Construction activities can cause injury or damage to neighbouring property, visitors, pedestrians or other contractors. Check the tender limit, whether the policy must cover the specific project or operations, and any requirements for cross-liability or contractual liability wording.'] },
+      { h: '4. WIBA and employee-related cover', p: ['Prepare an accurate workforce and payroll declaration, including job categories, site workers, casual or seasonal staff and subcontractor arrangements. Check the tender wording for WIBA evidence and any additional group personal accident, medical or employer liability requirements. These benefits are not interchangeable; confirm each requested cover separately.'] },
+      { h: '5. Plant, machinery and vehicles', ul: ['Owned, hired or leased plant and equipment', 'Mobile plant working on site and transport between locations', 'Contractor vehicles and declared commercial use', 'Goods in transit for equipment, materials or tools', 'Whether the tender requires specified values, limits or certificates'] },
+      { h: '6. Professional indemnity for design or advice', p: ['If the contractor provides design, engineering, consulting, project management or other professional services, review whether PI is required. Confirm the services, limit, claims-made basis, retroactive date and continuity requirements. A standard CAR or public liability policy does not automatically replace professional indemnity.'] },
+      { h: '7. Create a tender insurance matrix', ul: ['Insurance class and tender clause', 'Required limit or sum insured', 'Policy period and project duration', 'Required endorsements and certificate wording', 'Insurer or provider eligibility requirements', 'Who must be insured: contractor, employer, subcontractor or project parties', 'Evidence required and deadline', 'Current policy status and any gap to be resolved'] },
+      { h: '8. Do not wait until award', p: ['Ask for clarification early if a requirement is unclear or if your existing policy cannot meet it. Obtain confirmation of insurer availability and terms before representing that a cover or endorsement will be in place. Premium, limits, wording and acceptance depend on underwriting and the insurer.'] }
+    ],
+    related: ['/insurance-for-contractors-kenya/', '/contractors-all-risks-insurance-kenya/', '/erection-all-risks-insurance-kenya/', '/public-liability-insurance-kenya/', '/wiba-insurance-kenya/', '/contractors-plant-machinery-insurance-kenya/', '/professional-indemnity-insurance-kenya/']
+  },
+
+  {
     path: '/insurance-for-hotels-kenya/checklist/',
     parent: '/insurance-for-hotels-kenya/',
     category: 'Hospitality',
