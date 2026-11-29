@@ -9,7 +9,7 @@ const basePrefix = '/chestnutpreview';
 const exists = (u) => { let clean = u.split('#')[0].split('?')[0]; if (clean.startsWith(basePrefix + '/')) clean = clean.slice(basePrefix.length); if (!clean || clean === '/') return true;
   if (/\.[a-z0-9]+$/i.test(clean)) return fs.existsSync(path.join(DIST, clean));
   return fs.existsSync(path.join(DIST, clean, 'index.html')); };
-const errs = [], titles = new Map(), descs = new Map();
+const errs = [], titles = new Map(), descs = new Map(), seoWarnings = [], sitemapPaths = new Set();
 const imageAudit = { total: 0, missingDimensions: 0, missingLoading: 0, missingAltAttribute: 0, emptyAlt: 0, informativeAlt: 0 };
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8'), url = toUrl(f);
@@ -17,9 +17,16 @@ for (const f of files) {
   const title = m(/<title>(.*?)<\/title>/), desc = m(/<meta name="description" content="(.*?)">/);
   const noindex = /content="noindex/.test(html);
   if (!noindex) {
-    if (!title) errs.push(`${url}: missing title`); else { if (titles.has(title)) errs.push(`${url}: duplicate title with ${titles.get(title)}`); titles.set(title, url); if (title.length > 70) errs.push(`${url}: title ${title.length} chars`); }
-    if (!desc) errs.push(`${url}: missing description`); else { if (descs.has(desc)) errs.push(`${url}: duplicate description with ${descs.get(desc)}`); descs.set(desc, url); if (desc.length > 175) errs.push(`${url}: description ${desc.length} chars`); }
-    if (!/rel="canonical"/.test(html)) errs.push(`${url}: no canonical`);
+    if (!title) errs.push(`${url}: missing title`); else { if (titles.has(title)) errs.push(`${url}: duplicate title with ${titles.get(title)}`); titles.set(title, url); if (title.length > 70) errs.push(`${url}: title ${title.length} chars`); if (title.length < 30 || title.length > 60) seoWarnings.push(`${url}: title length ${title.length} (recommended 30-60)`); }
+    if (!desc) errs.push(`${url}: missing description`); else { if (descs.has(desc)) errs.push(`${url}: duplicate description with ${descs.get(desc)}`); descs.set(desc, url); if (desc.length > 175) errs.push(`${url}: description ${desc.length} chars`); if (desc.length < 100 || desc.length > 160) seoWarnings.push(`${url}: description length ${desc.length} (recommended 100-160)`); }
+    const canonical = m(/<link rel="canonical" href="([^"]+)">/);
+    if (!canonical) errs.push(`${url}: no canonical`);
+    else if (canonical !== `https://www.chestnut.co.ke${url}`) errs.push(`${url}: canonical mismatch ${canonical}`);
+    const ogTitle = m(/<meta property="og:title" content="(.*?)">/), ogDesc = m(/<meta property="og:description" content="(.*?)">/), ogUrl = m(/<meta property="og:url" content="(.*?)">/);
+    if (ogTitle !== title) errs.push(`${url}: Open Graph title does not match page title`);
+    if (ogDesc !== desc) errs.push(`${url}: Open Graph description does not match meta description`);
+    if (ogUrl !== canonical) errs.push(`${url}: Open Graph URL does not match canonical`);
+    if (!/name="robots" content="index, follow/.test(html)) errs.push(`${url}: indexable page has missing/incorrect robots directive`);
   }
   const h1 = (html.match(/<h1[ >]/g) || []).length; if (h1 !== 1) errs.push(`${url}: ${h1} h1 tags`);
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
@@ -40,11 +47,13 @@ for (const f of files) {
   for (const [, j] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(j); } catch { errs.push(`${url}: invalid JSON-LD`); } }
 }
 const sm = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
-for (const [, loc] of sm.matchAll(/<loc>(.*?)<\/loc>/g)) { const p = loc.replace(/^https?:\/\/[^/]+/, ''); if (!exists(p)) errs.push(`sitemap: ${p} not built`); }
+for (const [, loc] of sm.matchAll(/<loc>(.*?)<\/loc>/g)) { const p = loc.replace(/^https?:\/\/[^/]+/, ''); sitemapPaths.add(p); if (!exists(p)) errs.push(`sitemap: ${p} not built`); }
+for (const f of files) { const html = fs.readFileSync(f, 'utf8'); const url = toUrl(f); if (!/content="noindex/.test(html) && !sitemapPaths.has(url)) errs.push(`sitemap: indexable page missing ${url}`); }
 for (const line of fs.readFileSync(path.join(DIST, '_redirects'), 'utf8').split('\n').filter(Boolean)) { const [, to] = line.split(' '); if (!exists(to)) errs.push(`redirect target missing: ${line}`); if (to === '/') errs.push(`redirect to homepage: ${line}`); }
 // every indexable page should be linked from somewhere
 const linked = new Set(); for (const f of files) for (const [, h] of fs.readFileSync(f, 'utf8').matchAll(/href="(\/[^"#?]*)"/g)) linked.add(h.startsWith(basePrefix + '/') ? h.slice(basePrefix.length) : h);
 for (const f of files) { const u = toUrl(f); if (u !== '/' && !u.endsWith('404.html') && !linked.has(u)) errs.push(`orphan page (no internal links): ${u}`); }
 console.log(`Checked ${files.length} pages.`);
 console.log(`Image audit: ${imageAudit.total} images; ${imageAudit.missingDimensions} missing width/height; ${imageAudit.missingLoading} missing loading attribute (optimization review); ${imageAudit.missingAltAttribute} missing alt attribute; ${imageAudit.emptyAlt} decorative empty alt; ${imageAudit.informativeAlt} informative alt.`);
+if (seoWarnings.length) { console.log(`SEO recommendations: ${seoWarnings.length}`); console.log(seoWarnings.slice(0, 40).join('\n')); if (seoWarnings.length > 40) console.log(`... ${seoWarnings.length - 40} more warnings`); }
 if (errs.length) { console.log(errs.join('\n')); process.exit(1); } else console.log('All checks passed.');
