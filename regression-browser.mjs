@@ -170,6 +170,7 @@ try {
     testLink.textContent = 'Test insurance review CTA';
     document.body.appendChild(testLink);
   });
+  await page.locator('a[href="/insurance-portfolio-review/"]').last().evaluate(link => link.addEventListener('click', event => event.preventDefault(), { once: true }));
   await page.locator('a[href="/insurance-portfolio-review/"]').last().click();
   const ctaEvents = await page.evaluate(() => window.__chestnutEvents.filter(e => e[0] === 'event' && e[1] === 'cta_click'));
   assert.ok(ctaEvents.some(e => e[2].cta_type === 'insurance_review'), 'insurance review CTA should track conversion intent');
