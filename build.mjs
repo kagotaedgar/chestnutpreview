@@ -373,13 +373,26 @@ hubPage({
     indexList(['/money-market-funds-kenya/', '/savings-and-education-plans-kenya/', '/pension-and-retirement-planning-kenya/']) + `</div></section>`
 });
 
-hubPage({
-  path: '/insurance-advisory-services/', label: 'Advisory Services',
-  title: 'Insurance Advisory Services Kenya | Review, Claims, Risk | Chestnut',
-  desc: 'Insurance portfolio reviews, claims assistance, business risk assessments and tender support from Chestnut Insurance Agency in Nairobi.',
-  h1: 'Advice that goes beyond buying a policy', lead: 'Insurance is only useful if it fits your risks and responds when you need it. Our advisory services help before you buy, at renewal and when a claim arises.',
-  body: `<section class="section"><div class="wrap"><div class="solution-cards advisory-service-cards">${services.map((s) => `<article class="solution-card"><h3><a href="${s.path}">${esc(s.label)}</a></h3><p>${esc(s.lead)}</p><a class="textlink" href="${s.path}">Explore service</a></article>`).join('')}</div></div></section>`
-});
+{
+  const p = '/insurance-advisory-services/';
+  const title = 'Insurance Advisory Services Kenya | Review, Claims, Risk | Chestnut';
+  const desc = 'Insurance portfolio reviews, claims assistance, business risk assessments and tender support from Chestnut Insurance Agency in Nairobi.';
+  const trail = crumbTrail(p, 'Advisory Services');
+  const body = `
+<section class="advisory-hero"><div class="wrap advisory-hero-grid">
+  <div class="advisory-hero-copy">
+    ${crumbsHtml(trail)}
+    <p class="eyebrow">Insurance advisory · Kenya</p>
+    <h1>Advice that goes beyond buying a policy</h1>
+    <p class="advisory-hero-lead">Insurance is only useful if it fits your risks and responds when you need it. Our advisory services help before you buy, at renewal and when a claim arises.</p>
+    <div class="btn-row advisory-hero-actions"><a class="btn btn-primary" href="/insurance-portfolio-review/">Request a portfolio review</a><a class="btn btn-ghost" href="${esc(consultationLink())}">Speak to an advisor</a></div>
+  </div>
+  <div class="advisory-hero-image"><img src="/images/website-generated/advisory-team.jpg" alt="African insurance advisory professionals collaborating with a client in a Nairobi office" width="1648" height="928" loading="eager" decoding="async"></div>
+</div></section>
+<section class="section"><div class="wrap"><div class="solution-cards advisory-service-cards">${services.map((s) => `<article class="solution-card"><h3><a href="${s.path}">${esc(s.label)}</a></h3><p>${esc(s.lead)}</p><a class="textlink" href="${s.path}">Explore service</a></article>`).join('')}</div></div></section>
+${ctaBand('Advice for the risks you actually face.', 'Tell us what you need help with and we will guide you through the next step.')}`;
+  emit(p, layout({ path:p, title, desc, body, schema:[{ '@type':'CollectionPage', url:abs(p), name:title, description:desc }, crumbsSchema(trail)] }));
+}
 
 // ---------------------------------------------------------------- service pages
 function serviceForm(kind, serviceLabel = 'Advisory service') {
