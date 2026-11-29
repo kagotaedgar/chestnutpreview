@@ -43,7 +43,7 @@ export const business = [
       ['Can I put everything on one policy?', 'Some insurers offer combined packages for small and medium businesses, which can be convenient. Larger or more specialised risks often need separate covers. The choice depends on what is available from insurers for your type of business.'],
       ['I already have insurance. Is a review still useful?', 'Yes. A review compares what you have with what you own and what your contracts require. It looks for gaps, overlaps and values that have gone out of date, ahead of renewal.']
     ],
-    related: ['/sme-insurance-kenya/', '/wiba-insurance-kenya/', '/public-liability-insurance-kenya/', '/professional-indemnity-insurance-kenya/', '/business-property-insurance/fire/', '/insurance-portfolio-review/', '/corporate-liability-insurance/', '/employee-benefits-insurance/', '/political-violence-terrorism-insurance-kenya/', '/event-liability-insurance-kenya/', '/employment-practices-liability-insurance-kenya/', '/key-person-insurance-kenya/',],
+    related: ['/sme-insurance-kenya/', '/wiba-insurance-kenya/', '/public-liability-insurance-kenya/', '/professional-indemnity-insurance-kenya/', '/business-property-insurance/fire/', '/insurance-portfolio-review/', '/insurance-by-industry/', '/machinery-breakdown-insurance-kenya/', '/project-bonds-insurance-kenya/', '/corporate-liability-insurance/', '/employee-benefits-insurance/', '/political-violence-terrorism-insurance-kenya/', '/event-liability-insurance-kenya/', '/employment-practices-liability-insurance-kenya/', '/key-person-insurance-kenya/',],
     guides: ['/sme-insurance-kenya/checklist/', '/business-insurance-kenya/renewal-checklist/']
   },
   {
