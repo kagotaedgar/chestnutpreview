@@ -75,7 +75,7 @@ export const business = [
     factors: ['Business type', 'Stock and equipment values', 'Premises and security', 'Employee numbers and payroll', 'Location', 'Claims history'],
     info: ['Business type and trading address', 'Estimated stock and equipment values', 'Number of employees and rough annual payroll', 'Security arrangements (alarm, guards, shutters)', 'Existing cover and renewal date, if any'],
     faqs: [
-      ['Is SME insurance a single product?', 'Usually it is a package or a set of covers arranged together. What is included varies by insurer and by the type of business. We help you list what you need and then approach suitable insurers.'],
+      ['Is SME insurance a single product?', 'Some insurers offer combined SME packages, while other covers may be arranged separately. We assess the business and recommend a combination based on its risks and what insurers offer.'],
       ['I run a one-person business. Do I still need cover?', 'If you hold stock, serve customers, or work from premises, some cover is usually sensible. If you employ anyone, work injury cover is generally a legal duty. We can help you separate what is required from what is advisable.']
     ],
     related: ['/business-insurance-kenya/', '/business-property-insurance/fire/', '/public-liability-insurance-kenya/', '/wiba-insurance-kenya/', '/sme-insurance-kenya/package/',],
