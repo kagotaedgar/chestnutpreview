@@ -64,6 +64,32 @@ try {
     assert.deepEqual(unlabeled, [], `visible form controls on ${route} should have accessible labels`);
   }
 
+  // Mobile viewport overflow audit across every generated page.
+  const htmlRoutes = [];
+  function collectHtml(dir, rel = '') {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isDirectory()) collectHtml(path.join(dir, entry.name), rel + entry.name + '/');
+      else if (entry.name === 'index.html') htmlRoutes.push('/' + rel);
+    }
+  }
+  collectHtml(DIST);
+  const mobileOverflow = [];
+  for (const width of [320, 390, 768]) {
+    await page.setViewportSize({ width, height: 850 });
+    for (const route of htmlRoutes) {
+      await page.goto(siteBase + route, { waitUntil: 'domcontentloaded' });
+      const metrics = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        scroll: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth
+      }));
+      if (metrics.scroll > metrics.viewport + 1 || metrics.body > metrics.viewport + 1) {
+        mobileOverflow.push({ width, route, ...metrics });
+      }
+    }
+  }
+  assert.deepEqual(mobileOverflow, [], 'pages should not have horizontal overflow at mobile/tablet widths');
+
   await page.goto(base, { waitUntil: 'networkidle' });
   assert.equal(await page.locator('.skip[href="#main"]').count(), 1, 'calculator should include a skip-to-content link');
   await page.keyboard.press('Tab');
