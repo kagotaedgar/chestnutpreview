@@ -10,6 +10,15 @@ const exists = (u) => { let clean = u.split('#')[0].split('?')[0]; if (clean.sta
   if (/\.[a-z0-9]+$/i.test(clean)) return fs.existsSync(path.join(DIST, clean));
   return fs.existsSync(path.join(DIST, clean, 'index.html')); };
 const errs = [], titles = new Map(), descs = new Map(), seoWarnings = [], sitemapPaths = new Set();
+// Performance guardrails: avoid duplicate external font loading and blocking scripts.
+const cssFile = path.join(DIST, 'styles.css');
+const appFile = path.join(DIST, 'app.js');
+if (fs.existsSync(cssFile) && /@import\s+url\(['"]https:\/\/fonts\.googleapis\.com/i.test(fs.readFileSync(cssFile, 'utf8'))) {
+  errs.push('styles.css: external Google Fonts @import duplicates the HTML font stylesheet and delays CSS processing');
+}
+if (fs.existsSync(appFile) && !/\bdefer\b/.test(files.map(f => fs.readFileSync(f, 'utf8')).join('\n').match(/<script[^>]+src="\/app\.js"[^>]*>/)?.[0] || '')) {
+  errs.push('app.js should be loaded with defer');
+}
 const imageAudit = { total: 0, missingDimensions: 0, missingLoading: 0, missingAltAttribute: 0, emptyAlt: 0, informativeAlt: 0 };
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8'), url = toUrl(f);
