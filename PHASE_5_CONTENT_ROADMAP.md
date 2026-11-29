@@ -29,7 +29,7 @@ Sources reviewed:
 Prioritize practical, decision-oriented content that targets a specific Kenyan buyer or operating scenario. Avoid generic articles that merely repeat product definitions.
 
 1. **Hospitality insurance checklist** — high commercial relevance and existing sector landing page; supports hotel/lodge/restaurant outreach. Implemented as `/insurance-for-hotels-kenya/checklist/`.
-2. **Hotel business interruption: how to estimate the recovery period** — supports hospitality property/interruption; requires careful explanation of policy basis, exclusions and indemnity period.
+2. **Hotel business interruption: how to estimate the recovery period** — implemented as `/insurance-for-hotels-kenya/business-interruption-guide/`; supports hospitality property/interruption with careful explanation of policy basis, exclusions and indemnity period.
 3. **WIBA for casual, seasonal and contract workers** — practical HR/payroll topic with links to WIBA product and employer guide.
 4. **Contractors' insurance before tender submission** — checklist of CAR/EAR, plant, liability, WIBA, PI where design exposure exists, and contract limits.
 5. **Professional indemnity claims-made: retroactive date and run-off explained** — high-value professional audience; continuity-focused.
@@ -73,3 +73,8 @@ A hospitality checklist guide has been added and linked from the Hotel & Hospita
 A contractor tender insurance checklist has been added and linked from the Contractors & Construction industry page. It helps readers map tender clauses to insurance classes and evidence requirements, while explicitly advising them to verify the actual tender and contract rather than assuming a standard list.
 
 Both initial content additions are now in the repository. The build, site checks, regression tests and preview deployment will be used as acceptance verification for the new guide routes and internal links.
+
+
+## Third implementation
+
+A hotel business interruption recovery-period guide has been added at `/insurance-for-hotels-kenya/business-interruption-guide/` and linked from the hospitality industry page. It explains scenario-based restoration timelines, seasonality, the indemnity period, continuing costs, financial information to prepare and policy caveats. The guide deliberately avoids promising compensation for all revenue loss or all closures.
