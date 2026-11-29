@@ -63,3 +63,7 @@ Once GA4 and Search Console are configured:
 - One commercial/transactional guide and one educational or timely article.
 - Quarterly refresh of the top 10 organic landing pages.
 - Build topical clusters rather than publishing unrelated posts.
+
+
+## First implementation
+A hospitality checklist guide has been added and linked from the Hotel & Hospitality industry page. It is the initial content cluster article for Phase 5 and will be validated through the normal build, site checks, browser regression and preview deployment workflow.
