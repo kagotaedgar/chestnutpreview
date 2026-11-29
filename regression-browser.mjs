@@ -84,7 +84,7 @@ try {
   const info = page.locator('.mc-info').first();
   await info.click();
   assert.equal(await info.getAttribute('aria-expanded'), 'true', 'info button should expand its explainer');
-  assert.ok(await info.nextElementSibling?.isVisible?.(), 'explainer should be visible'); // optional DOM API check
+  assert.equal(await info.locator('xpath=following-sibling::*[1]').isVisible(), true, 'explainer should be visible');
 
   assert.equal(failed, false, 'no uncaught browser errors should occur');
   console.log('PASS: calculator load, vehicle make search, year selection, comprehensive calculation, cover toggling, and info explainer.');
