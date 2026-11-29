@@ -5,6 +5,7 @@ import { site, hasContact } from './src/config.mjs';
 import { business } from './src/products-business.mjs';
 import { personal, financial } from './src/products-personal.mjs';
 import { guides } from './src/guides.mjs';
+import { industries } from './src/industries.mjs';
 import { legacy } from './src/redirects.mjs';
 import {
   esc, abs, registry, layout, crumbTrail, crumbsHtml, crumbsSchema, faqHtml, faqSchema, ul, indexList,
@@ -150,6 +151,7 @@ services.forEach((s) => add(s.path, s.label, '/insurance-advisory-services/', bl
 const personalHub = new Set(personal.filter((p) => p.parent === '/personal-insurance/' || p.path.startsWith('/motor') || p.path.startsWith('/medical') || p.path.startsWith('/travel')).map((p) => p.path));
 const allProducts = [...business, ...personal, ...financial];
 allProducts.forEach((p) => add(p.path, p.label, p.parent, blurbOf(p.lead)));
+industries.forEach((p) => add(p.path, p.label, p.parent, blurbOf(p.lead)));
 guides.forEach((g) => add(g.path, g.h1.replace(/^./, (c) => c.toUpperCase()), g.parent));
 
 // ---------------------------------------------------------------- helpers
@@ -159,6 +161,28 @@ const heroCtas = (p, who = 'a quote') => `<div class="btn-row"><a class="btn btn
 const disclaimer = '<p class="callout callout-teal"><strong>General information only.</strong> What is covered, the terms and the premium depend on the insurer\u2019s policy wording, your circumstances and the information you disclose. Nothing here is a promise of cover.</p>';
 
 // ---------------------------------------------------------------- product pages
+// ---------------------------------------------------------------- industry-specific pages
+function industryPages() {
+  for (const p of industries) {
+    const trail = crumbTrail(p.path, p.label);
+    const indexPage = Boolean(p.cards);
+    const body = indexPage ? `
+<section class="page-hero"><div class="wrap">${crumbsHtml(trail)}<p class="eyebrow">Business insurance · Kenya</p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p></div></section>
+<section class="section"><div class="wrap"><div class="solution-featured industry-cards">${p.cards.map(([h,t,url])=>`<a class="solution-feature" href="${url}"><div class="solution-feature-content"><div><h3>${esc(h)}</h3><p>${esc(t)}</p><span class="solution-link">Explore sector <span aria-hidden="true">→</span></span></div></div></a>`).join('')}</div>${ctaBand()}</div></section>` : `
+<section class="page-hero"><div class="wrap">${crumbsHtml(trail)}<p class="eyebrow">Industry insurance · Kenya</p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="btn-row"><a class="btn btn-primary" href="/get-a-quote/?cover=${encodeURIComponent(p.path)}">Request a quote</a><a class="btn btn-ghost" href="${esc(consultationLink())}">Speak to an advisor</a></div></div></section>
+<section class="section"><div class="wrap"><div class="product-grid"><article class="prose">
+<h2>Risks to consider</h2>${p.risks.map(([h,t])=>`<div class="risk"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}
+<h2>Insurance covers to discuss</h2>${ul(p.covers)}
+<h2>What to have ready</h2>${ul(p.info)}
+<h2>How Chestnut can help</h2><p>We can review your activities, property, people, contracts and existing insurance, then help you request and compare suitable options. The appropriate cover depends on the details of your risk and insurer underwriting.</p>
+<p class="callout callout-teal"><strong>Important:</strong> The appropriate cover depends on your activities, policy terms, insurer underwriting and availability. This page is general information, not a guarantee that any particular risk is covered.</p>
+</article><aside class="aside"><div class="aside-box"><h2>Related insurance</h2>${indexList(p.related)}</div><div class="aside-box"><h2>Start a conversation</h2><p>Tell us about your operations and what you need to protect.</p><a class="btn btn-primary" href="/get-a-quote/?cover=${encodeURIComponent(p.path)}">Request a quote</a></div></aside></div></div></section>
+${ctaBand('Let us review your business risks.', 'Share your business details and we will help you identify the insurance options to discuss.')}`;
+    emit(p.path, layout({ path:p.path, title:p.title, desc:p.desc, body, schema:[{ '@type':indexPage?'CollectionPage':'WebPage', '@id':abs(p.path)+'#page', url:abs(p.path), name:p.title, description:p.desc, isPartOf:{'@id':abs('/#website')} }, crumbsSchema(trail)] }));
+  }
+}
+industryPages();
+
 function businessLandingPage(p) {
   const trail = crumbTrail(p.path, p.label);
   const coverGroups = [
