@@ -67,3 +67,7 @@ Once GA4 and Search Console are configured:
 
 ## First implementation
 A hospitality checklist guide has been added and linked from the Hotel & Hospitality industry page. It is the initial content cluster article for Phase 5 and will be validated through the normal build, site checks, browser regression and preview deployment workflow.
+
+
+## Second implementation
+A contractor tender insurance checklist has been added and linked from the Contractors & Construction industry page. It helps readers map tender clauses to insurance classes and evidence requirements, while explicitly advising them to verify the actual tender and contract rather than assuming a standard list.
