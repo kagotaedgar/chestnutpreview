@@ -634,7 +634,7 @@ ${ctaBand()}`;
 }
 
 // ---------------------------------------------------------------- redirects + migration doc
-const redirectLines = [];
+const redirectMap = new Map();
 const rows = [];
 for (const [old, target, fallback, note] of legacy) {
   let dest = null, status = '';
@@ -642,9 +642,10 @@ for (const [old, target, fallback, note] of legacy) {
   if (registry.has(target)) { dest = target; status = 'OK'; }
   else if (fallback && registry.has(fallback)) { dest = fallback; status = `INTERIM (preferred ${target} not built)`; }
   else status = `UNRESOLVED (no page for ${target})`;
-  if (dest) redirectLines.push(`${old} ${dest} 301`, `${old}/ ${dest} 301`);
+  if (dest) { const base = old.replace(/\/+$/, ''); redirectMap.set(base, dest); redirectMap.set(`${base}/`, dest); }
   rows.push([old, dest || '-', status, note]);
 }
+const redirectLines = [...redirectMap.entries()].map(([from, to]) => `${from} ${to} 301`);
 
 // ---------------------------------------------------------------- write dist
 fs.rmSync(DIST, { recursive: true, force: true });
