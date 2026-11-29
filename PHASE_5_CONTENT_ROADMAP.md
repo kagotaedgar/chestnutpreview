@@ -71,3 +71,5 @@ A hospitality checklist guide has been added and linked from the Hotel & Hospita
 
 ## Second implementation
 A contractor tender insurance checklist has been added and linked from the Contractors & Construction industry page. It helps readers map tender clauses to insurance classes and evidence requirements, while explicitly advising them to verify the actual tender and contract rather than assuming a standard list.
+
+Both initial content additions are now in the repository. The build, site checks, regression tests and preview deployment will be used as acceptance verification for the new guide routes and internal links.
