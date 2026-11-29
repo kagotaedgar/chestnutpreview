@@ -111,6 +111,64 @@ try {
   assert.equal(await mobileMenu.isVisible(), false, 'Escape should close mobile menu');
   assert.equal(await menuButton.getAttribute('aria-expanded'), 'false', 'mobile menu expanded state should reset');
   assert.equal(await page.evaluate(() => document.activeElement.classList.contains('menu-btn')), true, 'focus should return to menu button after Escape');
+  // Test each mobile navigation destination and verify the menu closes after selection.
+  const expectedMobileRoutes = ['/', '/insurance-solutions/', '/business-insurance-kenya/', '/insurance-advisory-services/', '/insurance-guides/', '/contact-us/'];
+  const navLinks = mobileMenu.locator('a');
+  assert.equal(await navLinks.count(), expectedMobileRoutes.length, 'mobile navigation should expose all expected destinations');
+  for (let i = 0; i < expectedMobileRoutes.length; i++) {
+    await menuButton.click();
+    const link = navLinks.nth(i);
+    await link.click();
+    await page.waitForLoadState('domcontentloaded');
+    assert.equal(new URL(page.url()).pathname.replace('/chestnutpreview', ''), expectedMobileRoutes[i], 'mobile menu link should route correctly');
+    assert.equal(await page.locator('#mobile-menu').isVisible(), false, 'menu should close after navigation');
+    await page.goto(siteBase + '/contact-us/', { waitUntil: 'domcontentloaded' });
+  }
+
+  // Sticky mobile actions should be present, correctly linked and usable.
+  const quoteAction = page.locator('.mobile-bar a').filter({ hasText: 'Get a quote' });
+  const whatsappAction = page.locator('.mobile-bar a').filter({ hasText: 'WhatsApp' });
+  assert.equal(await quoteAction.getAttribute('href'), '/get-a-quote/', 'sticky quote action should link to quote page');
+  assert.match(await whatsappAction.getAttribute('href'), /^https:\/\/wa\.me\/254721233951/, 'sticky WhatsApp action should use Chestnut contact');
+  await quoteAction.click();
+  assert.equal(new URL(page.url()).pathname.replace('/chestnutpreview', ''), '/get-a-quote/', 'sticky quote action should navigate to quote form');
+  await page.goto(siteBase + '/get-a-quote/', { waitUntil: 'domcontentloaded' });
+
+  // Form validation should provide accessible errors and not launch email with incomplete data.
+  const quoteForm = page.locator('form[data-chestnut-form="quote"]');
+  await quoteForm.locator('button[type="submit"]').click();
+  assert.match(await quoteForm.locator('.form-status').innerText(), /check the highlighted fields/i, 'quote form should show validation feedback');
+  assert.equal(await quoteForm.locator('#name').getAttribute('aria-invalid'), 'true', 'required fields should be marked invalid');
+  await quoteForm.locator('#name').fill('Test User');
+  await quoteForm.locator('#phone').fill('0712345678');
+  await quoteForm.locator('#email').fill('test@example.com');
+  await quoteForm.locator('#cover').selectOption({ label: 'Motor Insurance' }).catch(async () => quoteForm.locator('#cover').selectOption({ label: 'Motor' }));
+  await quoteForm.locator('input[name="consent"]').check();
+  await quoteForm.locator('button[type="submit"]').click();
+  assert.match(await quoteForm.locator('.form-status').innerText(), /email app should now open|not connected/i, 'valid quote form should provide clear delivery status');
+
+  // Contact form validation and successful prefilled-email feedback.
+  await page.goto(siteBase + '/contact-us/', { waitUntil: 'domcontentloaded' });
+  const contactForm = page.locator('form[data-chestnut-form="contact"]');
+  await contactForm.locator('button[type="submit"]').click();
+  assert.match(await contactForm.locator('.form-status').innerText(), /check the highlighted fields/i, 'contact form should show validation feedback');
+  await contactForm.locator('#name').fill('Test User');
+  await contactForm.locator('#email').fill('test@example.com');
+  await contactForm.locator('#message').fill('Regression test enquiry');
+  await contactForm.locator('input[name="consent"]').check();
+  await contactForm.locator('button[type="submit"]').click();
+  assert.match(await contactForm.locator('.form-status').innerText(), /email app should now open|not connected/i, 'valid contact form should explain email delivery');
+
+  await page.setViewportSize({ width: 1365, height: 900 });
+
+  // Mobile motor calculator interaction at phone width.
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await page.locator('#mc-form').count(), 1, 'calculator should load on mobile');
+  const mobileCalcControls = await page.locator('#make, #year, #si, .mc-submit').evaluateAll(els => els.map(el => {
+    const r = el.getBoundingClientRect();
+    return { left: r.left, right: r.right, width: r.width, height: r.height };
+  }));
+  assert.ok(mobileCalcControls.every(r => r.left >= -1 && r.right <= 391 && r.height >= 32), 'calculator controls should fit within phone viewport and remain usable');
   await page.setViewportSize({ width: 1365, height: 900 });
 
   assert.equal(await page.locator('#mc-form').count(), 1, 'calculator form should load');
