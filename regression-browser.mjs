@@ -60,7 +60,8 @@ try {
   await page.locator('#make').fill('Toyota');
   const makeOption = page.getByRole('option', { name: 'Toyota', exact: true });
   await makeOption.waitFor({ state: 'visible', timeout: 10000 });
-  await page.locator('#make').press('ArrowDown');\n  await page.locator('#make').press('Enter');
+  await page.locator('#make').press('ArrowDown');
+  await page.locator('#make').press('Enter');
   assert.equal(await page.locator('#make').inputValue(), 'Toyota', 'make selection should populate input');
 
   // Year selector should remain usable and contain the selected value.
