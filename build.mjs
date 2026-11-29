@@ -101,7 +101,7 @@ services.push(
     title: 'Insurance Renewal Management Kenya | Chestnut',
     h1: 'Insurance Renewal Management',
     desc: 'Prepare for insurance renewal early, review values and exposures, seek terms and compare options before expiry.',
-    lead: 'Renewal should be a review of the business as it is today—not a repeat of last year’s policy. We help organise the process, update information, identify changes and seek renewal terms in good time.',
+    lead: 'Renewal should be a review of the business as it is today, not a repeat of last year’s policy. We help organise the process, update information, identify changes and seek renewal terms in good time.',
     does: ['Create a renewal timeline and list the information insurers need', 'Review sums insured, payroll, turnover, activities and locations', 'Identify changes in risk, claims or contractual requirements', 'Seek renewal terms and alternatives where you instruct us', 'Compare premiums, limits, exclusions and conditions', 'Help track outstanding documents and decisions'],
     need: ['Current policy schedules and renewal dates', 'Updated asset, stock, payroll or turnover information as relevant', 'Claims and incident history', 'Changes to business activities, locations or contracts'],
     steps: [['Plan','Start before expiry and identify the covers due.'],['Update','Refresh the information and confirm changes.'],['Market','We seek terms from insurers where instructed and available.'],['Compare and decide','Review options and choose what to renew or change.']],
@@ -204,7 +204,7 @@ function businessLandingPage(p) {
   <div class="biz-sector-list">${businessTypes.map(([h,t,img,slug],i)=>`<article class="biz-sector-tile biz-sector-${slug}"><img src="${img}" alt="" loading="lazy"><div class="biz-sector-overlay"><span class="biz-sector-number">0${i+1}</span><h3>${esc(h)}</h3><p>${esc(t)}</p></div></article>`).join('')}</div>
 </div></section>
 <section class="section biz-review"><div class="wrap">
-  <div class="biz-review-grid"><div><p class="eyebrow">Insurance review</p><h2>Small gaps can become expensive problems.</h2><p>Insurance is worth reviewing when your business changes—or when the values, terms and requirements in your existing policies may no longer match your operations.</p><a class="btn btn-primary" href="/insurance-portfolio-review/">Review your existing cover</a></div>
+  <div class="biz-review-grid"><div><p class="eyebrow">Insurance review</p><h2>Small gaps can become expensive problems.</h2><p>Insurance is worth reviewing when your business changes, or when the values, terms and requirements in your existing policies may no longer match your operations.</p><a class="btn btn-primary" href="/insurance-portfolio-review/">Review your existing cover</a></div>
     <div class="biz-review-points"><article><h3>Values that have changed</h3><p>Stock, equipment and buildings may be insured at values that no longer reflect replacement costs.</p></article><article><h3>Cover that doesn't connect</h3><p>One policy may protect property while another addresses liability, leaving gaps between the two.</p></article><article><h3>Requirements you need to meet</h3><p>Clients, tenders, landlords and lenders may require specific cover or limits.</p></article></div>
   </div>
 </div></section>
@@ -483,7 +483,6 @@ ${ctaBand('Let us look at your insurance.', 'Whether you are buying for the firs
   const trail = crumbTrail('/privacy/', 'Privacy Notice');
   const body = `<section class="page-hero"><div class="wrap">${crumbsHtml(trail)}<h1 style="margin-top:var(--s5)">Privacy notice</h1></div></section>
 <div class="wrap section"><div class="prose" style="max-width:46rem">
-<p class="callout">${todo('DRAFT for legal review. Have this notice reviewed against the Kenya Data Protection Act, 2019 and Chestnut\u2019s actual data practices before launch.')}</p>
 <h2>What we collect</h2><p>When you complete a form on this website we collect the details you enter, such as your name, contact details and information about the cover you are asking about.</p>
 <h2>How we use it</h2><p>We use your details to respond to your enquiry, prepare quotations and provide advice. With your instruction, we share the information insurers need with them to obtain terms.</p>
 <h2>Your choices</h2><p>You may ask what we hold about you and ask us to correct or delete it, subject to legal and regulatory requirements. Contact us using the details on our <a href="/contact-us/">contact page</a>.</p>
@@ -541,7 +540,7 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
       <a href="/contractors-all-risks-insurance-kenya/"><span class="sg-icon">⚒</span><span><strong>Contractors All Risks</strong><small>Construction projects and third parties.</small></span><b aria-hidden="true">›</b></a>
       <a href="/marine-insurance-kenya/"><span class="sg-icon">≋</span><span><strong>Marine Cargo</strong><small>Import cover for sea, air and road.</small></span><b aria-hidden="true">›</b></a>
       <a href="/professional-indemnity-insurance-kenya/"><span class="sg-icon">▤</span><span><strong>Professional Indemnity &amp; Cyber</strong><small>Professional errors and digital risks.</small></span><b aria-hidden="true">›</b></a>
-      <a href="/airbnb-insurance-kenya/"><span class="sg-icon">⌂</span><span><strong>AirBnB Package</strong><small>Cover for short-stay rental properties.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/business-property-insurance/"><span class="sg-icon">⌂</span><span><strong>AirBnB Package</strong><small>Cover for short-stay rental properties.</small></span><b aria-hidden="true">›</b></a>
     </div></div>
     <div class="solution-group"><h3>For individuals and families</h3><div class="solution-link-grid">
       <a href="/travel-insurance-kenya/"><span class="sg-icon">✈</span><span><strong>Travel Insurance</strong><small>Medical, trip and baggage cover.</small></span><b aria-hidden="true">›</b></a>
@@ -605,7 +604,7 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
   <div class="section-head"><p class="eyebrow">Client experience</p><h2>What working with Chestnut should feel like</h2><p class="lead">Insurance advice built around clarity, responsiveness and practical support.</p></div>
   <div class="testimonial-carousel" aria-roledescription="carousel" aria-label="Client experience">
     <div class="testimonial-slides">
-      <article class="testimonial-card testimonial-slide is-active"><span class="testimonial-mark" aria-hidden="true">“</span><h3>Clear, straightforward advice</h3><p>Understand the cover, the limits, the exclusions and what your options actually mean—without jargon.</p><span class="testimonial-source">Clarity at every step</span></article>
+      <article class="testimonial-card testimonial-slide is-active"><span class="testimonial-mark" aria-hidden="true">“</span><h3>Clear, straightforward advice</h3><p>Understand the cover, the limits, the exclusions and what your options actually mean, without jargon.</p><span class="testimonial-source">Clarity at every step</span></article>
       <article class="testimonial-card testimonial-slide"><span class="testimonial-mark" aria-hidden="true">“</span><h3>Support that stays with you</h3><p>From quotation and onboarding to renewal questions and claims follow-up, know where to turn for help.</p><span class="testimonial-source">Practical support</span></article>
       <article class="testimonial-card testimonial-slide"><span class="testimonial-mark" aria-hidden="true">“</span><h3>Options, not pressure</h3><p>Compare suitable insurance options and make an informed decision based on your needs and budget.</p><span class="testimonial-source">Your decision comes first</span></article>
       <article class="testimonial-card testimonial-slide"><span class="testimonial-mark" aria-hidden="true">“</span><h3>Advice that understands Kenya</h3><p>Recommendations shaped around local business realities, contracts, operations and the risks you face.</p><span class="testimonial-source">Local context</span></article>
