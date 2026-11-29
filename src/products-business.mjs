@@ -43,7 +43,7 @@ export const business = [
       ['Can I put everything on one policy?', 'Some insurers offer combined packages for small and medium businesses, which can be convenient. Larger or more specialised risks often need separate covers. The choice depends on what is available from insurers for your type of business.'],
       ['I already have insurance. Is a review still useful?', 'Yes. A review compares what you have with what you own and what your contracts require. It looks for gaps, overlaps and values that have gone out of date, ahead of renewal.']
     ],
-    related: ['/sme-insurance-kenya/', '/wiba-insurance-kenya/', '/public-liability-insurance-kenya/', '/professional-indemnity-insurance-kenya/', '/business-property-insurance/fire/', '/insurance-portfolio-review/'],
+    related: ['/sme-insurance-kenya/', '/wiba-insurance-kenya/', '/public-liability-insurance-kenya/', '/professional-indemnity-insurance-kenya/', '/business-property-insurance/fire/', '/insurance-portfolio-review/' '/corporate-liability-insurance/', '/employee-benefits-insurance/', '/political-violence-terrorism-insurance-kenya/',],
     guides: ['/sme-insurance-kenya/checklist/', '/business-insurance-kenya/renewal-checklist/']
   },
   {
@@ -78,7 +78,7 @@ export const business = [
       ['Is SME insurance a single product?', 'Usually it is a package or a set of covers arranged together. What is included varies by insurer and by the type of business. We help you list what you need and then approach suitable insurers.'],
       ['I run a one-person business. Do I still need cover?', 'If you hold stock, serve customers, or work from premises, some cover is usually sensible. If you employ anyone, work injury cover is generally a legal duty. We can help you separate what is required from what is advisable.']
     ],
-    related: ['/business-insurance-kenya/', '/business-property-insurance/fire/', '/public-liability-insurance-kenya/', '/wiba-insurance-kenya/'],
+    related: ['/business-insurance-kenya/', '/business-property-insurance/fire/', '/public-liability-insurance-kenya/', '/wiba-insurance-kenya/' '/sme-insurance-kenya/package/',],
     guides: ['/sme-insurance-kenya/checklist/']
   },
   {
@@ -255,7 +255,7 @@ export const business = [
     factors: ['Construction and use of the building', 'Sums insured', 'Fire protection and security', 'Location', 'Claims history'],
     info: ['Property addresses and construction', 'Values of buildings, contents and stock', 'Fire and security arrangements', 'Annual gross profit or revenue for interruption cover'],
     faqs: [['Do I need to insure the building if I rent?', 'Usually the landlord insures the structure, but your lease may say otherwise. You normally insure your own stock, fittings and liability. Check your lease.']],
-    related: ['/business-property-insurance/fire/', '/business-property-insurance/business-interruption/', '/business-property-insurance/burglary/', '/sme-insurance-kenya/'],
+    related: ['/business-property-insurance/fire/', '/business-property-insurance/business-interruption/', '/business-property-insurance/burglary/', '/sme-insurance-kenya/' '/political-violence-terrorism-insurance-kenya/',],
     guides: ['/business-insurance-kenya/renewal-checklist/']
   },
   {
@@ -363,7 +363,7 @@ export const business = [
     factors: ['Project value or equipment value', 'Duration', 'Location and ground conditions', 'Type of equipment', 'Contractor experience'],
     info: ['Project or equipment description', 'Values', 'Duration and location', 'Parties involved'],
     faqs: [['Which engineering cover do I need?', 'A construction project needs contractors all risks. Equipment in use needs breakdown or plant cover. We help you choose by asking what could stop your project or business.']],
-    related: ['/contractors-all-risks-insurance-kenya/', '/contractors-plant-machinery-insurance-kenya/', '/public-liability-insurance-kenya/'],
+    related: ['/contractors-all-risks-insurance-kenya/', '/contractors-plant-machinery-insurance-kenya/', '/public-liability-insurance-kenya/' '/machinery-breakdown-insurance-kenya/',],
     guides: []
   },
   {
