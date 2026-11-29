@@ -24,7 +24,7 @@ export const personal = [
     path: '/motor-insurance-kenya/private-car/',
     parent: '/motor-insurance-kenya/',
     label: 'Private Car',
-    title: 'Private Car Insurance Kenya | Comprehensive & Third Party | Chestnut',
+    title: 'Private Car Insurance Kenya | Comprehensive | Chestnut',
     h1: 'Private Car Insurance in Kenya',
     desc: 'Private car insurance in Kenya: comprehensive, third party, fire and theft. Understand what is covered and request options.',
     lead: 'Private car insurance covers a vehicle used for social, domestic and pleasure purposes. You choose between comprehensive cover for your own car and a lower level of cover that protects you mainly against claims from others.',
