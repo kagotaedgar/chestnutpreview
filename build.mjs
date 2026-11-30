@@ -379,17 +379,17 @@ hubPage({
   const desc = 'Insurance portfolio reviews, claims assistance, business risk assessments and tender support from Chestnut Insurance Agency in Nairobi.';
   const trail = crumbTrail(p, 'Advisory Services');
   const body = `
-<section class="advisory-hero"><div class="wrap advisory-hero-grid">
+<section class="advisory-hero"><div class="wrap advisory-hero-frame"><div class="advisory-hero-grid">
   <div class="advisory-hero-copy">
     ${crumbsHtml(trail)}
-    <p class="eyebrow">Insurance advisory · Kenya</p>
+    <p class="eyebrow">Advisory services</p>
     <h1>Advice that goes beyond buying a policy</h1>
-    <p class="advisory-hero-lead">Insurance is only useful if it fits your risks and responds when you need it. Our advisory services help before you buy, at renewal and when a claim arises.</p>
-    <div class="btn-row advisory-hero-actions"><a class="btn btn-primary" href="/insurance-portfolio-review/">Request a portfolio review</a><a class="btn btn-ghost" href="${esc(consultationLink())}">Speak to an advisor</a></div>
+    <p class="advisory-hero-lead">Insurance is only useful if it fits your risks and responds when you need it. We help before you buy, at renewal and when a claim arises.</p>
+    <div class="btn-row advisory-hero-actions"><a class="btn btn-primary" href="${esc(consultationLink())}">Talk to an advisor</a><a class="btn btn-ghost" href="#advisory-services">Browse the nine services</a></div>
   </div>
-  <div class="advisory-hero-image"><img src="/images/website-generated/home-advisory.jpg" alt="African insurance advisory professionals collaborating with a client in a Nairobi office" width="1648" height="928" loading="eager" decoding="async"></div>
-</div></section>
-<section class="section"><div class="wrap"><div class="solution-cards advisory-service-cards">${services.map((s) => `<article class="solution-card"><h3><a href="${s.path}">${esc(s.label)}</a></h3><p>${esc(s.lead)}</p><a class="textlink" href="${s.path}">Explore service</a></article>`).join('')}</div></div></section>
+  <div class="advisory-hero-image"><img src="/images/website-generated/home-advisory.jpg" alt="African insurance advisory professionals collaborating with a client" width="1648" height="928" loading="eager" decoding="async"></div>
+</div></div></section>
+<section class="section advisory-services-section" id="advisory-services"><div class="wrap"><div class="advisory-services-heading"><h2>Nine ways we help</h2><p>Before you buy, at renewal and when a claim arises</p></div><div class="solution-cards advisory-service-cards">${services.map((s, i) => `<article class="solution-card advisory-service-card advisory-service-card-${i+1}"><span class="advisory-service-number" aria-hidden="true">${i+1}</span><h3><a href="${s.path}">${esc(s.label)}</a></h3><p>${esc(s.lead)}</p><a class="textlink" href="${s.path}">Learn more <span aria-hidden="true">→</span></a></article>`).join('')}</div></div></section>
 ${ctaBand('Advice for the risks you actually face.', 'Tell us what you need help with and we will guide you through the next step.')}`;
   emit(p, layout({ path:p, title, desc, body, schema:[{ '@type':'CollectionPage', url:abs(p), name:title, description:desc }, crumbsSchema(trail)] }));
 }
