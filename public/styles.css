@@ -819,3 +819,12 @@ p { margin: 0 0 var(--s4); }
     rgba(248,245,239,.08) 9%,
     rgba(248,245,239,0) 14%);
 }
+
+/* Advisory hero: minimal fade confined to photo edge */
+.advisory-hero-image-led .advisory-hero-image::before {
+  background:linear-gradient(90deg,
+    #f8f5ef 0%,
+    rgba(248,245,239,.55) 1.5%,
+    rgba(248,245,239,.18) 3.5%,
+    rgba(248,245,239,0) 7%);
+}
