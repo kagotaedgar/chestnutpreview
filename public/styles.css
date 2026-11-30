@@ -907,3 +907,14 @@ p { margin: 0 0 var(--s4); }
  .solution-product-card p { font-size:.88rem; }
  .solution-audience-feature { min-height:230px; }
 }
+
+/* Uploaded Insurance Solutions imagery */
+.solutions-hero-visual {
+  background-image: url('/images/website-generated/insurance-solutions-hero.avif');
+  background-size: cover;
+  background-position: center;
+  border: 0;
+}
+.solutions-hero-visual-label,
+.solutions-hero-visual-orbit,
+.solutions-hero-visual-shapes { display:none; }
