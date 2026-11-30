@@ -760,3 +760,26 @@ p { margin: 0 0 var(--s4); }
   .advisory-hero-frame { padding:1rem; }
   .advisory-hero-image::after { right:-.35rem; bottom:-.35rem; }
 }
+
+/* Advisory hero: image-led treatment with soft fade toward left copy */
+.advisory-hero-image-led { padding:clamp(1rem,2vw,1.75rem) 0; background:#f8f5ef; }
+.advisory-hero-image-led .advisory-hero-frame { position:relative; overflow:hidden; border:0; padding:0; min-height:clamp(420px,46vw,610px); background:#f8f5ef; }
+.advisory-hero-image-led .advisory-hero-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:0; min-height:inherit; align-items:stretch; }
+.advisory-hero-image-led .advisory-hero-copy { position:relative; z-index:2; display:flex; flex-direction:column; justify-content:center; padding:clamp(1.25rem,3vw,3.25rem); max-width:650px; }
+.advisory-hero-image-led .advisory-hero-copy h1 { font-size:clamp(2.2rem,4vw,4.2rem); line-height:1.02; max-width:12ch; margin:.65rem 0 1rem; }
+.advisory-hero-image-led .advisory-hero-lead { max-width:48ch; font-size:clamp(1rem,1.2vw,1.15rem); line-height:1.65; }
+.advisory-hero-image-led .advisory-hero-image { position:relative; z-index:1; overflow:hidden; border-radius:0; min-height:inherit; }
+.advisory-hero-image-led .advisory-hero-image::after { content:none; }
+.advisory-hero-image-led .advisory-hero-image::before { content:""; position:absolute; z-index:2; inset:0; pointer-events:none; background:linear-gradient(90deg,#f8f5ef 0%,rgba(248,245,239,.92) 9%,rgba(248,245,239,.52) 27%,rgba(248,245,239,0) 48%); }
+.advisory-hero-image-led .advisory-hero-image img { width:100%; height:100%; min-height:inherit; max-height:none; aspect-ratio:auto; object-fit:cover; object-position:center; border-radius:0; box-shadow:none; }
+@media (min-width:900px) {
+ .advisory-hero-image-led .advisory-hero-grid { grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr); }
+}
+@media (max-width:760px) {
+ .advisory-hero-image-led .advisory-hero-frame { min-height:0; }
+ .advisory-hero-image-led .advisory-hero-grid { grid-template-columns:1fr; }
+ .advisory-hero-image-led .advisory-hero-copy { padding:1.5rem 1.25rem 1rem; }
+ .advisory-hero-image-led .advisory-hero-copy h1 { font-size:clamp(2rem,9vw,3rem); }
+ .advisory-hero-image-led .advisory-hero-image { min-height:280px; height:38vw; }
+ .advisory-hero-image-led .advisory-hero-image::before { background:linear-gradient(180deg,#f8f5ef 0%,rgba(248,245,239,.35) 20%,rgba(248,245,239,0) 48%); }
+}
