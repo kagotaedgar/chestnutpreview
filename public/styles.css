@@ -783,3 +783,29 @@ p { margin: 0 0 var(--s4); }
  .advisory-hero-image-led .advisory-hero-image { min-height:280px; height:38vw; }
  .advisory-hero-image-led .advisory-hero-image::before { background:linear-gradient(180deg,#f8f5ef 0%,rgba(248,245,239,.35) 20%,rgba(248,245,239,0) 48%); }
 }
+
+/* Refinement: smaller hero typography and shorter image fade */
+.advisory-hero-image-led .advisory-hero-copy h1 {
+  font-size:clamp(2rem,3.2vw,3.25rem);
+  line-height:1.08;
+  max-width:13ch;
+  margin:.55rem 0 .85rem;
+}
+.advisory-hero-image-led .advisory-hero-lead {
+  font-size:clamp(.95rem,1.05vw,1.05rem);
+  line-height:1.6;
+  max-width:43ch;
+}
+.advisory-hero-image-led .advisory-hero-image::before {
+  background:linear-gradient(90deg,
+    #f8f5ef 0%,
+    rgba(248,245,239,.9) 3%,
+    rgba(248,245,239,.55) 10%,
+    rgba(248,245,239,.12) 19%,
+    rgba(248,245,239,0) 27%);
+}
+.advisory-hero-image-led .advisory-hero-copy { padding:clamp(1.25rem,2.5vw,2.5rem); }
+@media (max-width:760px) {
+ .advisory-hero-image-led .advisory-hero-copy h1 { font-size:clamp(1.9rem,7.2vw,2.65rem); line-height:1.1; }
+ .advisory-hero-image-led .advisory-hero-image::before { background:linear-gradient(180deg,#f8f5ef 0%,rgba(248,245,239,.25) 12%,rgba(248,245,239,0) 30%); }
+}
