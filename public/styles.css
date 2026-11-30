@@ -918,3 +918,13 @@ p { margin: 0 0 var(--s4); }
 .solutions-hero-visual-label,
 .solutions-hero-visual-orbit,
 .solutions-hero-visual-shapes { display:none; }
+
+/* Fix grid placement to match original concept: copy left, collage right */
+.solutions-hero-inner { grid-template-areas:"crumb crumb" "copy visual"; grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr); }
+.solutions-hero-inner > .crumbs { grid-area:crumb; }
+.solutions-hero-copy { grid-area:copy; }
+.solutions-hero-visual { grid-area:visual; min-height:360px; max-height:460px; align-self:stretch; }
+@media(max-width:900px) {
+ .solutions-hero-inner { grid-template-areas:"crumb" "copy" "visual"; grid-template-columns:1fr; }
+ .solutions-hero-visual { min-height:280px; max-height:380px; }
+}
