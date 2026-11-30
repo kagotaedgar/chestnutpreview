@@ -341,19 +341,34 @@ ${ctaBand()}`;
 
 const sect = (h, intro, list) => `<section class="section"><div class="wrap"><div class="split"><div><h2>${esc(h)}</h2><p style="color:var(--ink-soft)">${esc(intro)}</p></div><div>${list}</div></div></div></section>`;
 
-hubPage({
-  path: '/insurance-solutions/', label: 'Insurance Solutions',
-  title: 'Insurance Solutions in Kenya | Business and Personal | Chestnut',
-  desc: 'Find the insurance that fits your business, profession or family. Chestnut explains each cover and helps you request a quotation.',
-  h1: 'Insurance solutions, organised around you', lead: 'Start with who you are and what you need to protect. Each page explains the cover in plain language, what to watch for, and what we need to quote.',
-  body:
-    sect('For your business', 'Property, people, liability and operations.', indexList(['/business-insurance-kenya/', '/sme-insurance-kenya/', '/business-property-insurance/', '/wiba-insurance-kenya/', '/public-liability-insurance-kenya/', '/marine-insurance-kenya/', '/goods-in-transit-insurance-kenya/', '/motor-insurance-kenya/commercial-fleet/'])) +
-    `<div class="section-warm">` + sect('For your profession', 'Cover for advice, governance and digital risk.', indexList(['/professional-indemnity-insurance-kenya/', '/directors-officers-insurance-kenya/', '/cyber-insurance-kenya/', '/public-liability-insurance-kenya/'])) + `</div>` +
-    sect('For projects and engineering', 'Construction, plant and machinery.', indexList(['/engineering-insurance-kenya/', '/contractors-all-risks-insurance-kenya/', '/contractors-plant-machinery-insurance-kenya/'])) +
-    `<div class="section-warm">` + sect('For your employees', 'Benefits and obligations.', indexList(['/wiba-insurance-kenya/', '/employers-liability-insurance-kenya/', '/medical-insurance-kenya/group/', '/group-life-insurance-kenya/', '/travel-insurance-kenya/corporate/'])) + `</div>` +
-    sect('For you and your family', 'Personal protection.', indexList(['/motor-insurance-kenya/', '/medical-insurance-kenya/', '/travel-insurance-kenya/', '/home-insurance-kenya/', '/personal-accident-insurance-kenya/'])) +
-    `<section class="section section-warm"><div class="wrap"><p>Looking for savings, pensions or money market funds? Those are not insurance, so they sit separately under <a href="/financial-products/">Financial Products</a>.</p></div></section>`
-});
+// Audience-led Insurance Solutions page redesign
+const solutionCard = (path) => {
+  const r = registry.get(path);
+  if (!r) return '';
+  return `<article class="solution-product-card"><a href="${path}"><h3>${esc(r.label)}</h3><p>${esc(r.blurb || '')}</p><span class="solution-card-link">View <span aria-hidden="true">→</span></span></a></article>`;
+};
+const solutionAudience = ({id,title,eyebrow,desc,image,paths,featurePosition='left'}) => {
+  const feature = `<a class="solution-audience-feature" href="#solution-${id}" style="--feature-image:url('${image}')"><div class="solution-feature-overlay"><span class="solution-feature-count">${paths.length} covers</span><h3>${title}</h3><p>${desc}</p></div></a>`;
+  const cards = paths.map(solutionCard).join('');
+  return `<section class="solution-audience-section" id="solution-${id}"><div class="wrap"><div class="solution-audience-heading"><div><p class="eyebrow">${eyebrow}</p><h2>${title}</h2></div><p>${desc}</p></div><div class="solution-audience-layout solution-feature-${featurePosition}">${feature}<div class="solution-products-grid">${cards}</div></div></div></section>`;
+};
+const solutionTrail = crumbTrail('/insurance-solutions/', 'Insurance Solutions');
+const solutionBody = `
+<section class="solutions-hero"><div class="wrap solutions-hero-inner">
+  ${crumbsHtml(solutionTrail)}
+  <div class="solutions-hero-copy"><p class="eyebrow">Insurance solutions</p><h1>Insurance solutions, organised around you</h1><p class="lead">Start with who you are and what you need to protect. Each page explains the cover in plain language, what to watch for, and what we need to quote.</p>
+  <nav class="solutions-audience-nav" aria-label="Jump to insurance audience"><a href="#solution-business">Your business</a><a href="#solution-profession">Your profession</a><a href="#solution-engineering">Projects and engineering</a><a href="#solution-employees">Your employees</a><a href="#solution-family">You and your family</a></nav></div>
+  <div class="solutions-hero-visual" aria-hidden="true"><div class="solutions-hero-visual-label">Insurance for every part of life and business</div><div class="solutions-hero-visual-orbit"></div><div class="solutions-hero-visual-shapes"><span></span><span></span><span></span><span></span><span></span></div></div>
+</div></section>
+${solutionAudience({id:'business',eyebrow:'Business protection',title:'For your business',desc:'Property, people, liability and operations.',image:'/images/website-generated/home-business.jpg',paths:['/business-insurance-kenya/','/sme-insurance-kenya/','/business-property-insurance/','/wiba-insurance-kenya/','/public-liability-insurance-kenya/','/marine-insurance-kenya/','/goods-in-transit-insurance-kenya/','/motor-insurance-kenya/commercial-fleet/']})}
+${solutionAudience({id:'profession',eyebrow:'Professional and specialist cover',title:'For your profession',desc:'Cover for advice, governance and digital risk.',image:'/images/website-generated/professional.jpg',paths:['/professional-indemnity-insurance-kenya/','/directors-officers-insurance-kenya/','/cyber-insurance-kenya/','/public-liability-insurance-kenya/'],featurePosition:'right'})}
+${solutionAudience({id:'engineering',eyebrow:'Projects and assets',title:'For projects and engineering',desc:'Construction, plant and machinery.',image:'/images/website-generated/construction.jpg',paths:['/engineering-insurance-kenya/','/contractors-all-risks-insurance-kenya/','/contractors-plant-machinery-insurance-kenya/']})}
+${solutionAudience({id:'employees',eyebrow:'Employee benefits and obligations',title:'For your employees',desc:'Benefits, health and workplace obligations.',image:'/images/website-generated/medical.jpg',paths:['/wiba-insurance-kenya/','/employers-liability-insurance-kenya/','/medical-insurance-kenya/group/','/group-life-insurance-kenya/','/travel-insurance-kenya/corporate/'],featurePosition:'right'})}
+${solutionAudience({id:'family',eyebrow:'Personal protection',title:'For you and your family',desc:'Protection for your health, home, travels and everyday life.',image:'/images/website-generated/home-family.jpg',paths:['/motor-insurance-kenya/','/medical-insurance-kenya/','/travel-insurance-kenya/','/home-insurance-kenya/','/personal-accident-insurance-kenya/']})}
+<section class="section section-warm solutions-financial-note"><div class="wrap"><p>Looking for savings, pensions or money market funds? Those are not insurance, so they sit separately under <a href="/financial-products/">Financial Products</a>.</p></div></section>
+${ctaBand('Not sure what you need? Start with a conversation.', 'Tell us about your business, your family or your project. An advisor will point you to the right cover.')}
+`;
+emit('/insurance-solutions/', layout({path:'/insurance-solutions/',title:'Insurance Solutions in Kenya | Business and Personal | Chestnut',desc:'Find the insurance that fits your business, profession or family. Chestnut explains each cover and helps you request a quotation.',body:solutionBody,schema:[{'@type':'CollectionPage',url:abs('/insurance-solutions/'),name:'Insurance Solutions in Kenya',description:'Insurance solutions organised around audiences and needs.'},crumbsSchema(solutionTrail)]}));
 
 hubPage({
   path: '/personal-insurance/', label: 'Personal Insurance',
