@@ -19,6 +19,8 @@ function walk(dir) {
     else if (entry.name.endsWith('.html')) {
       let html = fs.readFileSync(full, 'utf8');
       html = html.replace(/(href|src|action)="(\/[^" ]*)"/g, (m, attr, url) => `${attr}="${prefix(url)}"`);
+      // Rewrite root-relative asset URLs inside inline CSS, including CSS custom properties.
+      html = html.replace(/style="([^"]*)"/g, (m, styles) => styles.replace(/url\(\s*['"]?\/(?!\/)([^'")]+)['"]?\s*\)/g, (urlMatch, asset) => `url('${base}/${asset}')`));
       html = html.replace('</head>', '<meta name="robots" content="noindex,nofollow">\n</head>');
       fs.writeFileSync(full, html);
     }
