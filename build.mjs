@@ -384,7 +384,7 @@ hubPage({
     ${crumbsHtml(trail)}
     <p class="eyebrow">Advisory services</p>
     <h1>Advice that goes beyond buying a policy</h1>
-    <p class="advisory-hero-lead">Insurance is only useful if it fits your risks and responds when you need it. We help before you buy, at renewal and when a claim arises.</p>
+    <p class="advisory-hero-lead">Are you responsible for managing insurance? We help HR, Admin, Finance and Procurement teams navigate the complex insurance marketplace—from selecting suitable cover to managing renewals, claims and insurance programmes.</p>
     <div class="btn-row advisory-hero-actions"><a class="btn btn-primary" href="${esc(consultationLink())}">Talk to an advisor</a><a class="btn btn-ghost" href="#advisory-services">Browse the nine services</a></div>
   </div>
   <div class="advisory-hero-image"><img src="/images/website-generated/advisory-services-hero.jpg" alt="African HR professionals reviewing employee benefits and insurance together in a Nairobi office" width="1672" height="941" loading="eager" decoding="async"></div>
