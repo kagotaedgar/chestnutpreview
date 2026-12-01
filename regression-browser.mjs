@@ -54,7 +54,7 @@ try {
 
   const siteBase = `http://127.0.0.1:${address.port}/chestnutpreview`;
   // Audit visible form controls on key enquiry pages for programmatic labels.
-  for (const route of ['/get-a-quote/', '/contact-us/']) {
+  for (const route of ['/contact-us/get-a-quote/', '/contact-us/']) {
     await page.goto(siteBase + route, { waitUntil: 'domcontentloaded' });
     const unlabeled = await page.locator('input:not([type="hidden"]), select, textarea').evaluateAll(els => els.filter(el => {
       if (el.closest('[hidden], [aria-hidden="true"], .hp')) return false;
@@ -133,11 +133,11 @@ try {
   // Sticky mobile actions should be present, correctly linked and usable.
   const quoteAction = page.locator('.mobile-bar a').filter({ hasText: 'Get a quote' });
   const whatsappAction = page.locator('.mobile-bar a').filter({ hasText: 'WhatsApp' });
-  assert.equal(new URL(await quoteAction.getAttribute('href'), page.url()).pathname.replace('/chestnutpreview', ''), '/get-a-quote/', 'sticky quote action should resolve to quote page');
+  assert.equal(new URL(await quoteAction.getAttribute('href'), page.url()).pathname.replace('/chestnutpreview', ''), '/contact-us/get-a-quote/', 'sticky quote action should resolve to quote page');
   assert.match(await whatsappAction.getAttribute('href'), /^https:\/\/wa\.me\/254721233951/, 'sticky WhatsApp action should use Chestnut contact');
   await quoteAction.click();
-  assert.equal(new URL(page.url()).pathname.replace('/chestnutpreview', ''), '/get-a-quote/', 'sticky quote action should navigate to quote form');
-  await page.goto(siteBase + '/get-a-quote/', { waitUntil: 'domcontentloaded' });
+  assert.equal(new URL(page.url()).pathname.replace('/chestnutpreview', ''), '/contact-us/get-a-quote/', 'sticky quote action should navigate to quote form');
+  await page.goto(siteBase + '/contact-us/get-a-quote/', { waitUntil: 'domcontentloaded' });
 
   // Form validation should provide accessible errors and not launch email with incomplete data.
   const quoteForm = page.locator('form[data-chestnut-form="quote"]');
