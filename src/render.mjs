@@ -186,6 +186,7 @@ export function layout(page) {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" media="print" onload="this.media=\u0027all\u0027">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="/styles.css?v=${cssVersion}">
+<link rel="stylesheet" href="/mega-redesign.css?v=1">
 <noscript><style>.conditional[hidden]{display:block}</style></noscript>
 <script type="application/ld+json">${ld}</script>
 ${ga}
