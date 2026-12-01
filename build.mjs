@@ -175,9 +175,9 @@ function industryPages() {
 <h2>Risks to consider</h2>${p.risks.map(([h,t])=>`<div class="risk"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}
 <h2>Insurance covers to discuss</h2>${ul(p.covers)}
 <h2>What to have ready</h2>${ul(p.info)}
-<h2>How Chestnut can help</h2><p>We can review your activities, property, people, contracts and existing insurance, then help you request and compare suitable options. The appropriate cover depends on the details of your risk and insurer underwriting.</p>${p.faqs?.length ? `<h2>Frequently asked questions</h2>${faqHtml(p.faqs)}` : ""}
+<h2>How Chestnut can help</h2><p>We can review your activities, property, people, contracts and existing insurance, then help you request and compare suitable options. The appropriate cover depends on the details of your risk and insurer underwriting.</p>${p.faqs?.length ? `<h2>Frequently asked questions</h2>${faqHtml(p.faqs).replace('<details>', '<details open>')}` : ""}
 <p class="callout callout-teal"><strong>Important:</strong> The appropriate cover depends on your activities, policy terms, insurer underwriting and availability. This page is general information, not a guarantee that any particular risk is covered.</p>
-</article><aside class="aside"><div class="aside-box"><h2>Related insurance</h2>${indexList(p.related)}</div><div class="aside-box"><h2>Start a conversation</h2><p>Tell us about your operations and what you need to protect.</p><a class="btn btn-primary" href="/get-a-quote/?cover=${encodeURIComponent(p.path)}">Request a quote</a></div></aside></div></div></section>
+</article><aside class="aside"><div class="aside-box"><h2>Related insurance</h2><div class="biz-related-pills">${relatedPills}</div></div><div class="aside-box"><h2>Start a conversation</h2><p>Tell us about your operations and what you need to protect.</p><a class="btn btn-primary" href="/get-a-quote/?cover=${encodeURIComponent(p.path)}">Request a quote</a></div></aside></div></div></section>
 ${ctaBand('Let us review your business risks.', 'Share your business details and we will help you identify the insurance options to discuss.')}`;
     emit(p.path, layout({ path:p.path, title:p.title, desc:p.desc, body, schema:[{ '@type':indexPage?'CollectionPage':'WebPage', '@id':abs(p.path)+'#page', url:abs(p.path), name:p.title, description:p.desc, isPartOf:{'@id':abs('/#website')} }, crumbsSchema(trail), faqSchema(p.faqs)] }));
   }
@@ -201,6 +201,9 @@ function businessLandingPage(p) {
     ['Schools, clinics and organisations', 'Property, liability, employees, specialist equipment and service-related exposures.', '/images/website-generated/for-your-employees.avif', 'organisations', '/insurance-for-schools-kenya/']
   ];
   const coverLinks = (links) => links.filter(x => registry.has(x)).map(x => `<li><a href="${x}">${esc(registry.get(x).label)} <span aria-hidden="true">↗</span></a></li>`).join('');
+  const jumpLinks = coverGroups.map((g,i) => `<a href="#biz-cover-${i+1}">${esc(g.title)}</a>`).join('');
+  const quoteChecklist = (p.info || []).map(item => `<li><span class="biz-check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3.2 8.2 6.4 11l6.3-6.1"/></svg></span><span>${esc(item)}</span></li>`).join('');
+  const relatedPills = (p.related || []).filter(x => registry.has(x)).map(x => `<a href="${x}">${esc(registry.get(x).label)} <span aria-hidden="true">→</span></a>`).join('');
   const body = `
 <section class="biz-hero"><div class="wrap">
   ${crumbsHtml(trail)}
@@ -213,15 +216,16 @@ function businessLandingPage(p) {
       <p class="biz-hero-note">For SMEs, employers, organisations and corporate businesses.</p>
     </div>
     <div class="biz-hero-image">
-      <img src="/images/website-generated/business-hub.jpg" alt="Business owners and teams at work in Kenya" width="900" height="700" loading="eager">
-      <div class="biz-image-caption"><span>Insurance advice built around</span><strong>the business you run.</strong></div>
+      <img src="/images/website-generated/business-hub.jpg" alt="Business owners and teams at work in Kenya" width="900" height="700" loading="eager" fetchpriority="high">
+      <div class="biz-image-caption"><span>CHESTNUT</span><strong>Insurance advice built around the business you run.</strong></div>
     </div>
   </div>
 </div></section>
+<nav class="biz-jump-strip" aria-label="Business insurance sections"><div class="wrap"><span class="biz-jump-label">JUMP TO</span>${jumpLinks}</div></nav>
 <section class="section biz-cover-section"><div class="wrap">
   <div class="biz-section-heading"><div><p class="eyebrow">Explore business cover</p><h2>What does your business need to protect?</h2></div><p>Start with the assets, people, responsibilities and operations that matter to your business. These are the main areas we can help you review.</p></div>
   <div class="biz-cover-groups">
-    ${coverGroups.map((g,i)=>`<article class="biz-cover-group biz-cover-${g.tone}"><div class="biz-cover-art biz-art-${g.art}" aria-hidden="true"><span>0${i+1}</span><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1.5" opacity=".35"/><path d="${g.art==='property'?'M25 75V48L60 25L95 48V75H25Z M45 75V55H75V75':g.art==='people'?'M36 78V53C36 45 44 39 52 39S68 45 68 53V78 M25 78H95 M80 40C88 40 94 46 94 54V78':'M32 45L60 25L88 45V77H32Z M48 77V52H72V77'}" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="biz-cover-content"><div class="biz-cover-group-heading"><div><h3>${esc(g.title)}</h3><p>${esc(g.intro)}</p></div></div><ul>${coverLinks(g.links)}</ul></div></article>`).join('')}
+    ${coverGroups.map((g,i)=>`<article id="biz-cover-${i+1}" class="biz-cover-group biz-cover-${g.tone}"><span class="biz-cover-number">0${i+1}</span><div class="biz-cover-content"><h3>${esc(g.title)}</h3><p>${esc(g.intro)}</p><ul>${coverLinks(g.links)}</ul></div></article>`).join('')}
   </div>
 </div></section>
 <section class="section section-warm biz-sectors"><div class="wrap">
@@ -238,7 +242,7 @@ function businessLandingPage(p) {
   <div class="biz-process-steps"><article><span>01</span><h3>Understand your business</h3><p>We discuss your operations, assets, people, locations and insurance requirements.</p></article><article><span>02</span><h3>Compare suitable options</h3><p>We seek terms where appropriate and explain differences in cover, limits, exclusions, excesses and price.</p></article><article><span>03</span><h3>Support beyond placement</h3><p>We help with onboarding, policy changes, renewals and claims follow-up.</p></article></div>
 </div></section>
 <section class="section section-warm biz-quote-info"><div class="wrap">
-  <div class="biz-quote-grid"><div><p class="eyebrow">Getting started</p><h2>What helps us prepare a quote?</h2><p>Share what you know. If anything is missing, we can guide you through the next steps.</p></div><div class="biz-quote-list"><ul>${ul(p.info)}</ul><a href="/get-a-quote/?cover=%2Fbusiness-insurance-kenya%2F" class="biz-text-link">Start a business enquiry <span aria-hidden="true">→</span></a></div></div>
+  <div class="biz-quote-grid"><div><p class="eyebrow">Getting started</p><h2>What helps us prepare a quote?</h2><p>Share what you know. If anything is missing, we can guide you through the next steps.</p></div><div class="biz-quote-list"><ul class="biz-quote-checklist">${quoteChecklist}</ul><a href="/get-a-quote/?cover=%2Fbusiness-insurance-kenya%2F" class="btn btn-primary">Start a business enquiry <span aria-hidden="true">→</span></a></div></div>
 </div></section>
 <section class="section biz-faq"><div class="wrap"><div class="biz-section-heading"><div><p class="eyebrow">Common questions</p><h2>Business insurance FAQs</h2></div><p>Understand the basics before you decide what to arrange.</p></div><div class="biz-faq-content">${faqHtml(p.faqs)}</div></div></section>
 <section class="section biz-related"><div class="wrap"><div class="biz-section-heading"><div><p class="eyebrow">Further help</p><h2>Explore related cover and advice</h2></div><p>Visit a specific cover page or speak to us if you need help identifying the right starting point.</p></div>${indexList(p.related)}<div class="biz-related-cta"><a class="btn btn-primary" href="/get-a-quote/">Request business insurance options</a><a class="biz-text-link" href="/insurance-advisory-services/">Explore advisory services <span aria-hidden="true">→</span></a></div></div></section>
