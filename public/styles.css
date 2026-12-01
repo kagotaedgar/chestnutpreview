@@ -1024,6 +1024,7 @@ p { margin: 0 0 var(--s4); }
  .biz-hero-grid,.biz-review-grid,.biz-quote-grid { grid-template-columns:1fr; }
  .biz-cover-groups { grid-template-columns:1fr; }
  .biz-hero-image { height:360px; }
+ .biz-image-caption { left:0; }
  .biz-section-heading { grid-template-columns:1fr; gap:.8rem; }
  .biz-faq .biz-section-heading { grid-template-columns:1fr; }
 }
