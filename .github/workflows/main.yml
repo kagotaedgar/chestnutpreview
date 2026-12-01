@@ -1,4 +1,4 @@
-name: Deploy Chestnut Preview
+name: Deploy Chestnut Preview # Redeploy restored v1
 
 on:
   push:
