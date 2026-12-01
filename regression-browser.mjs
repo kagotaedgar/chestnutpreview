@@ -134,10 +134,10 @@ try {
   const quoteAction = page.locator('.mobile-bar a').filter({ hasText: 'Get a quote' });
   const whatsappAction = page.locator('.mobile-bar a').filter({ hasText: 'WhatsApp' });
   const quotePath = new URL(await quoteAction.getAttribute('href'), page.url()).pathname.replace('/chestnutpreview', '');
-  assert.equal(quotePath.endsWith('/') ? quotePath : quotePath + '/', '/get-a-quote/', 'sticky quote action should link to quote page');
+  assert.equal(quotePath.endsWith('/') ? quotePath : quotePath + '/', '/contact-us/get-a-quote/', 'sticky quote action should link to quote page');
   assert.match(await whatsappAction.getAttribute('href'), /^https:\/\/wa\.me\/254721233951/, 'sticky WhatsApp action should use Chestnut contact');
   await quoteAction.click();
-  assert.equal(new URL(page.url()).pathname.replace('/chestnutpreview', ''), '/get-a-quote/', 'sticky quote action should navigate to quote form');
+  assert.equal(new URL(page.url()).pathname.replace('/chestnutpreview', ''), '/contact-us/get-a-quote/', 'sticky quote action should navigate to quote form');
   await page.goto(siteBase + '/get-a-quote/', { waitUntil: 'domcontentloaded' });
 
   // Form validation should provide accessible errors and not launch email with incomplete data.
