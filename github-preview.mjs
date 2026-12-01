@@ -1,33 +1,37 @@
 // Preview-only post-build adjustment for GitHub Pages project sites.
-// Root-relative paths do NOT honor <base>; prefix them with the project-site path.
+// Production builds remain rooted at chestnut.co.ke.
 import fs from 'node:fs';
 import path from 'node:path';
 const root = path.resolve('dist');
 const repo = (process.env.GITHUB_REPOSITORY || 'kagotaedgar/chestnutpreview').split('/').pop();
-const prefix = `/${repo}`;
-function rewritePath(value) {
-  if (!value || !value.startsWith('/') || value.startsWith('//') || value.startsWith(prefix + '/') || value === prefix) return value;
-  return prefix + value;
-}
-function rewriteCss(css) {
-  return css.replace(/url\\((\\s*['\"]?)(\\/[^'\")]+)(['\"]?\\s*)\\)/g, (m, a, p, b) => `url(${a}${rewritePath(p)}${b})`);
-}
+const base = `/${repo}`;
+const prefix = (url) => {
+  if (!url || url.startsWith('//') || url.startsWith('http:') || url.startsWith('https:') || url.startsWith('mailto:') || url.startsWith('tel:') || url.startsWith('#')) return url;
+  if (url === '/') return `${base}/`;
+  const clean = url.replace(/^\/+/, '');
+  if (clean === repo || clean.startsWith(`${repo}/`)) return `/${clean}`;
+  return `${base}/${clean}`;
+};
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
     else if (entry.name.endsWith('.html')) {
       let html = fs.readFileSync(full, 'utf8');
-      html = html.replace(/<base[^>]*>\\s*/gi, '');
-      html = html.replace(/(\\b(?:href|src|action|poster)\\s*=\\s*['\"])(\\/[^'\"]*)(['\"])/gi, (m, a, p, b) => a + rewritePath(p) + b);
-      html = html.replace(/(\\bstyle\\s*=\\s*['\"])([\\s\\S]*?)(['\"])/gi, (m, a, css, b) => a + rewriteCss(css) + b);
-      html = html.replace(/<head>/i, `<head><meta name="robots" content="noindex,nofollow">`);
+      html = html.replace(/(href|src|action)="(\/[^" ]*)"/g, (m, attr, url) => `${attr}="${prefix(url)}"`);
+      // Rewrite root-relative asset URLs inside inline CSS, including CSS custom properties.
+      html = html.replace(/style="([^"]*)"/g, (m, styles) => styles.replace(/url\(\s*['"]?\/(?!\/)([^'")]+)['"]?\s*\)/g, (urlMatch, asset) => `url('${base}/${asset}')`));
+      html = html.replace('</head>', '<meta name="robots" content="noindex,nofollow">\n</head>');
       fs.writeFileSync(full, html);
-    } else if (entry.name.endsWith('.css')) {
-      fs.writeFileSync(full, rewriteCss(fs.readFileSync(full, 'utf8')));
     }
   }
 }
 walk(root);
-fs.writeFileSync(path.join(root, 'robots.txt'), 'User-agent: *\\nDisallow: /\\n');
-console.log(`GitHub Pages preview paths rewritten to ${prefix}.`);
+const cssPath = path.join(root, 'styles.css');
+if (fs.existsSync(cssPath)) {
+  let css = fs.readFileSync(cssPath, 'utf8');
+  css = css.replace(/url\(\s*['\"]?\/(?!\/)([^'\")]+)['\"]?\s*\)/g, (m, asset) => `url('${base}/${asset}')`);
+  fs.writeFileSync(cssPath, css);
+}
+fs.writeFileSync(path.join(root, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+console.log(`GitHub Pages preview path adjustments complete for ${base}.`);

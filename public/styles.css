@@ -928,6 +928,3 @@ p { margin: 0 0 var(--s4); }
  .solutions-hero-inner { grid-template-areas:"crumb" "copy" "visual"; grid-template-columns:1fr; }
  .solutions-hero-visual { min-height:280px; max-height:380px; }
 }
-
-/* Hub polish: fill odd-count product grids */
-.solution-products-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
