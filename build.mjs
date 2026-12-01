@@ -402,9 +402,16 @@ hubPage({
     <p class="advisory-hero-lead">Are you responsible for managing insurance? We help HR, Admin, Finance and Procurement teams navigate the complex insurance marketplace, from selecting suitable cover to managing renewals, claims and insurance programmes.</p>
     <div class="btn-row advisory-hero-actions"><a class="btn btn-primary" href="${esc(consultationLink())}">Talk to an advisor</a><a class="btn btn-ghost" href="#advisory-services">Browse the nine services</a><a class="btn btn-ghost" href="/contact-us/">Contact us</a></div>
   </div>
-  <div class="advisory-hero-image"><img src="/images/website-generated/advisory-services-hero.jpg" alt="African HR professionals reviewing employee benefits and insurance together in a Nairobi office" width="1672" height="941" loading="eager" decoding="async"></div>
+  <div class="advisory-hero-image"><img src="/images/website-generated/advisory-services-hero.jpg" alt="African HR professionals reviewing employee benefits and insurance together in a Nairobi office" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async"></div>
 </div></div></section>
 <section class="section advisory-services-section" id="advisory-services"><div class="wrap"><div class="advisory-services-heading"><h2>Nine ways we help</h2><p>Before you buy, at renewal and when a claim arises</p></div><div class="solution-cards advisory-service-cards">${services.map((s, i) => `<article class="solution-card advisory-service-card advisory-service-card-${i+1}"><span class="advisory-service-number" aria-hidden="true">${i+1}</span><h3><a href="${s.path}">${esc(s.label)}</a></h3><p>${esc(s.lead)}</p><a class="textlink" href="${s.path}">Learn more <span aria-hidden="true">→</span></a></article>`).join('')}</div></div></section>
+<section class="section advisory-hr-section"><div class="wrap advisory-hr-grid">
+  <figure class="advisory-hr-image"><img src="/images/website-generated/about-office.jpg" alt="An advisor and a client reviewing insurance options in an office" width="1280" height="720" loading="lazy" decoding="async"></figure>
+  <div class="advisory-hr-copy"><p class="eyebrow">For HR, finance and procurement teams</p><h2>Support for the people who run insurance in your organisation</h2>
+  <p>Insurance often sits alongside everything else on an HR, finance or procurement desk. We help organise renewals, procurement, programme administration and employee education so that nothing is missed.</p>
+  <ul class="advisory-hr-links">${services.filter((s) => ['/insurance-renewal-management/', '/insurance-procurement-support/', '/insurance-programme-management/', '/employee-insurance-education/'].includes(s.path)).map((s) => `<li><a href="${s.path}">${esc(s.label)}</a></li>`).join('')}</ul>
+  <div class="btn-row"><a class="btn btn-primary" href="${esc(consultationLink())}">Talk to an advisor</a></div></div>
+</div></section>
 ${ctaBand('Advice for the risks you actually face.', 'Tell us what you need help with and we will guide you through the next step.')}`;
   emit(p, layout({ path:p, title, desc, body, schema:[{ '@type':'CollectionPage', url:abs(p), name:title, description:desc }, crumbsSchema(trail)] }));
 }
