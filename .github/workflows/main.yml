@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - phase1-regression-protection
+      - mega-redesign
   workflow_dispatch:
 
 permissions:
