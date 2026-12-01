@@ -974,6 +974,7 @@ p { margin: 0 0 var(--s4); }
 .biz-sector-number { font-size:12px; letter-spacing:.12em; font-weight:750; color:#f4b5b5; padding:0; }
 .biz-sector-list h3 { margin:.3rem 0 .4rem; font-size:21px; line-height:1.2; color:#fff; }
 .biz-sector-list h3 a,.biz-sector-link { color:#fff !important; text-decoration:none; }
+.biz-sector-link::after { content:""; position:absolute; inset:0; z-index:1; }
 .biz-sector-list h3 a:hover { text-decoration:underline; text-underline-offset:3px; }
 .biz-sector-list p { font-size:13.5px; line-height:1.45; color:#d3ebe9; margin:0; }
 .biz-industry-more { margin-top:28px; }
