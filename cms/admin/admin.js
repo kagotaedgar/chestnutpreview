@@ -30,7 +30,8 @@ function renderList() {
 function fill(g = {}) {
   currentSha = g.sha || null;
   for (const key of ["id","slug","status","category","title","h1","description","parent","author","excerpt","body","canonicalUrl","ogImage"]) $(key).value = g[key] || (key === "status" ? "draft" : key === "parent" ? "/insurance-guides/" : "");
-  $("related").value = (g.related || []).join("\n");\n  $("publishedAt").value = g.publishedAt ? new Date(g.publishedAt).toISOString().slice(0,16) : "";
+  $("related").value = (g.related || []).join("\n");
+  $("publishedAt").value = g.publishedAt ? new Date(g.publishedAt).toISOString().slice(0,16) : "";
   $("preview-frame").hidden = true;
   $("editor-heading").textContent = g.id ? `Edit: ${g.h1 || g.id}` : "New guide";
 }
