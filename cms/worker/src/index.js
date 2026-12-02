@@ -99,7 +99,7 @@ async function readGuide(env, id) {
   return { guide: JSON.parse(new TextDecoder().decode(bytes)), sha: file.sha };
 }
 
-async function writeGuide(env, guide, sha, request) {
+async function writeGuide(env, guide, sha, request, env) {
   const encoded = bytesToBase64(new TextEncoder().encode(JSON.stringify(guide, null, 2) + "\n"));
   const response = await githubRequest(env, contentPath(guide.id), {
     method: "PUT",
