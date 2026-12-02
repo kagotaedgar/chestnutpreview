@@ -314,6 +314,13 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
 }
 @media (prefers-reduced-motion:reduce){.mc *{animation:none!important;transition:none!important}}
 
+/* Mobile vehicle fields: two balanced selectors, then full-width sum insured. */
+@media (max-width:560px){
+  #mc-form>.mc-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:.65rem!important}
+  #mc-form>.mc-row>.mc-field{min-width:0!important;width:auto!important}
+  #mc-form>#value-field,#mc-form>.mc-row>#value-field{grid-column:1/-1!important;width:100%!important}
+  #mc-form>.mc-row #si{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+}
 /* Mobile layout correction: keep vehicle inputs readable and quote cards stacked. */
 @media (max-width:560px){
   #mc-form>.mc-row:first-of-type{grid-template-columns:minmax(0,1fr)!important;gap:.65rem!important}
