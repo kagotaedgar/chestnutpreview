@@ -36,7 +36,6 @@ jobs:
 
       - name: Run site checks (baseline non-blocking)
         run: node check.mjs
-        continue-on-error: true
 
       - name: Install Playwright
         run: |
