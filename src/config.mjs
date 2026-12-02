@@ -7,7 +7,7 @@ export const site = {
   name: 'Chestnut Insurance Agency',
   short: 'Chestnut Insurance Agency',
   tagline: 'The Insurance Experts',
-  url: 'https://www.chestnut.co.ke', // CONFIRM canonical host (www or non-www) before launch
+  url: 'https://chestnut.co.ke', // Canonical host: apex domain
 
   // ---- CONFIRMED CONTACT DETAILS ----
   phone: '+254721233951',
