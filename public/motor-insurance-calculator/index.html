@@ -648,8 +648,8 @@ function combobox(input, getItems) {
   input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-expanded', 'false'); input.setAttribute('aria-controls', list.id);
 
   function setOpen(v) { open = v; list.hidden = !v; input.setAttribute('aria-expanded', String(v)); if (!v) { active = -1; input.removeAttribute('aria-activedescendant'); } }
-  function render() {
-    var q = input.value.trim().toLowerCase(), data = getItems(), items = data.items, head = data.head;
+  function render(showAllItems) {
+    var q = showAllItems ? '' : input.value.trim().toLowerCase(), data = getItems(), items = data.items, head = data.head;
     var starts = [], has = [];
     if (q) { items.forEach(function (i) { var l = i.toLowerCase(); if (l.indexOf(q) === 0) starts.push(i); else if (l.indexOf(q) > -1) has.push(i); }); shown = starts.concat(has).slice(0, 60); head = null; }
     else shown = items;
@@ -687,7 +687,7 @@ function combobox(input, getItems) {
     e.preventDefault();
     if (open) { setOpen(false); return; }
     if (document.activeElement !== input) input.focus();
-    render(); setOpen(true);
+    render(true); setOpen(true);
   });
   return {refresh: function () { if (open) render(); }};
 }
