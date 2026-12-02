@@ -33,3 +33,14 @@ test('rejects malformed published slugs', () => {
     assert.throws(() => loadCmsGuides(dir), /Invalid CMS guide slug/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+
+test('preserves CMS updatedAt for article modified-date metadata', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chestnut-cms-'));
+  try {
+    const updatedAt = '2026-11-30T12:00:00.000Z';
+    fs.writeFileSync(path.join(dir, 'a.json'), JSON.stringify(record({ updatedAt, publishedAt: '2026-11-01T12:00:00.000Z' })));
+    const [loaded] = loadCmsGuides(dir);
+    assert.equal(loaded.updatedAt, updatedAt);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
