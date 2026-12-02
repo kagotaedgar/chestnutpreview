@@ -21,15 +21,15 @@ function markdownSections(markdown) {
     if (current.h || current.p.length || current.ul.length) sections.push(current);
     current = { h: '', p: [], ul: [] };
   };
-  for (const line of String(markdown || '').split(/\\r?\\n/)) {
+  for (const line of String(markdown || '').split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed) { flushParagraph(); continue; }
-    if (/^#{1,2}\\s+/.test(trimmed)) {
+    if (/^#{1,2}\s+/.test(trimmed)) {
       flush();
-      current.h = trimmed.replace(/^#{1,2}\\s+/, '');
-    } else if (/^[-*]\\s+/.test(trimmed)) {
+      current.h = trimmed.replace(/^#{1,2}\s+/, '');
+    } else if (/^[-*]\s+/.test(trimmed)) {
       flushParagraph();
-      current.ul.push(trimmed.replace(/^[-*]\\s+/, ''));
+      current.ul.push(trimmed.replace(/^[-*]\s+/, ''));
     } else {
       if (current.ul.length) flush();
       paragraph.push(trimmed);
