@@ -19,7 +19,7 @@ Set Worker variables:
 - `GITHUB_BRANCH` = `main` (change to the approved content branch if desired)
 - `ACCESS_TEAM_DOMAIN` = your Cloudflare Access team domain, e.g. `team-name.cloudflareaccess.com`
 - `ACCESS_AUD` = the Access application AUD tag
-- `CMS_ALLOWED_ORIGIN` = the exact browser origin hosting the admin (for example, the approved admin hostname; no wildcard). The Worker rejects browser requests from other origins.
+- `CMS_ALLOWED_ORIGIN` = comma-separated exact browser origins for the admin, e.g. `https://chestnut.co.ke,https://kagotaedgar.github.io` (no wildcard). The Worker rejects browser requests from other origins.
 
 Set Worker secret:
 - `GITHUB_TOKEN` = fine-grained token with Contents read/write on this repository only.
