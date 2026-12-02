@@ -39,6 +39,13 @@
 .mc-card h2{font-size:clamp(1.45rem,2vw,1.95rem);font-weight:700;margin:0 0 .15rem}
 .mc-sub{margin:0;color:var(--mc-soft);font-size:.95rem}
 
+/* Contact-details gate */
+#mc-contact-step .mc-card-head{margin-bottom:.8rem}
+#mc-contact-form .mc-row{grid-template-columns:1fr 1fr}
+#mc-contact-form .mc-submit{margin-top:.8rem}
+#mc-calculator-step[hidden]{display:none!important}
+@media(max-width:600px){#mc-contact-form .mc-row{grid-template-columns:1fr}}
+
 /* Form */
 .mc-label,.mc legend{display:block;font-weight:600;font-size:.95rem;margin:0 0 .4rem;padding:0}
 .mc-label .req{color:var(--mc-red)}.mc-label .opt{font-weight:400;color:var(--mc-soft)}
@@ -312,6 +319,34 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
 <section class="wrap mc-grid" id="calculator">
   <!-- FORM -->
   <div class="mc-card">
+    <section id="mc-contact-step" aria-labelledby="mc-contact-title">
+      <div class="mc-card-head">
+        <svg class="i" aria-hidden="true"><use href="#i-user"/></svg>
+        <div>
+          <h2 id="mc-contact-title">Your details</h2>
+          <p class="mc-sub">Enter your contact details to continue to the calculator.</p>
+        </div>
+      </div>
+      <form id="mc-contact-form">
+        <div class="mc-row">
+          <div class="mc-field">
+            <label class="mc-label" for="mc-customer-name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <div class="mc-control"><input id="mc-customer-name" name="name" type="text" autocomplete="name" required></div>
+          </div>
+          <div class="mc-field">
+            <label class="mc-label" for="mc-customer-email">Email address <span class="req" aria-hidden="true">*</span></label>
+            <div class="mc-control"><input id="mc-customer-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+        </div>
+        <div class="mc-field">
+          <label class="mc-label" for="mc-customer-mobile">Mobile number <span class="req" aria-hidden="true">*</span></label>
+          <div class="mc-control"><input id="mc-customer-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 0712 345 678" required></div>
+        </div>
+        <button class="mc-submit" type="submit">Continue to vehicle details <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+    </section>
+
+    <div id="mc-calculator-step" hidden>
     <div class="mc-card-head">
       <svg class="i" aria-hidden="true"><use href="#i-car"/></svg>
       <div>
@@ -464,6 +499,7 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
       <button class="mc-submit" type="submit"><svg class="i" aria-hidden="true"><use href="#i-calc"/></svg>Calculate Premium</button>
       <p class="mc-error" id="mc-error" role="alert" aria-live="assertive"></p>
     </form>
+    </div>
   </div>
 
   <!-- RESULTS -->
@@ -691,6 +727,17 @@ syncCover();
 /* Click-to-toggle benefit explainers; hover and keyboard focus also reveal them. */
 document.querySelectorAll('.mc-info').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var tip=btn.nextElementSibling;var open=tip.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));document.querySelectorAll('.mc-info-tip.open').forEach(function(other){if(other!==tip){other.classList.remove('open');var b=other.previousElementSibling;if(b)b.setAttribute('aria-expanded','false');}});});});
 document.addEventListener('click',function(e){if(!e.target.closest('.mc-info')&&!e.target.closest('.mc-info-tip'))document.querySelectorAll('.mc-info-tip.open').forEach(function(t){t.classList.remove('open');var b=t.previousElementSibling;if(b)b.setAttribute('aria-expanded','false');});});
+
+/* Customer details gate: keep the existing calculator intact until required details validate. */
+var contactForm = $('mc-contact-form'), contactStep = $('mc-contact-step'), calculatorStep = $('mc-calculator-step');
+contactForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  if (!contactForm.reportValidity()) return;
+  contactStep.hidden = true;
+  calculatorStep.hidden = false;
+  var first = calculatorStep.querySelector('input[name=cover]');
+  if (first) first.focus({preventScroll:true});
+});
 
 /* ---------- pricing ---------- */
 function basic(name, v, cover) {
