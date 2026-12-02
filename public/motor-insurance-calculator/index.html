@@ -863,7 +863,10 @@ function openQuote(q, s) {
   lastFocus = document.activeElement;
   quoteLogo.src = RATES[q.n].logo; quoteLogo.alt = q.n + ' logo';
   var benefits = benefitList(s);
-  var wa = 'Hello Chestnut, please provide a formal ' + s.type + ' quotation from ' + q.n + ' for ' + s.make + ' ' + s.year + (s.value ? ' valued at KES ' + s.value.toLocaleString('en-KE') : '') + (s.reg ? ' (' + s.reg + ')' : '') + (benefits.length ? ' with benefits: ' + benefits.join(', ') : '') + '.';
+  var customerName = $('mc-customer-name').value.trim();
+  var customerEmail = $('mc-customer-email').value.trim();
+  var customerMobile = $('mc-customer-mobile').value.trim();
+  var wa = 'Hello Chestnut, please provide a formal ' + s.type + ' quotation from ' + q.n + '.\nCustomer: ' + customerName + '\nEmail: ' + customerEmail + '\nMobile: ' + customerMobile + '\nVehicle: ' + s.make + ' ' + s.year + (s.value ? '\nVehicle value: KES ' + s.value.toLocaleString('en-KE') : '') + (s.reg ? '\nRegistration: ' + s.reg : '') + (benefits.length ? '\nBenefits: ' + benefits.join(', ') : '') + '\nIndicative total: ' + fmt(q.ch.total) + '. Please confirm the formal premium and terms.';
   quoteBody.innerHTML =
     '<div class="quote-meta">' +
       '<div><strong>Insurer</strong>' + esc(q.n) + '</div><div><strong>Cover</strong>' + s.type + '</div>' +
