@@ -168,6 +168,7 @@ export default {
         const current = await readGuide(env, id);
         const suppliedSha = request.headers.get("If-Match");
         if (current && (!suppliedSha || suppliedSha !== current.sha)) return json({ error: "Content changed or missing version. Refresh before saving." }, 409, request, env);
+        if (current?.guide.status === "published" && current.guide.slug !== guide.slug) return json({ error: "A published guide URL cannot be changed here. Keep the existing slug to avoid breaking its public URL; redirect support is not yet implemented." }, 409, request, env);
         if (!current && suppliedSha) return json({ error: "Guide no longer exists. Refresh before saving." }, 409, request, env);
         const listResponse = await githubRequest(env, "content/guides", { headers: { "cache-control": "no-cache" } });
         if (listResponse.ok) {
