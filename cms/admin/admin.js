@@ -1,4 +1,4 @@
-const API = "/api/guides";
+const API = new URL("../../api/guides", window.location.href).pathname;
 const $ = (id) => document.getElementById(id);
 let records = [];
 let currentSha = null;
