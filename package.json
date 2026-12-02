@@ -8,7 +8,10 @@
     "build": "node build.mjs",
     "check": "node check.mjs",
     "test": "node build.mjs && node check.mjs",
-    "test:browser": "node regression-browser.mjs"
+    "test:browser": "node regression-browser.mjs",
+    "test:cms": "node --test cms/guide-loader.test.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }
