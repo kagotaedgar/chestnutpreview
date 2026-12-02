@@ -309,12 +309,13 @@ function guidePage(g) {
   const label = registry.get(g.path).label;
   const trail = crumbTrail(g.path, label);
   const rel = g.related.filter((x) => registry.has(x));
+  const guideDate = g.publishedAt || site.published;
   const body = `
 <section class="article-hero"><div class="wrap">
   ${crumbsHtml(trail)}
   <p style="margin-top:var(--s5)"><span class="pill">${esc(g.category)} guide</span></p>
   <h1>${esc(g.h1)}</h1>
-  <p class="byline">${esc(site.name)} editorial team &middot; Published ${new Date(site.published).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+  <p class="byline">${esc(site.name)} editorial team &middot; Published ${new Date(guideDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
 </div></section>
 <article class="article">
   <p class="answer">${esc(g.answer)}</p>
@@ -325,7 +326,7 @@ function guidePage(g) {
 </article>`;
   emit(g.path, layout({
     path: g.path, title: g.title, desc: g.desc, body, ogType: 'article',
-    schema: [{ '@type': 'Article', headline: g.h1, description: g.desc, datePublished: site.published, dateModified: site.published, mainEntityOfPage: abs(g.path), author: { '@id': abs('/#org') }, publisher: { '@id': abs('/#org') } }, crumbsSchema(trail)]
+    schema: [{ '@type': 'Article', headline: g.h1, description: g.desc, datePublished: guideDate, dateModified: g.updatedAt || guideDate, mainEntityOfPage: abs(g.path), author: { '@id': abs('/#org') }, publisher: { '@id': abs('/#org') } }, crumbsSchema(trail)]
   }));
 }
 guides.forEach(guidePage);
@@ -455,7 +456,7 @@ ${ctaBand()}`;
     h1: 'Insurance Blog: Guides, Risk Insights & Practical Advice for Kenya', lead: 'Insurance insights for Kenyan businesses, professionals, employers, families, motorists, importers and property owners. Explore practical guides, risk checklists, insurance costs, claims advice and cover requirements.',
     body: (() => {
       const imageFor = (category) => category === 'Motor' ? '/images/site/motor.jpg' : category === 'Employers' ? '/images/site/business.jpg' : category === 'Professionals' ? '/images/site/individuals.jpg' : category === 'Marine' ? '/images/site/marine.jpg' : category === 'Medical' ? '/images/site/medical.jpg' : category === 'Travel' ? '/images/site/travel.jpg' : category === 'Claims' ? '/images/site/claims.jpg' : category === 'SMEs' ? '/images/site/business.jpg' : '/images/site/wealth.jpg';
-      const card = (g, featured = false) => `<article class="blog-card${featured ? ' blog-card-featured' : ''}"><a class="blog-card-image" href="${g.path}"><img src="${imageFor(g.category)}" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="blog-category">${esc(g.category)}</span></a><div class="blog-card-body"><p class="blog-meta">Chestnut Editorial · ${new Date(site.published).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</p><h3><a href="${g.path}">${esc(g.h1)}</a></h3><p>${esc(g.desc)}</p><a class="blog-read" href="${g.path}">Read more <span aria-hidden="true">→</span></a></div></article>`;
+      const card = (g, featured = false) => `<article class="blog-card${featured ? ' blog-card-featured' : ''}"><a class="blog-card-image" href="${g.path}"><img src="${imageFor(g.category)}" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="blog-category">${esc(g.category)}</span></a><div class="blog-card-body"><p class="blog-meta">Chestnut Editorial · ${new Date(g.publishedAt || site.published).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</p><h3><a href="${g.path}">${esc(g.h1)}</a></h3><p>${esc(g.desc)}</p><a class="blog-read" href="${g.path}">Read more <span aria-hidden="true">→</span></a></div></article>`;
       const featured = guides[0], rest = guides.slice(1);
       return `<section class="blog-listing"><div class="wrap"><div class="blog-featured">${card(featured,true)}</div><div class="blog-grid">${rest.map(g=>card(g)).join('')}</div></div></section>`;
     })()
