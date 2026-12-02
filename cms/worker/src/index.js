@@ -46,6 +46,25 @@ async function verifyAccess(request, env) {
 
 function validId(id) { return /^[a-z0-9-]{3,80}$/.test(id || ""); }
 function contentPath(id) { return `content/guides/${id}.json`; }
+function validGuide(g) {
+  const str = (v, min, max) => typeof v === "string" && v.length >= min && v.length <= max;
+  return !!g && validId(g.id) &&
+    ["draft", "published", "archived"].includes(g.status) &&
+    typeof g.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(g.slug) &&
+    str(g.title, 10, 70) && str(g.h1, 5, 100) && str(g.description, 50, 160) &&
+    str(g.body, 1, 200000) &&
+    (!("excerpt" in g) || str(g.excerpt, 0, 300)) &&
+    (!("category" in g) || str(g.category, 0, 80)) &&
+    (!("parent" in g) || (typeof g.parent === "string" && g.parent.startsWith("/") && g.parent.length <= 300)) &&
+    (!("author" in g) || str(g.author, 0, 100)) &&
+    (!("related" in g) || (Array.isArray(g.related) && g.related.length <= 30 && g.related.every(x => typeof x === "string" && x.startsWith("/") && x.length <= 300))) &&
+    str(g.createdAt, 1, 40) && str(g.updatedAt, 1, 40);
+}
+function bytesToBase64(bytes) {
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary);
+}
 
 async function githubRequest(env, path, init = {}) {
   const response = await fetch(`${GH_API}/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/contents/${path}`, {
@@ -72,7 +91,7 @@ async function readGuide(env, id) {
 }
 
 async function writeGuide(env, guide, sha) {
-  const encoded = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(guide, null, 2) + "\n")));
+  const encoded = bytesToBase64(new TextEncoder().encode(JSON.stringify(guide, null, 2) + "\n"));
   const response = await githubRequest(env, contentPath(guide.id), {
     method: "PUT",
     body: JSON.stringify({
@@ -85,7 +104,7 @@ async function writeGuide(env, guide, sha) {
   if (response.status === 409 || response.status === 422) return json({ error: "Content changed in GitHub. Refresh before saving." }, 409);
   if (!response.ok) throw new Error(`GitHub write failed: ${response.status}`);
   const result = await response.json();
-  return json({ ok: true, commit: result.commit?.sha, guide });
+  return json({ ok: true, commit: result.commit?.sha, sha: result.content?.sha, guide });
 }
 
 export default {
@@ -116,7 +135,7 @@ export default {
         return item ? json(item) : json({ error: "Guide not found" }, 404);
       }
       const guide = await request.json();
-      if (!validId(guide?.id) || guide.id !== id || !["draft", "published", "archived"].includes(guide.status) || typeof guide.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(guide.slug)) {
+      if (!validGuide(guide) || guide.id !== id) {
         return json({ error: "Invalid guide payload" }, 400);
       }
       const current = await readGuide(env, id);
