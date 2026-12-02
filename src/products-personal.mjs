@@ -92,8 +92,7 @@ export const personal = [
     faqs: [['Why do I need to disclose my medical history?', 'Insurers rely on accurate disclosure to price and accept cover. Non-disclosure can lead to a claim being declined. Tell us everything relevant and we will present it properly.'], ['Individual or group cover?', 'Employers with enough staff can often arrange group cover, which may offer broader acceptance terms. Individuals usually buy personal cover. We guide you on what is available.'],
       ['What should I compare besides the premium?', 'Compare inpatient and outpatient limits, hospital network, room limits, co-payments, exclusions, waiting periods, pre-existing-condition rules, dependant eligibility and how claims or pre-authorisation are handled.']],
     related: ['/medical-insurance-kenya/individual-family/', '/medical-insurance-kenya/group/', '/personal-accident-insurance-kenya/', '/travel-insurance-kenya/'],
-    guides: ['/medical-insurance-kenya/guides/'],
-    guides: []
+    guides: ['/medical-insurance-kenya/guides/']
   },
   {
     path: '/medical-insurance-kenya/individual-family/',
@@ -239,7 +238,7 @@ export const personal = [
     factors: ['Number of employees', 'Salary roll', 'Benefit multiple', 'Age profile'],
     info: ['Employee numbers and salary roll', 'Benefit multiple wanted', 'Existing scheme details'],
     faqs: [['Is group life the same as WIBA?', 'No. Group life pays on death from most causes. WIBA addresses work injury and disease. Employers often have both.']],
-    guides: ['/employee-benefits/group-life-vs-wiba/'],
+    guides: ['/employee-benefits/group-life-vs-wiba/', '/wiba-insurance-kenya/guide/'],
     related: ['/wiba-insurance-kenya/', '/medical-insurance-kenya/group/', '/personal-accident-insurance-kenya/'],
     guides: ['/wiba-insurance-kenya/guide/']
   }
