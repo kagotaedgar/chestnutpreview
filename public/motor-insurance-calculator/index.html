@@ -149,6 +149,8 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
 .mc-q-price strong{display:block;font-size:clamp(1.3rem,2vw,1.75rem);font-weight:800;line-height:1.2;white-space:nowrap}
 .mc-q-price .link{display:inline-flex;align-items:center;gap:.3rem;margin-top:.2rem;color:var(--mc-red);font-weight:600;font-size:.88rem}
 .mc-q-price .link .i{width:1em;height:1em}
+.mc-q-price .mc-buy{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;margin-top:.45rem;padding:.48rem .8rem;border-radius:9px;background:#8DB51F;color:#fff;font-weight:700;font-size:.82rem;line-height:1;white-space:nowrap;text-decoration:none;box-shadow:0 2px 5px rgba(60,80,10,.12)}
+.mc-q-price .mc-buy .i{width:1.05em;height:1.05em;stroke:currentColor}
 .mc-more{align-self:center;justify-self:center;border:0;background:none;color:var(--mc-teal);font:inherit;font-weight:700;cursor:pointer;padding:.5rem 1rem;text-decoration:underline;text-underline-offset:3px}
 .mc-skel{display:grid;gap:.85rem;margin-top:1.1rem;opacity:.6}
 .mc-skel i{display:block;height:84px;border:1.5px dashed var(--mc-line);border-radius:16px;background:linear-gradient(90deg,#faf8f3,#f3efe6,#faf8f3);background-size:200% 100%;animation:mcsh 2.4s linear infinite}
@@ -823,7 +825,7 @@ function render(s, quotes) {
   resultsEl.innerHTML = list.map(function (q, i) {
     return '<button type="button" class="mc-q' + (i === 0 ? ' best' : '') + '" data-n="' + esc(q.n) + '">' +
       '<span class="mc-q-who">' + logoHtml(q.n) + '<span>' + (i === 0 ? '<span class="flag">' + topLabel + '</span>' : '') + '<h3>' + esc(q.n) + '</h3><p class="meta">' + s.type + ' &nbsp;|&nbsp; ' + count + ' selected benefit' + (count === 1 ? '' : 's') + '</p></span>' +
-      '<span class="mc-q-price"><small>Total payable</small><strong>' + fmt0(q.ch.total) + '</strong><span class="link">View quotation details <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></span></button>';
+      '<span class="mc-q-price"><small>Total payable</small><strong>' + fmt0(q.ch.total) + '</strong><span class="link mc-buy"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Buy Now</span></span></span></button>';
   }).join('');
   resultsEl.querySelectorAll('.mc-q-logo').forEach(function (img) { img.addEventListener('error', function () { var fallback = document.createElement('span'); fallback.className = 'mc-q-logo fallback'; fallback.textContent = img.alt.replace(/ logo$/, ''); img.replaceWith(fallback); }, {once:true}); });
   if (quotes.length > SHOW_DEFAULT) resultsEl.insertAdjacentHTML('beforeend', '<button type="button" class="mc-more" id="mc-more">' + (showAll ? 'Show fewer options' : 'Show all ' + quotes.length + ' options') + '</button>');
