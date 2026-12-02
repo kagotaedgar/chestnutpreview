@@ -2,6 +2,7 @@ const API = new URL("../../api/guides", window.location.href).pathname;
 const $ = (id) => document.getElementById(id);
 let records = [];
 let currentSha = null;
+let originalStatus = null;
 
 function notice(message, error = false) {
   $("notice").textContent = message;
@@ -29,6 +30,7 @@ function renderList() {
 }
 function fill(g = {}) {
   currentSha = g.sha || null;
+  originalStatus = g.status || null;
   for (const key of ["id","slug","status","category","title","h1","description","parent","author","excerpt","body","canonicalUrl","ogImage"]) $(key).value = g[key] || (key === "status" ? "draft" : key === "parent" ? "/insurance-guides/" : "");
   $("related").value = (g.related || []).join("\n");
   $("publishedAt").value = g.publishedAt ? new Date(g.publishedAt).toISOString().slice(0,16) : "";
@@ -54,7 +56,7 @@ async function load() {
   catch(error){notice(error.message,true);$("guide-list").replaceChildren(Object.assign(document.createElement("li"),{textContent:"Could not load guides. Confirm you are signed in through the configured access gateway."}));}
 }
 $("guide-form").addEventListener("submit",async event=>{
-  event.preventDefault();if(!$("guide-form").reportValidity())return;const guide=collect();const button=$("save");button.disabled=true;
+  event.preventDefault();if(!$("guide-form").reportValidity())return;const guide=collect();if(guide.status==="published" && originalStatus!=="published" && !window.confirm("Publish this guide? It will become publicly visible after the site build and deployment."))return;const button=$("save");button.disabled=true;
   try {
     const result=await request(`${API}/${encodeURIComponent(guide.id)}`,{method:"PUT",headers:currentSha?{"If-Match":currentSha}:{},body:JSON.stringify(guide)});
     currentSha=result.sha||null;notice("Saved to GitHub. The static site updates only after its build/deploy workflow runs.");
