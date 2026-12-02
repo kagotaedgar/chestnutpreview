@@ -1,0 +1,61 @@
+// Published CMS guides are layered over the legacy guide catalogue at build time.
+// Draft and archived records are intentionally excluded from public output.
+import fs from 'node:fs';
+import path from 'node:path';
+import { guides as legacyGuides } from './guides.mjs';
+
+const contentDir = path.resolve('content/guides');
+const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+function markdownSections(markdown) {
+  const sections = [];
+  let current = { h: '', p: [], ul: [] };
+  const flush = () => {
+    if (current.h || current.p.length || current.ul.length) sections.push(current);
+    current = { h: '', p: [], ul: [] };
+  };
+  for (const line of String(markdown || '').split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed) { if (current.p.length) current.p.push(''); continue; }
+    if (/^#{1,2}\s+/.test(trimmed)) {
+      flush();
+      current.h = trimmed.replace(/^#{1,2}\s+/, '');
+    } else if (/^[-*]\s+/.test(trimmed)) {
+      current.ul.push(trimmed.replace(/^[-*]\s+/, ''));
+    } else {
+      if (current.ul.length) { flush(); }
+      current.p.push(trimmed);
+    }
+  }
+  flush();
+  return sections.map((s) => ({ ...s, p: s.p.filter(Boolean) }));
+}
+
+function loadCmsGuides() {
+  if (!fs.existsSync(contentDir)) return [];
+  return fs.readdirSync(contentDir).filter((name) => name.endsWith('.json')).sort().map((name) => {
+    const record = JSON.parse(fs.readFileSync(path.join(contentDir, name), 'utf8'));
+    if (record.status !== 'published') return null;
+    if (!record.slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.slug)) throw new Error(`Invalid CMS guide slug in ${name}`);
+    return {
+      path: `/insurance-guides/${record.slug}/`,
+      parent: record.parent || '/insurance-guides/',
+      category: record.category || 'Guides',
+      title: record.title,
+      h1: record.h1 || record.title,
+      desc: record.description,
+      answer: record.excerpt || '',
+      sections: markdownSections(record.body),
+      related: Array.isArray(record.related) ? record.related : [],
+      cms: true,
+      publishedAt: record.publishedAt || record.createdAt
+    };
+  }).filter(Boolean);
+}
+
+const cmsGuides = loadCmsGuides();
+const legacyPaths = new Set(legacyGuides.map((guide) => guide.path));
+for (const guide of cmsGuides) {
+  if (legacyPaths.has(guide.path)) throw new Error(`CMS guide duplicates existing guide path: ${guide.path}`);
+}
+export const guides = [...cmsGuides, ...legacyGuides];
