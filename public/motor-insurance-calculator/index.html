@@ -881,7 +881,7 @@ function openQuote(q, s) {
       '<tr><td>Training Levy (0.20%)</td><td>' + fmt(q.ch.training) + '</td></tr>' +
       '<tr><td>Stamp Duty</td><td>' + fmt(q.ch.stamp) + '</td></tr>' +
       '<tr class="quote-total"><td>Total payable</td><td>' + fmt(q.ch.total) + '</td></tr></table>' +
-    '<div class="quote-actions"><a class="btn btn-primary" href="get-a-quote/?cover=%2Fmotor-insurance-kenya%2F">Request formal quote</a>' +
+    '<div class="quote-actions"><a class="btn btn-primary" href="get-a-quote/?cover=%2Fmotor-insurance-kenya%2F&amp;stage=confirm&amp;insurer=' + encodeURIComponent(q.n) + '&amp;cover_type=' + encodeURIComponent(s.type) + '&amp;vehicle=' + encodeURIComponent(s.make + ' (' + s.year + ')') + '&amp;vehicle_value=' + encodeURIComponent(s.value || '') + '&amp;registration=' + encodeURIComponent(s.reg || '') + '&amp;total=' + encodeURIComponent(q.ch.total.toFixed(2)) + '&amp;benefits=' + encodeURIComponent(benefits.join(', ')) + '">Proceed with this quotation</a>' +
     '<a class="btn btn-ghost" rel="noopener" href="https://wa.me/254721233951?text=' + encodeURIComponent(wa) + '">WhatsApp</a></div>' +
     '<p class="quote-note">Indicative pricing only. A formal quotation from the insurer confirms final terms.</p>';
   modal.classList.add('open'); document.body.style.overflow = 'hidden'; $('quote-close').focus();
