@@ -1,10 +1,19 @@
 // Cloudflare Worker: authenticated GitHub-backed guide content API.
 // Deployment is intentionally deferred until the Cloudflare go-live step.
 const GH_API = "https://api.github.com";
-const corsHeaders = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+function headersFor(request, env) {
+  const headers = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "vary": "Origin" };
+  const origin = request.headers.get("Origin");
+  if (origin && env.CMS_ALLOWED_ORIGIN && origin === env.CMS_ALLOWED_ORIGIN) {
+    headers["access-control-allow-origin"] = origin;
+    headers["access-control-allow-methods"] = "GET, PUT, OPTIONS";
+    headers["access-control-allow-headers"] = "Content-Type, If-Match, Cf-Access-Jwt-Assertion";
+  }
+  return headers;
+}
 
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), { status, headers: corsHeaders });
+function json(data, status = 200, request, env) {
+  return new Response(JSON.stringify(data), { status, headers: headersFor(request, env) });
 }
 
 function b64urlToBytes(value) {
@@ -25,7 +34,7 @@ async function verifyAccess(request, env) {
   } catch { return false; }
   if (header.alg !== "RS256" || claims.aud !== env.ACCESS_AUD) return false;
   const now = Math.floor(Date.now() / 1000);
-  if (typeof claims.exp !== "number" || claims.exp <= now || claims.nbf > now) return false;
+  if (typeof claims.exp !== "number" || claims.exp <= now) return false;\n  if (claims.nbf !== undefined && (typeof claims.nbf !== "number" || claims.nbf > now)) return false;
   const issuer = `https://${env.ACCESS_TEAM_DOMAIN}`;
   if (claims.iss !== issuer) return false;
 
@@ -101,7 +110,7 @@ async function writeGuide(env, guide, sha) {
       ...(sha ? { sha } : {})
     })
   });
-  if (response.status === 409 || response.status === 422) return json({ error: "Content changed in GitHub. Refresh before saving." }, 409);
+  if (response.status === 409 || response.status === 422) return json({ error: "Content changed in GitHub. Refresh before saving." }, 409, request, env);
   if (!response.ok) throw new Error(`GitHub write failed: ${response.status}`);
   const result = await response.json();
   return json({ ok: true, commit: result.commit?.sha, sha: result.content?.sha, guide });
@@ -125,18 +134,18 @@ export default {
           const item = await readGuide(env, file.name.slice(0, -5));
           if (item) guides.push(item.guide);
         }
-        return json({ guides });
+        return json({ guides }, 200, request, env);
       }
       const match = url.pathname.match(/^\/api\/guides\/([a-z0-9-]{3,80})$/);
-      if (!match) return json({ error: "Not found" }, 404);
+      if (!match) return json({ error: "Not found" }, 404, request, env);
       const id = match[1];
       if (request.method === "GET") {
         const item = await readGuide(env, id);
-        return item ? json(item) : json({ error: "Guide not found" }, 404);
+        return item ? json(item, 200, request, env) : json({ error: "Guide not found" }, 404, request, env);
       }
       const guide = await request.json();
       if (!validGuide(guide) || guide.id !== id) {
-        return json({ error: "Invalid guide payload" }, 400);
+        return json({ error: "Invalid guide payload" }, 400, request, env);
       }
       const current = await readGuide(env, id);
       const listing = await githubRequest(env, "content/guides?ref=" + encodeURIComponent(env.GITHUB_BRANCH || "main"));
@@ -145,14 +154,14 @@ export default {
         const files = await listing.json();
         for (const file of files.filter(f => f.name.endsWith(".json") && f.name !== `${id}.json`)) {
           const other = await readGuide(env, file.name.slice(0, -5));
-          if (other?.guide?.slug === guide.slug) return json({ error: "That slug is already used by another guide." }, 409);
+          if (other?.guide?.slug === guide.slug) return json({ error: "That slug is already used by another guide." }, 409, request, env);
         }
       }
       const suppliedSha = request.headers.get("If-Match")?.replaceAll('"', "");
       if (current && suppliedSha && suppliedSha !== current.sha) return json({ error: "Content changed in GitHub. Refresh before saving." }, 409);
       return await writeGuide(env, guide, current?.sha);
     } catch (error) {
-      return json({ error: error.message || "Unexpected server error" }, 502);
+      return json({ error: error instanceof SyntaxError ? "Request body must be valid JSON." : error.message || "Unexpected server error" }, error instanceof SyntaxError ? 400 : 502, request, env);
     }
   }
 };
