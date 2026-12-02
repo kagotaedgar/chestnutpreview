@@ -56,7 +56,8 @@ export function loadCmsGuides(contentDir = defaultContentDir) {
       sections: markdownSections(record.body),
       related: Array.isArray(record.related) ? record.related : [],
       cms: true,
-      publishedAt: record.publishedAt || record.createdAt
+      publishedAt: record.publishedAt || record.createdAt,
+      updatedAt: record.updatedAt || record.publishedAt || record.createdAt
     };
   }).filter(Boolean);
 }
