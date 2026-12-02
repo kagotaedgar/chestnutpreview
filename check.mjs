@@ -3,6 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 const DIST = path.resolve('dist');
 const files = [];
+// CMS admin shell must be present in the generated site output.
+for (const name of ['index.html', 'admin.js', 'admin.css']) {
+  if (!fs.existsSync(path.join(DIST, 'blog', 'admin', name))) {
+    console.error(`CMS admin output missing: /blog/admin/${name}`);
+    process.exit(1);
+  }
+}
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); f.isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })(DIST);
 const toUrl = (f) => '/' + path.relative(DIST, f).replace(/index\.html$/, '').replace(/\\/g, '/');
 const basePrefix = '/chestnutpreview';
