@@ -8,6 +8,7 @@ import { guides } from './src/guides.mjs';
 import { industries } from './src/industries.mjs';
 import { specialBusiness } from './src/special-business.mjs';
 import { legacy } from './src/redirects.mjs';
+import { businessBody } from './src/business-page.mjs';
 import {
   esc, abs, registry, layout, crumbTrail, crumbsHtml, crumbsSchema, faqHtml, faqSchema, ul, indexList,
   ctaBand, field, formShell, contactButtons, waLink, telLink, mailLink, consultationLink
@@ -251,7 +252,7 @@ ${ctaBand('Let’s review what your business needs to protect.', 'Tell us about 
 }
 
 function productPage(p) {
-  if (p.path === '/business-insurance-kenya/') { businessLandingPage(p); return; }
+if (p.path === '/business-insurance-kenya/') { const trail = crumbTrail(p.path, p.label); emit(p.path, layout({ path:p.path, title:p.title, desc:p.desc, body: businessBody({ p, trail, registry, esc, crumbsHtml, ctaBand }), schema:[{ '@type':'WebPage', '@id':abs(p.path)+'#page', url:abs(p.path), name:p.title, description:p.desc, isPartOf:{'@id':abs('/#website')} }, crumbsSchema(trail), faqSchema(p.faqs)] })); return; }
   const isFin = Boolean(p.financial);
   const trail = crumbTrail(p.path, p.label);
   const group = isFin ? 'Financial products (not insurance)' : personalHub.has(p.path) || p.path.startsWith('/home') || p.path.startsWith('/personal-acc') || p.path.startsWith('/group-life') ? 'Insurance' : 'Business insurance';
