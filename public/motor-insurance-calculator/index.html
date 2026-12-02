@@ -43,8 +43,6 @@
 #mc-contact-step .mc-card-head{margin-bottom:.8rem}
 #mc-contact-form .mc-row{grid-template-columns:1fr 1fr}
 #mc-contact-form .mc-submit{margin-top:.8rem}
-#mc-calculator-step[hidden]{display:none!important}
-#mc-results-card[hidden]{display:none!important}
 @media(max-width:600px){#mc-contact-form .mc-row{grid-template-columns:1fr}}
 
 /* Form */
@@ -347,7 +345,7 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
       </form>
     </section>
 
-    <div id="mc-calculator-step" hidden>
+    <div id="mc-calculator-step">
     <div class="mc-card-head">
       <svg class="i" aria-hidden="true"><use href="#i-car"/></svg>
       <div>
@@ -504,7 +502,7 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
   </div>
 
   <!-- RESULTS -->
-  <div class="mc-card" id="mc-results-card" hidden>
+  <div class="mc-card" id="mc-results-card">
     <div class="mc-res-top">
       <div>
         <p class="eyebrow">Your estimate</p>
@@ -729,16 +727,12 @@ syncCover();
 document.querySelectorAll('.mc-info').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var tip=btn.nextElementSibling;var open=tip.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));document.querySelectorAll('.mc-info-tip.open').forEach(function(other){if(other!==tip){other.classList.remove('open');var b=other.previousElementSibling;if(b)b.setAttribute('aria-expanded','false');}});});});
 document.addEventListener('click',function(e){if(!e.target.closest('.mc-info')&&!e.target.closest('.mc-info-tip'))document.querySelectorAll('.mc-info-tip.open').forEach(function(t){t.classList.remove('open');var b=t.previousElementSibling;if(b)b.setAttribute('aria-expanded','false');});});
 
-/* Customer details gate: keep the existing calculator intact until required details validate. */
-var contactForm = $('mc-contact-form'), contactStep = $('mc-contact-step'), calculatorStep = $('mc-calculator-step');
+/* Customer details remain visible above the calculator and are required before calculation. */
+var contactForm = $('mc-contact-form');
 contactForm.addEventListener('submit', function(e){
   e.preventDefault();
   if (!contactForm.reportValidity()) return;
-  contactStep.hidden = true;
-  calculatorStep.hidden = false;
-  $('mc-results-card').hidden = false;
-  var first = calculatorStep.querySelector('input[name=cover]');
-  if (first) first.focus({preventScroll:true});
+  $('mc-form').querySelector('input[name=cover]').focus({preventScroll:true});
 });
 
 /* ---------- pricing ---------- */
@@ -808,6 +802,10 @@ function render(s, quotes) {
   var more = $('mc-more'); if (more) more.addEventListener('click', function () { showAll = !showAll; render(s, quotes); $('mc-more').focus(); });
 }
 function run(auto) {
+  if (!contactForm.reportValidity()) {
+    if (!auto) contactForm.querySelector(':invalid').focus();
+    return;
+  }
   var s = read(), v = validate(s);
   if (!v.ok) { if (!auto) { errEl.textContent = v.msg; v.first && v.first.focus(); } return; }
   errEl.textContent = '';
