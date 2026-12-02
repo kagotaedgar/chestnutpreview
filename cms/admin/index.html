@@ -3,13 +3,20 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chestnut Guides Admin</title>
-<link rel="stylesheet" href="/blog/admin/admin.css">
+<link rel="stylesheet" href="./admin.css">
 </head>
 <body>
-<header><div><p class="eyebrow">Chestnut Insurance Agency</p><h1>Insurance guides</h1></div><button id="new-guide" type="button">New guide</button></header>
-<main>
-<section class="panel" aria-labelledby="list-heading"><h2 id="list-heading">Content</h2><p id="notice" role="status" aria-live="polite"></p><div class="toolbar"><input id="search" type="search" placeholder="Search guides" aria-label="Search guides"><select id="filter" aria-label="Filter by status"><option value="all">All statuses</option><option>draft</option><option>published</option><option>archived</option></select></div><ul id="guide-list" class="guide-list"><li>Loading guides…</li></ul></section>
-<section class="panel editor" aria-labelledby="editor-heading"><h2 id="editor-heading">Edit guide</h2>
+<header><div><p class="eyebrow">Chestnut Insurance Agency</p><h1>Guide dashboard</h1><p class="header-subtitle">Manage your insurance guides and articles.</p></div><button id="new-guide" type="button">New guide</button></header>
+<main class="dashboard" id="dashboard">
+<section class="stats" aria-label="Guide overview">
+<article class="stat-card"><span>Total guides</span><strong id="total-count">—</strong></article>
+<article class="stat-card"><span>Published</span><strong id="published-count">—</strong></article>
+<article class="stat-card"><span>Drafts</span><strong id="draft-count">—</strong></article>
+</section>
+<section class="panel content-panel" aria-labelledby="list-heading"><div class="panel-heading"><div><h2 id="list-heading">Your guides</h2><p class="muted">Create, review, and update your insurance content.</p></div></div><p id="notice" role="status" aria-live="polite"></p><div class="toolbar"><input id="search" type="search" placeholder="Search guides" aria-label="Search guides"><select id="filter" aria-label="Filter by status"><option value="all">All statuses</option><option>draft</option><option>published</option><option>archived</option></select></div><ul id="guide-list" class="guide-list"><li>Loading guides…</li></ul></section>
+</main>
+<main class="editor-shell" id="editor-shell" hidden>
+<section class="panel editor" aria-labelledby="editor-heading"><div class="editor-top"><button id="back-dashboard" type="button" class="secondary">← Dashboard</button><h2 id="editor-heading">New guide</h2></div>
 <form id="guide-form">
 <div class="grid">
 <label>Guide ID <input id="id" required pattern="[a-z0-9-]{3,80}" placeholder="sme-insurance-checklist"></label>
@@ -33,5 +40,5 @@
 <iframe id="preview-frame" title="Guide preview" sandbox="" hidden></iframe>
 </section>
 </main>
-<script type="module" src="/blog/admin/admin.js"></script>
+<script type="module" src="./admin.js"></script>
 </body></html>

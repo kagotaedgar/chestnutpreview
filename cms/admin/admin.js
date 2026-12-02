@@ -14,18 +14,33 @@ async function request(url, options = {}) {
   if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
   return data;
 }
+function showDashboard() {
+  $("dashboard").hidden = false;
+  $("editor-shell").hidden = true;
+  $("preview-frame").hidden = true;
+}
+function showEditor() {
+  $("dashboard").hidden = true;
+  $("editor-shell").hidden = false;
+  window.scrollTo(0, 0);
+}
+function renderStats() {
+  $("total-count").textContent = records.length;
+  $("published-count").textContent = records.filter(g => g.status === "published").length;
+  $("draft-count").textContent = records.filter(g => g.status === "draft").length;
+}
 function renderList() {
   const query = $("search").value.trim().toLowerCase();
   const status = $("filter").value;
   const visible = records.filter(g => (status === "all" || g.status === status) && `${g.title} ${g.h1} ${g.slug}`.toLowerCase().includes(query));
   const list = $("guide-list");
   list.replaceChildren();
-  if (!visible.length) { const li=document.createElement("li");li.textContent="No matching guides.";list.append(li);return; }
+  if (!visible.length) { const li=document.createElement("li");li.textContent=records.length ? "No matching guides." : "No guides yet. Select New guide to create your first article.";list.append(li);return; }
   for (const guide of visible) {
     const li=document.createElement("li"), button=document.createElement("button"), title=document.createElement("strong"), meta=document.createElement("small");
     title.textContent=guide.h1 || guide.title || guide.id;
     meta.textContent=`${guide.status} · /${guide.slug}/`;
-    button.append(title,meta);button.type="button";button.addEventListener("click",()=>fill(guide));li.append(button);list.append(li);
+    button.append(title,meta);button.type="button";button.addEventListener("click",()=>{fill(guide);showEditor();});li.append(button);list.append(li);
   }
 }
 function fill(g = {}) {
@@ -52,18 +67,18 @@ function collect() {
   };
 }
 async function load() {
-  try { const data=await request(API);records=data.guides||[];renderList();notice(`Loaded ${records.length} guide(s).`); }
-  catch(error){notice(error.message,true);$("guide-list").replaceChildren(Object.assign(document.createElement("li"),{textContent:"Could not load guides. Confirm you are signed in through the configured access gateway."}));}
+  try { const data=await request(API);records=data.guides||[];renderStats();renderList();notice(`Loaded ${records.length} guide(s).`); }
+  catch(error){records=[];renderStats();renderList();notice(`${error.message} — guide service is not connected yet.`,true);}
 }
 $("guide-form").addEventListener("submit",async event=>{
   event.preventDefault();if(!$("guide-form").reportValidity())return;const guide=collect();if(guide.status==="published" && originalStatus!=="published" && !window.confirm("Publish this guide? It will become publicly visible after the site build and deployment."))return;const button=$("save");button.disabled=true;
   try {
     const result=await request(`${API}/${encodeURIComponent(guide.id)}`,{method:"PUT",headers:currentSha?{"If-Match":currentSha}:{},body:JSON.stringify(guide)});
-    currentSha=result.sha||null;notice("Saved to GitHub. The static site updates only after its build/deploy workflow runs.");
-    await load();
+    currentSha=result.sha||null;await load();showDashboard();
   } catch(error){notice(error.message,true);} finally{button.disabled=false;}
 });
-$("new-guide").addEventListener("click",()=>fill());
+$("new-guide").addEventListener("click",()=>{fill();showEditor();});
+$("back-dashboard").addEventListener("click",showDashboard);
 $("reset").addEventListener("click",()=>fill());
 $("search").addEventListener("input",renderList);$("filter").addEventListener("change",renderList);
 function escapeHtml(value) {
@@ -97,4 +112,5 @@ $("preview").addEventListener("click",()=>{
   frame.srcdoc='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><style>body{font:17px/1.7 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem;color:#222}h1,h2,h3{line-height:1.2}a{color:#145b55}</style><h1>'+escapeHtml(g.h1)+'</h1>'+renderMarkdown(g.body);
   frame.hidden=false;
 });
+showDashboard();
 load();
