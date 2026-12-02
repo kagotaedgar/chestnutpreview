@@ -31,8 +31,11 @@
 .mc-hero-img{position:absolute;top:0;right:0;height:100%;width:min(50vw,620px);object-fit:cover;object-position:right center;z-index:0;
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 38%);mask-image:linear-gradient(to right,transparent 0,#000 38%)}
 
-/* Layout */
- .mc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1rem;align-items:start;padding:.1rem 0 1rem}
+/* Layout: use more desktop width while keeping tablet and phone layouts fluid. */
+.mc > .wrap{width:calc(100% - 3rem);max-width:1440px;margin-inline:auto}
+.mc-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:1.25rem;align-items:start;padding:.1rem 0 1rem}
+@media(max-width:1000px){.mc > .wrap{width:calc(100% - 2rem)}.mc-grid{grid-template-columns:minmax(0,1fr);gap:1rem}}
+@media(max-width:600px){.mc > .wrap{width:calc(100% - 1.25rem)}.mc-grid{gap:.75rem}}
 .mc-card{background:var(--mc-card);border:1px solid var(--mc-line);border-radius:22px;padding:clamp(.85rem,1.2vw,1.2rem);box-shadow:0 10px 34px rgba(60,40,20,.06)}
 .mc-card-head{display:flex;gap:.9rem;align-items:flex-start;margin-bottom:1.1rem}
 .mc-card-head .i{width:2.4rem;height:2.4rem;color:var(--mc-teal);margin-top:.15rem}
