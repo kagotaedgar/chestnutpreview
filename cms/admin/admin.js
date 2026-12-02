@@ -43,7 +43,10 @@ function collect() {
     author:$("author").value.trim(),excerpt:$("excerpt").value.trim(),body:$("body").value,
     related:$("related").value.split("\n").map(s=>s.trim()).filter(Boolean),
     createdAt:records.find(g=>g.id===$("id").value)?.createdAt || new Date().toISOString(),
-    updatedAt:new Date().toISOString()
+    updatedAt:new Date().toISOString(),
+    ...($("canonicalUrl").value.trim() ? {canonicalUrl:$("canonicalUrl").value.trim()} : {}),
+    ...($("ogImage").value.trim() ? {ogImage:$("ogImage").value.trim()} : {}),
+    ...($("publishedAt").value ? {publishedAt:new Date($("publishedAt").value).toISOString()} : {})
   };
 }
 async function load() {
