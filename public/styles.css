@@ -1151,10 +1151,19 @@ a.bz-sector:hover img { transform: scale(1.04); }
 .bz-text-link { color: #006C67; font-weight: 700; text-decoration: none; border-bottom: 2px solid #D23C3C; }
 @media (prefers-reduced-motion: reduce) { .bz-sector img { transition: none; } a.bz-sector:hover img { transform: none; } }
 
-/* Keep the business hero actions inside narrow mobile viewports. */
+/* Prevent intrinsic min-content widths in the business page from widening mobile layouts. */
+.bz, .bz * { min-width: 0; }
+.bz { max-width: 100%; overflow-x: clip; }
+.bz-hero-grid { grid-template-columns: minmax(0, 1fr); }
+.bz-hero-copy, .bz-hero-media { min-width: 0; max-width: 100%; }
+.bz-hero-actions > a { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.bz-jump .wrap, .bz-jump a { min-width: 0; max-width: 100%; }
+.bz img { max-width: 100%; }
+@media (min-width: 960px) {
+  .bz-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+}
 @media (max-width: 400px) {
-  .bz-hero-copy { min-width: 0; }
-  .bz-hero-actions > a { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; text-align: center; }
-  .bz-hero-media { min-width: 0; margin-right: 0; }
+  .bz-hero-actions > a { line-height: 1.25; text-align: center; }
+  .bz-hero-media { margin-right: 0; }
   .bz-hero-media::before { right: 0; }
 }
