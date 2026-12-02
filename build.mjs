@@ -4,7 +4,7 @@ import path from 'node:path';
 import { site, hasContact } from './src/config.mjs';
 import { business } from './src/products-business.mjs';
 import { personal, financial } from './src/products-personal.mjs';
-import { guides } from './src/guides.mjs';
+import { guides } from './src/cms-guides.mjs';
 import { industries } from './src/industries.mjs';
 import { specialBusiness } from './src/special-business.mjs';
 import { legacy } from './src/redirects.mjs';
