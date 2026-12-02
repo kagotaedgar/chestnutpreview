@@ -4,7 +4,8 @@ const GH_API = "https://api.github.com";
 function headersFor(request, env) {
   const headers = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "vary": "Origin" };
   const origin = request.headers.get("Origin");
-  if (origin && env.CMS_ALLOWED_ORIGIN && origin === env.CMS_ALLOWED_ORIGIN) {
+  const allowedOrigins = (env.CMS_ALLOWED_ORIGIN || "").split(",").map(value => value.trim()).filter(Boolean);
+  if (origin && allowedOrigins.includes(origin)) {
     headers["access-control-allow-origin"] = origin;
     headers["access-control-allow-methods"] = "GET, PUT, OPTIONS";
     headers["access-control-allow-headers"] = "Content-Type, If-Match, Cf-Access-Jwt-Assertion";
@@ -122,7 +123,7 @@ export default {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: headersFor(request, env) });
     const origin = request.headers.get("Origin");
-    if (origin && (!env.CMS_ALLOWED_ORIGIN || origin !== env.CMS_ALLOWED_ORIGIN)) return json({ error: "Origin not allowed" }, 403, request, env);
+    if (origin && !(env.CMS_ALLOWED_ORIGIN || "").split(",").map(value => value.trim()).includes(origin)) return json({ error: "Origin not allowed" }, 403, request, env);
     if (!["GET", "PUT"].includes(request.method)) return json({ error: "Method not allowed" }, 405, request, env);
     if (!(await verifyAccess(request, env))) return json({ error: "Authentication required" }, 401, request, env);
     if (!env.GITHUB_TOKEN || !env.GITHUB_OWNER || !env.GITHUB_REPO) return json({ error: "CMS is not configured" }, 503, request, env);
