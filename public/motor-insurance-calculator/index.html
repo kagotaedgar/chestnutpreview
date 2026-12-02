@@ -44,6 +44,7 @@
 #mc-contact-form .mc-row{grid-template-columns:1fr 1fr}
 #mc-contact-form .mc-submit{margin-top:.8rem}
 #mc-calculator-step[hidden]{display:none!important}
+#mc-results-card[hidden]{display:none!important}
 @media(max-width:600px){#mc-contact-form .mc-row{grid-template-columns:1fr}}
 
 /* Form */
@@ -503,7 +504,7 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
   </div>
 
   <!-- RESULTS -->
-  <div class="mc-card" id="mc-results-card">
+  <div class="mc-card" id="mc-results-card" hidden>
     <div class="mc-res-top">
       <div>
         <p class="eyebrow">Your estimate</p>
@@ -735,6 +736,7 @@ contactForm.addEventListener('submit', function(e){
   if (!contactForm.reportValidity()) return;
   contactStep.hidden = true;
   calculatorStep.hidden = false;
+  $('mc-results-card').hidden = false;
   var first = calculatorStep.querySelector('input[name=cover]');
   if (first) first.focus({preventScroll:true});
 });
