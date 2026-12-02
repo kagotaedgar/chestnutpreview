@@ -17,12 +17,13 @@ async function request(url, options = {}) {
   return data;
 }
 function showDashboard() {
+  $(".app-shell").hidden = false;
   $("dashboard").hidden = false;
   $("editor-shell").hidden = true;
   $("preview-frame").hidden = true;
 }
 function showEditor() {
-  $("dashboard").hidden = true;
+  $(".app-shell").hidden = true;
   $("editor-shell").hidden = false;
   window.scrollTo(0, 0);
 }
