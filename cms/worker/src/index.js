@@ -99,7 +99,7 @@ async function readGuide(env, id) {
   return { guide: JSON.parse(new TextDecoder().decode(bytes)), sha: file.sha };
 }
 
-async function writeGuide(env, guide, sha) {
+async function writeGuide(env, guide, sha, request) {
   const encoded = bytesToBase64(new TextEncoder().encode(JSON.stringify(guide, null, 2) + "\n"));
   const response = await githubRequest(env, contentPath(guide.id), {
     method: "PUT",
@@ -113,7 +113,7 @@ async function writeGuide(env, guide, sha) {
   if (response.status === 409 || response.status === 422) return json({ error: "Content changed in GitHub. Refresh before saving." }, 409, request, env);
   if (!response.ok) throw new Error(`GitHub write failed: ${response.status}`);
   const result = await response.json();
-  return json({ ok: true, commit: result.commit?.sha, sha: result.content?.sha, guide });
+  return json({ ok: true, commit: result.commit?.sha, sha: result.content?.sha, guide }, 200, request, env);
 }
 
 export default {
