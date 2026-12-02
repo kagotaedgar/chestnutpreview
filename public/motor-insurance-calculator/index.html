@@ -48,6 +48,19 @@
 #mc-contact-form .mc-submit{margin-top:.8rem}
 @media(max-width:600px){#mc-contact-form .mc-row{grid-template-columns:1fr}}
 
+/* Contact details are a compact full-width row above the two calculator columns. */
+.mc-contact-card{margin:0 auto .7rem}
+.mc-contact-card .mc-card-head{align-items:center;margin-bottom:.45rem}
+.mc-contact-card .mc-card-head .i{display:none}
+.mc-contact-card .mc-card-head h2{font-size:1.2rem}
+.mc-contact-card .mc-card-head .mc-sub{display:inline;margin-left:.45rem}
+.mc-contact-card #mc-contact-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:.65rem;align-items:end}
+.mc-contact-card #mc-contact-form .mc-row{display:contents}
+.mc-contact-card #mc-contact-form .mc-field{min-width:0}
+.mc-contact-card #mc-contact-form .mc-submit{margin:0;min-height:42px;padding:0 1.1rem;white-space:nowrap}
+@media(max-width:1000px){.mc-contact-card #mc-contact-form{grid-template-columns:1fr 1fr}.mc-contact-card #mc-contact-form .mc-submit{grid-column:1/-1}}
+@media(max-width:600px){.mc-contact-card #mc-contact-form{grid-template-columns:1fr}.mc-contact-card #mc-contact-form .mc-submit{grid-column:auto}.mc-contact-card .mc-card-head{display:block}.mc-contact-card .mc-card-head .mc-sub{display:block;margin-left:0}}
+
 /* Form */
 .mc-label,.mc legend{display:block;font-weight:600;font-size:.95rem;margin:0 0 .4rem;padding:0}
 .mc-label .req{color:var(--mc-red)}.mc-label .opt{font-weight:400;color:var(--mc-soft)}
@@ -320,10 +333,7 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
   </div>
 </section>
 
-<section class="wrap mc-grid" id="calculator">
-  <!-- FORM -->
-  <div class="mc-card">
-    <section id="mc-contact-step" aria-labelledby="mc-contact-title">
+<section class="wrap mc-contact-card mc-card" aria-label="Contact details"><section id="mc-contact-step" aria-labelledby="mc-contact-title">
       <div class="mc-card-head">
         <svg class="i" aria-hidden="true"><use href="#i-user"/></svg>
         <div>
@@ -348,7 +358,12 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
         </div>
         <button class="mc-submit" type="submit">Continue to vehicle details <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </form>
-    </section>
+    </section></section>
+
+<section class="wrap mc-grid" id="calculator">
+  <!-- FORM -->
+  <div class="mc-card">
+    
 
     <div id="mc-calculator-step">
     <div class="mc-card-head">
@@ -522,17 +537,6 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
       </div>
     </div>
     <div class="mc-skel" id="mc-skel" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="mc-select" id="mc-select" hidden>
-      <div class="mc-select-main">
-        <svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>
-        <div>
-          <h3>Your selection</h3>
-          <p id="sel-line1"></p>
-          <p class="dim" id="sel-line2"></p>
-        </div>
-      </div>
-      <button type="button" class="mc-edit" id="mc-edit"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg>Edit details</button>
-    </div>
   </div>
 </section>
 
@@ -623,7 +627,7 @@ var POPULAR = ['TOYOTA','NISSAN','MAZDA','SUBARU','HONDA','MITSUBISHI','SUZUKI',
 
 /* ---------- helpers ---------- */
 var $ = function (id) { return document.getElementById(id); };
-var form = $('mc-form'), errEl = $('mc-error'), resultsEl = $('mc-results'), skelEl = $('mc-skel'), selEl = $('mc-select');
+var form = $('mc-form'), errEl = $('mc-error'), resultsEl = $('mc-results'), skelEl = $('mc-skel');
 var makeEl = $('make'), yearEl = $('year'), siEl = $('si'), regEl = $('reg');
 var windEl = $('wind'), windChk = $('b-wind'), louEl = $('lou'), louChk = $('b-lou');
 var modal = $('quote-modal'), quoteBody = $('quote-body'), quoteLogo = $('quote-logo');
@@ -830,11 +834,6 @@ function render(s, quotes) {
   resultsEl.querySelectorAll('.mc-q-logo').forEach(function (img) { img.addEventListener('error', function () { var fallback = document.createElement('span'); fallback.className = 'mc-q-logo fallback'; fallback.textContent = img.alt.replace(/ logo$/, ''); img.replaceWith(fallback); }, {once:true}); });
   if (quotes.length > SHOW_DEFAULT) resultsEl.insertAdjacentHTML('beforeend', '<button type="button" class="mc-more" id="mc-more">' + (showAll ? 'Show fewer options' : 'Show all ' + quotes.length + ' options') + '</button>');
   skelEl.hidden = true;
-  var names = [];
-  if (!s.tp) names.push('Excess Protector', 'Political Violence & Terrorism'); if (s.wind) names.push('Windscreen'); if (s.lou) names.push('Loss of Use'); if (s.tow) names.push('AA Rescue');
-  $('sel-line1').textContent = s.make + '  |  ' + s.year + (s.tp ? '' : '  |  ' + fmt0(s.value).replace('KES ', 'KES '));
-  $('sel-line2').textContent = s.type + ' cover' + (names.length ? '  |  Benefits: ' + names.join(', ') : '');
-  selEl.hidden = false;
   resultsEl.querySelectorAll('.mc-q').forEach(function (b) { b.addEventListener('click', function () { openQuote(quotes.find(function (x) { return x.n === b.dataset.n; }), s); }); });
   var more = $('mc-more'); if (more) more.addEventListener('click', function () { showAll = !showAll; render(s, quotes); $('mc-more').focus(); });
 }
@@ -856,7 +855,6 @@ form.addEventListener('submit', function (e) { e.preventDefault(); run(false); }
 /* After the first calculation, keep results live as inputs change */
 function live() { if (!calculated) return; clearTimeout(timer); timer = setTimeout(function () { run(true); }, 250); }
 form.addEventListener('change', live); form.addEventListener('input', function (e) { if (e.target === siEl || e.target === makeEl) live(); });
-$('mc-edit').addEventListener('click', function () { form.scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(function () { makeEl.focus({preventScroll:true}); }, 350); });
 
 /* ---------- quotation modal ---------- */
 function openQuote(q, s) {
