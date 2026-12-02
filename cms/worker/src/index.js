@@ -60,6 +60,7 @@ function contentPath(id) { return `content/guides/${id}.json`; }
 export function validGuide(g) {
   const str = (v, min, max) => typeof v === "string" && v.length >= min && v.length <= max;
   const dateTime = v => typeof v === "string" && v.length <= 40 && !Number.isNaN(Date.parse(v));
+  const localPath = v => typeof v === "string" && v.startsWith("/") && !v.startsWith("//") && !v.includes("\\") && v.length <= 300;
   const uri = v => {
     if (typeof v !== "string") return false;
     try { const parsed = new URL(v); return ["http:", "https:"].includes(parsed.protocol); }
