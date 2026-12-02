@@ -6,15 +6,39 @@
 <link rel="stylesheet" href="/blog/admin/admin.css">
 </head>
 <body>
-<header><div><p class="eyebrow">Chestnut Insurance Agency</p><h1>Guide dashboard</h1><p class="header-subtitle">Manage your insurance guides and articles.</p></div><button id="new-guide" type="button">New guide</button></header>
+<div class="app-shell">
+<aside class="sidebar">
+<a class="brand" href="/"><span class="brand-mark">◆</span><span><strong>Chestnut</strong><small>The insurance experts</small></span></a>
+<nav aria-label="CMS navigation">
+<button class="nav-item active" type="button" data-section="guides">▤ <span>Guides</span></button>
+<button class="nav-item" type="button" id="nav-new-guide">＋ <span>New guide</span></button>
+<button class="nav-item" type="button" data-section="categories">◇ <span>Categories</span></button>
+<button class="nav-item" type="button" data-section="media">▧ <span>Media</span></button>
+<button class="nav-item" type="button" data-section="settings">⚙ <span>Settings</span></button>
+</nav>
+<div class="help-card"><strong>Need help?</strong><p>Guide to using the CMS</p><a href="/blog/">View guide →</a></div>
+</aside>
+<div class="main-area">
+<header class="topbar"><div><h1>Guides (Blog)</h1><p>Create, edit and publish insurance guides, insights and updates.</p></div><div class="top-actions"><a class="view-site" href="https://chestnut.co.ke/" target="_blank" rel="noopener">View site ↗</a><button class="profile" type="button" aria-label="Account">EK</button></div></header>
 <main class="dashboard" id="dashboard">
-<section class="stats" aria-label="Guide overview">
-<article class="stat-card"><span>Total guides</span><strong id="total-count">—</strong></article>
-<article class="stat-card"><span>Published</span><strong id="published-count">—</strong></article>
-<article class="stat-card"><span>Drafts</span><strong id="draft-count">—</strong></article>
+<div class="dashboard-actions"><section class="stats" aria-label="Guide overview">
+<article class="stat-card"><span class="stat-icon blue">▯</span><div><strong id="total-count">—</strong><span>Total guides</span></div></article>
+<article class="stat-card"><span class="stat-icon green">✓</span><div><strong id="published-count">—</strong><span>Published</span></div></article>
+<article class="stat-card"><span class="stat-icon amber">⌛</span><div><strong id="draft-count">—</strong><span>Drafts</span></div></article>
+<article class="stat-card"><span class="stat-icon gray">▣</span><div><strong id="archived-count">—</strong><span>Archived</span></div></article>
+</section><button id="new-guide" class="primary-action" type="button">＋ New guide</button></div>
+<section class="guide-panel">
+<div class="list-controls"><div class="status-tabs" role="tablist" aria-label="Guide status">
+<button class="status-tab active" data-status="all" type="button">All <span id="all-tab-count">(—)</span></button>
+<button class="status-tab" data-status="published" type="button">Published <span id="published-tab-count">(—)</span></button>
+<button class="status-tab" data-status="draft" type="button">Drafts <span id="draft-tab-count">(—)</span></button>
+<button class="status-tab" data-status="archived" type="button">Archived <span id="archived-tab-count">(—)</span></button>
+</div><div class="search-sort"><input id="search" type="search" placeholder="⌕  Search guides..." aria-label="Search guides"><select id="sort" aria-label="Sort guides"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></div></div>
+<p id="notice" role="status" aria-live="polite"></p>
+<div class="table-wrap"><table class="guide-table"><thead><tr><th><input id="select-all" type="checkbox" aria-label="Select all guides"></th><th>Guide</th><th>Category</th><th>Status</th><th><button id="sort-updated" class="table-sort" type="button">Updated ↕</button></th><th>Actions</th></tr></thead><tbody id="guide-list"><tr><td colspan="6" class="empty-state">Loading guides…</td></tr></tbody></table></div>
 </section>
-<section class="panel content-panel" aria-labelledby="list-heading"><div class="panel-heading"><div><h2 id="list-heading">Your guides</h2><p class="muted">Create, review, and update your insurance content.</p></div></div><p id="notice" role="status" aria-live="polite"></p><div class="toolbar"><input id="search" type="search" placeholder="Search guides" aria-label="Search guides"><select id="filter" aria-label="Filter by status"><option value="all">All statuses</option><option>draft</option><option>published</option><option>archived</option></select></div><ul id="guide-list" class="guide-list"><li>Loading guides…</li></ul></section>
 </main>
+</div></div>
 <main class="editor-shell" id="editor-shell" hidden>
 <section class="panel editor" aria-labelledby="editor-heading"><div class="editor-top"><button id="back-dashboard" type="button" class="secondary">← Dashboard</button><h2 id="editor-heading">New guide</h2></div>
 <form id="guide-form">
