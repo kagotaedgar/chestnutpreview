@@ -49,15 +49,18 @@
 @media(max-width:600px){#mc-contact-form .mc-row{grid-template-columns:1fr}}
 
 /* Contact details are a compact full-width row above the two calculator columns. */
-.mc-contact-card{margin:0 auto .7rem}
-.mc-contact-card .mc-card-head{align-items:center;margin-bottom:.45rem}
+.mc-contact-card{margin:0 auto .55rem;padding:.45rem .75rem}
+.mc-contact-card .mc-card-head{align-items:center;margin:0 0 .3rem}
 .mc-contact-card .mc-card-head .i{display:none}
-.mc-contact-card .mc-card-head h2{font-size:1.2rem}
-.mc-contact-card .mc-card-head .mc-sub{display:inline;margin-left:.45rem}
-.mc-contact-card #mc-contact-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:.65rem;align-items:end}
+.mc-contact-card .mc-card-head h2{font-size:1.05rem;line-height:1.2}
+.mc-contact-card .mc-card-head .mc-sub{display:inline;margin-left:.4rem;font-size:.78rem}
+.mc-contact-card #mc-contact-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:.5rem;align-items:end}
 .mc-contact-card #mc-contact-form .mc-row{display:contents}
 .mc-contact-card #mc-contact-form .mc-field{min-width:0}
-.mc-contact-card #mc-contact-form .mc-submit{margin:0;min-height:42px;padding:0 1.1rem;white-space:nowrap}
+.mc-contact-card #mc-contact-form .mc-label{font-size:.78rem;margin-bottom:.2rem}
+.mc-contact-card #mc-contact-form .mc-control{min-height:36px}
+.mc-contact-card #mc-contact-form .mc-control input{padding:.4rem .6rem;font-size:.88rem}
+.mc-contact-card #mc-contact-form .mc-submit{margin:0;min-height:36px;padding:0 .9rem;font-size:.88rem;white-space:nowrap}
 @media(max-width:1000px){.mc-contact-card #mc-contact-form{grid-template-columns:1fr 1fr}.mc-contact-card #mc-contact-form .mc-submit{grid-column:1/-1}}
 @media(max-width:600px){.mc-contact-card #mc-contact-form{grid-template-columns:1fr}.mc-contact-card #mc-contact-form .mc-submit{grid-column:auto}.mc-contact-card .mc-card-head{display:block}.mc-contact-card .mc-card-head .mc-sub{display:block;margin-left:0}}
 
@@ -327,7 +330,6 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
         <li><span aria-current="page">Motor Insurance Calculator</span></li>
       </ol>
     </nav>
-    <p class="eyebrow">Motor insurance &bull; Instant estimate</p>
     <h1 id="mc-h1">Motor Insurance Premium Calculator</h1>
     <p class="lede">Compare motor insurance premiums from leading insurers in Kenya.</p>
   </div>
