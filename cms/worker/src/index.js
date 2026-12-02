@@ -1,0 +1,130 @@
+// Cloudflare Worker: authenticated GitHub-backed guide content API.
+// Deployment is intentionally deferred until the Cloudflare go-live step.
+const GH_API = "https://api.github.com";
+const corsHeaders = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: corsHeaders });
+}
+
+function b64urlToBytes(value) {
+  const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
+  return Uint8Array.from(atob(padded), c => c.charCodeAt(0));
+}
+
+async function verifyAccess(request, env) {
+  const token = request.headers.get("Cf-Access-Jwt-Assertion");
+  if (!token || !env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) return false;
+  const parts = token.split(".");
+  if (parts.length !== 3) return false;
+  let header, claims;
+  try {
+    header = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[0])));
+    claims = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[1])));
+  } catch { return false; }
+  if (header.alg !== "RS256" || claims.aud !== env.ACCESS_AUD) return false;
+  const now = Math.floor(Date.now() / 1000);
+  if (typeof claims.exp !== "number" || claims.exp <= now || claims.nbf > now) return false;
+  const issuer = `https://${env.ACCESS_TEAM_DOMAIN}`;
+  if (claims.iss !== issuer) return false;
+
+  let jwks;
+  try {
+    const response = await fetch(`${issuer}/cdn-cgi/access/certs`);
+    if (!response.ok) return false;
+    jwks = await response.json();
+  } catch { return false; }
+  const jwk = jwks.keys?.find(key => key.kid === header.kid && key.alg === "RS256");
+  if (!jwk) return false;
+  try {
+    const publicKey = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    const data = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
+    return await crypto.subtle.verify("RSASSA-PKCS1-v1_5", publicKey, b64urlToBytes(parts[2]), data);
+  } catch { return false; }
+}
+
+function validId(id) { return /^[a-z0-9-]{3,80}$/.test(id || ""); }
+function contentPath(id) { return `content/guides/${id}.json`; }
+
+async function githubRequest(env, path, init = {}) {
+  const response = await fetch(`${GH_API}/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/contents/${path}`, {
+    ...init,
+    headers: {
+      accept: "application/vnd.github+json",
+      authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      "x-github-api-version": "2022-11-28",
+      "content-type": "application/json",
+      ...(init.headers || {})
+    }
+  });
+  return response;
+}
+
+async function readGuide(env, id) {
+  const response = await githubRequest(env, contentPath(id), { headers: { "cache-control": "no-cache" } });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`GitHub read failed: ${response.status}`);
+  const file = await response.json();
+  const raw = atob(file.content.replace(/\n/g, ""));
+  const bytes = Uint8Array.from(raw, c => c.charCodeAt(0));
+  return { guide: JSON.parse(new TextDecoder().decode(bytes)), sha: file.sha };
+}
+
+async function writeGuide(env, guide, sha) {
+  const encoded = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(guide, null, 2) + "\n")));
+  const response = await githubRequest(env, contentPath(guide.id), {
+    method: "PUT",
+    body: JSON.stringify({
+      message: `cms: ${guide.status === "published" ? "publish" : "save"} guide ${guide.slug}`,
+      content: encoded,
+      branch: env.GITHUB_BRANCH || "main",
+      ...(sha ? { sha } : {})
+    })
+  });
+  if (response.status === 409 || response.status === 422) return json({ error: "Content changed in GitHub. Refresh before saving." }, 409);
+  if (!response.ok) throw new Error(`GitHub write failed: ${response.status}`);
+  const result = await response.json();
+  return json({ ok: true, commit: result.commit?.sha, guide });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === "OPTIONS") return new Response(null, { status: 204 });
+    if (!["GET", "PUT"].includes(request.method)) return json({ error: "Method not allowed" }, 405);
+    if (!(await verifyAccess(request, env))) return json({ error: "Authentication required" }, 401);
+    if (!env.GITHUB_TOKEN || !env.GITHUB_OWNER || !env.GITHUB_REPO) return json({ error: "CMS is not configured" }, 503);
+
+    try {
+      if (url.pathname === "/api/guides" && request.method === "GET") {
+        const response = await githubRequest(env, "content/guides?ref=" + encodeURIComponent(env.GITHUB_BRANCH || "main"));
+        if (!response.ok) throw new Error(`GitHub list failed: ${response.status}`);
+        const files = await response.json();
+        const guides = [];
+        for (const file of files.filter(f => f.name.endsWith(".json"))) {
+          const item = await readGuide(env, file.name.slice(0, -5));
+          if (item) guides.push(item.guide);
+        }
+        return json({ guides });
+      }
+      const match = url.pathname.match(/^\/api\/guides\/([a-z0-9-]{3,80})$/);
+      if (!match) return json({ error: "Not found" }, 404);
+      const id = match[1];
+      if (request.method === "GET") {
+        const item = await readGuide(env, id);
+        return item ? json(item) : json({ error: "Guide not found" }, 404);
+      }
+      const guide = await request.json();
+      if (!validId(guide?.id) || guide.id !== id || !["draft", "published", "archived"].includes(guide.status) || typeof guide.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(guide.slug)) {
+        return json({ error: "Invalid guide payload" }, 400);
+      }
+      const current = await readGuide(env, id);
+      const suppliedSha = request.headers.get("If-Match")?.replaceAll('"', "");
+      if (current && suppliedSha && suppliedSha !== current.sha) return json({ error: "Content changed in GitHub. Refresh before saving." }, 409);
+      return await writeGuide(env, guide, current?.sha);
+    } catch (error) {
+      return json({ error: error.message || "Unexpected server error" }, 502);
+    }
+  }
+};
