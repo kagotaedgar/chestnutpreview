@@ -7,7 +7,7 @@ import { loadCmsGuides } from '../src/cms-guides.mjs';
 
 const record = (overrides = {}) => ({
   id: 'guide-1', slug: 'published-guide', status: 'published', title: 'Published guide',
-  description: 'A description', body: '## First section\\n\\nFirst paragraph.\\nContinued sentence.\\n\\nSecond paragraph.\\n- Item one\\n- Item two',
+  description: 'A description', body: '## First section\n\nFirst paragraph.\nContinued sentence.\n\nSecond paragraph.\n- Item one\n- Item two',
   related: [], ...overrides
 });
 
