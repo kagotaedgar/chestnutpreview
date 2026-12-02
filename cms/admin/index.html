@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chestnut Guides Admin</title>
+<link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+<header><div><p class="eyebrow">Chestnut Insurance Agency</p><h1>Insurance guides</h1></div><button id="new-guide" type="button">New guide</button></header>
+<main>
+<section class="panel" aria-labelledby="list-heading"><h2 id="list-heading">Content</h2><p id="notice" role="status" aria-live="polite"></p><div class="toolbar"><input id="search" type="search" placeholder="Search guides" aria-label="Search guides"><select id="filter" aria-label="Filter by status"><option value="all">All statuses</option><option>draft</option><option>published</option><option>archived</option></select></div><ul id="guide-list" class="guide-list"><li>Loading guides…</li></ul></section>
+<section class="panel editor" aria-labelledby="editor-heading"><h2 id="editor-heading">Edit guide</h2>
+<form id="guide-form">
+<div class="grid">
+<label>Guide ID <input id="id" required pattern="[a-z0-9-]{3,80}" placeholder="sme-insurance-checklist"></label>
+<label>URL slug <input id="slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="sme-insurance-checklist"></label>
+<label>Status <select id="status"><option>draft</option><option>published</option><option>archived</option></select></label>
+<label>Category <input id="category" maxlength="80"></label>
+<label class="wide">SEO title <input id="title" required minlength="10" maxlength="70"><small>10–70 characters</small></label>
+<label class="wide">Page heading (H1) <input id="h1" required minlength="5" maxlength="100"></label>
+<label class="wide">Meta description <textarea id="description" required minlength="50" maxlength="160" rows="3"></textarea><small>50–160 characters</small></label>
+<label>Parent page <input id="parent" value="/insurance-guides/"></label>
+<label>Author <input id="author" maxlength="100"></label>
+<label class="wide">Excerpt <textarea id="excerpt" maxlength="300" rows="2"></textarea></label>
+<label class="wide">Article body (Markdown) <textarea id="body" required rows="16" placeholder="## A section heading&#10;&#10;Write paragraphs separated by a blank line."></textarea><small>Markdown supported. Keep paragraph breaks between paragraphs.</small></label>
+<label class="wide">Related page paths (one per line) <textarea id="related" rows="3" placeholder="/business-insurance-kenya/"></textarea></label>
+</div>
+<div class="actions"><button type="submit" id="save">Save</button><button type="button" id="preview" class="secondary">Preview draft</button><button type="button" id="reset" class="secondary">Clear</button></div>
+</form>
+<iframe id="preview-frame" title="Guide preview" hidden></iframe>
+</section>
+</main>
+<script type="module" src="./admin.js"></script>
+</body></html>
