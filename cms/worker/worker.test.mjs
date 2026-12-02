@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { validGuide } from './src/index.js';
+import worker, { validGuide, publishedSlugChangeError } from './src/index.js';
 
 const guide = () => ({
   id: 'guide-one',
@@ -80,4 +80,14 @@ test('rejects protocol-relative and backslash paths in guide relationships', () 
   assert.equal(validGuide({ ...guide(), parent: '//external.example/path' }), false);
   assert.equal(validGuide({ ...guide(), parent: '/\\\\external.example/path' }), false);
   assert.equal(validGuide({ ...guide(), related: ['//external.example/path'] }), false);
+});
+
+
+test('locks public slugs for published and archived guides, including publication history', () => {
+  assert.equal(publishedSlugChangeError({ status: 'published', slug: 'old-url' }, { slug: 'new-url' }), true);
+  assert.equal(publishedSlugChangeError({ status: 'archived', slug: 'old-url' }, { slug: 'new-url' }), true);
+  assert.equal(publishedSlugChangeError({ status: 'draft', slug: 'old-url', publishedAt: '2026-12-02T10:00:00.000Z' }, { slug: 'new-url' }), true);
+  assert.equal(publishedSlugChangeError({ status: 'draft', slug: 'old-url' }, { slug: 'new-url' }), false);
+  assert.equal(publishedSlugChangeError({ status: 'published', slug: 'same-url' }, { slug: 'same-url' }), false);
+  assert.equal(publishedSlugChangeError(null, { slug: 'new-url' }), false);
 });
