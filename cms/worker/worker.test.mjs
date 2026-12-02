@@ -50,6 +50,21 @@ test('requires Cloudflare Access authentication for API requests', async () => {
   assert.equal(response.status, 401);
 });
 
+test('rejects unauthenticated guide writes before attempting GitHub access', async () => {
+  const request = new Request('https://cms.example/api/guides/guide-one', {
+    method: 'PUT',
+    headers: { Origin: 'https://chestnut.co.ke', 'content-type': 'application/json' },
+    body: JSON.stringify(guide())
+  });
+  const response = await worker.fetch(request, {
+    CMS_ALLOWED_ORIGIN: 'https://chestnut.co.ke',
+    GITHUB_OWNER: 'kagotaedgar',
+    GITHUB_REPO: 'chestnutpreview'
+  });
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { error: 'Authentication required' });
+});
+
 test('allows CORS preflight only with the configured origin header', async () => {
   const request = new Request('https://cms.example/api/guides', {
     method: 'OPTIONS',
