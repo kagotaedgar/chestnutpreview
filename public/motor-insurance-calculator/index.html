@@ -709,10 +709,24 @@ function modelItems() {
   return {items: list, head: list.length ? 'Common models' : null};
 }
 var makeCb = combobox(makeEl, makeItems);
-fetch('../vehicle-makes.json').then(function (r) { return r.json(); }).then(function (l) {
-  makeCatalogue = l.filter(function (n) { return !/^\d+$/.test(n) && !/^(TO BE ADVISED|NOT|NEW|BLACK|HIGH|ROAD|WORLD|POWER|POLE|STAR|TRAIN|TRUCK|TRAILER|TRACTOR|TANKER|TIPPER|DUMP|SHOVEL)$/.test(n); });
-  makeCb.refresh();
-}).catch(function () { makeCatalogue = POPULAR.slice(); });
+var makeDataBase = window.location.pathname.replace(/motor-insurance-calculator\/?$/, '');
+if (!makeDataBase.endsWith('/')) makeDataBase += '/';
+var makeDataUrls = [makeDataBase + 'vehicle-makes.json', '../vehicle-makes.json'];
+function loadMakeCatalogue(index) {
+  if (index >= makeDataUrls.length) {
+    console.error('Chestnut calculator: vehicle make catalogue could not be loaded.');
+    return;
+  }
+  fetch(makeDataUrls[index]).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (l) {
+    if (!Array.isArray(l) || !l.length) throw new Error('Empty vehicle make catalogue');
+    makeCatalogue = l.filter(function (n) { return !/^\\d+$/.test(n) && !/^(TO BE ADVISED|NOT|NEW|BLACK|HIGH|ROAD|WORLD|POWER|POLE|STAR|TRAIN|TRUCK|TRAILER|TRACTOR|TANKER|TIPPER|DUMP|SHOVEL)$/.test(n); });
+    makeCb.refresh();
+  }).catch(function () { loadMakeCatalogue(index + 1); });
+}
+loadMakeCatalogue(0);
 /* Vehicle model is intentionally not required. */
 
 /* thousands formatting on sum insured */
