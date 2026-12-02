@@ -698,8 +698,9 @@ function combobox(input, getItems) {
 }
 function makeKey() { var v = makeEl.value.trim().toUpperCase(); return v; }
 function makeItems() {
-  if (makeEl.value.trim()) return {items: makeCatalogue.map(pretty)};
-  var pop = POPULAR.map(pretty), rest = makeCatalogue.map(pretty).filter(function (m) { return pop.indexOf(m) === -1; });
+  var pop = POPULAR.map(pretty), rest = makeCatalogue.map(pretty)
+    .filter(function (m) { return pop.indexOf(m) === -1; })
+    .sort(function (a, b) { return a.localeCompare(b); });
   return {items: pop.concat(rest), head: 'Popular makes'};
 }
 function modelItems() {
