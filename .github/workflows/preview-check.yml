@@ -5,6 +5,7 @@ on:
     branches:
       - chestnut-site-improvements
       - phase1-regression-protection
+      - feature/guide-cms-infrastructure
 
 permissions:
   contents: read
@@ -21,6 +22,8 @@ jobs:
         run: |
           node build.mjs
           node github-preview.mjs
+      - name: CMS tests
+        run: npm run test:cms
       - name: QA checks (baseline; currently non-blocking)
         run: node check.mjs
         continue-on-error: true

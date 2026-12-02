@@ -1,0 +1,100 @@
+const API = new URL("../../api/guides", window.location.href).pathname;
+const $ = (id) => document.getElementById(id);
+let records = [];
+let currentSha = null;
+let originalStatus = null;
+
+function notice(message, error = false) {
+  $("notice").textContent = message;
+  $("notice").style.color = error ? "#a12626" : "";
+}
+async function request(url, options = {}) {
+  const response = await fetch(url, { ...options, headers: { "content-type": "application/json", ...(options.headers || {}) } });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+  return data;
+}
+function renderList() {
+  const query = $("search").value.trim().toLowerCase();
+  const status = $("filter").value;
+  const visible = records.filter(g => (status === "all" || g.status === status) && `${g.title} ${g.h1} ${g.slug}`.toLowerCase().includes(query));
+  const list = $("guide-list");
+  list.replaceChildren();
+  if (!visible.length) { const li=document.createElement("li");li.textContent="No matching guides.";list.append(li);return; }
+  for (const guide of visible) {
+    const li=document.createElement("li"), button=document.createElement("button"), title=document.createElement("strong"), meta=document.createElement("small");
+    title.textContent=guide.h1 || guide.title || guide.id;
+    meta.textContent=`${guide.status} · /${guide.slug}/`;
+    button.append(title,meta);button.type="button";button.addEventListener("click",()=>fill(guide));li.append(button);list.append(li);
+  }
+}
+function fill(g = {}) {
+  currentSha = g.sha || null;
+  originalStatus = g.status || null;
+  for (const key of ["id","slug","status","category","title","h1","description","parent","author","excerpt","body","canonicalUrl","ogImage"]) $(key).value = g[key] || (key === "status" ? "draft" : key === "parent" ? "/insurance-guides/" : "");
+  $("related").value = (g.related || []).join("\n");
+  $("publishedAt").value = g.publishedAt ? new Date(g.publishedAt).toISOString().slice(0,16) : "";
+  $("preview-frame").hidden = true;
+  $("editor-heading").textContent = g.id ? `Edit: ${g.h1 || g.id}` : "New guide";
+}
+function collect() {
+  return {
+    id:$("id").value.trim(),slug:$("slug").value.trim(),status:$("status").value,
+    category:$("category").value.trim(),title:$("title").value.trim(),h1:$("h1").value.trim(),
+    description:$("description").value.trim(),parent:$("parent").value.trim() || "/insurance-guides/",
+    author:$("author").value.trim(),excerpt:$("excerpt").value.trim(),body:$("body").value,
+    related:$("related").value.split("\n").map(s=>s.trim()).filter(Boolean),
+    createdAt:records.find(g=>g.id===$("id").value)?.createdAt || new Date().toISOString(),
+    updatedAt:new Date().toISOString(),
+    ...($("canonicalUrl").value.trim() ? {canonicalUrl:$("canonicalUrl").value.trim()} : {}),
+    ...($("ogImage").value.trim() ? {ogImage:$("ogImage").value.trim()} : {}),
+    ...($("publishedAt").value ? {publishedAt:new Date($("publishedAt").value).toISOString()} : {})
+  };
+}
+async function load() {
+  try { const data=await request(API);records=data.guides||[];renderList();notice(`Loaded ${records.length} guide(s).`); }
+  catch(error){notice(error.message,true);$("guide-list").replaceChildren(Object.assign(document.createElement("li"),{textContent:"Could not load guides. Confirm you are signed in through the configured access gateway."}));}
+}
+$("guide-form").addEventListener("submit",async event=>{
+  event.preventDefault();if(!$("guide-form").reportValidity())return;const guide=collect();if(guide.status==="published" && originalStatus!=="published" && !window.confirm("Publish this guide? It will become publicly visible after the site build and deployment."))return;const button=$("save");button.disabled=true;
+  try {
+    const result=await request(`${API}/${encodeURIComponent(guide.id)}`,{method:"PUT",headers:currentSha?{"If-Match":currentSha}:{},body:JSON.stringify(guide)});
+    currentSha=result.sha||null;notice("Saved to GitHub. The static site updates only after its build/deploy workflow runs.");
+    await load();
+  } catch(error){notice(error.message,true);} finally{button.disabled=false;}
+});
+$("new-guide").addEventListener("click",()=>fill());
+$("reset").addEventListener("click",()=>fill());
+$("search").addEventListener("input",renderList);$("filter").addEventListener("change",renderList);
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+function inlineMarkdown(value) {
+  let text = escapeHtml(value);
+  text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" rel="noopener noreferrer">$1</a>');
+  text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  return text;
+}
+function renderMarkdown(markdown) {
+  const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
+  const output = [];
+  let paragraph = [], list = [];
+  const flushParagraph = () => { if (paragraph.length) { output.push("<p>" + paragraph.map(inlineMarkdown).join(" ") + "</p>"); paragraph=[]; } };
+  const flushList = () => { if (list.length) { output.push("<ul>" + list.map(item => "<li>"+inlineMarkdown(item)+"</li>").join("") + "</ul>"); list=[]; } };
+  for (const line of lines) {
+    const heading = line.match(/^(#{1,3})\s+(.+)$/);
+    const item = line.match(/^\s*[-*]\s+(.+)$/);
+    if (!line.trim()) { flushParagraph(); flushList(); }
+    else if (heading) { flushParagraph(); flushList(); const level=heading[1].length; output.push("<h"+level+">"+inlineMarkdown(heading[2])+"</h"+level+">"); }
+    else if (item) { flushParagraph(); list.push(item[1]); }
+    else { flushList(); paragraph.push(line.trim()); }
+  }
+  flushParagraph(); flushList();
+  return output.join("\n");
+}
+$("preview").addEventListener("click",()=>{
+  const g=collect(), frame=$("preview-frame");
+  frame.srcdoc='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><style>body{font:17px/1.7 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem;color:#222}h1,h2,h3{line-height:1.2}a{color:#145b55}</style><h1>'+escapeHtml(g.h1)+'</h1>'+renderMarkdown(g.body);
+  frame.hidden=false;
+});
+load();

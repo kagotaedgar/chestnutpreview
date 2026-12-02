@@ -3,6 +3,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 const DIST = path.resolve('dist');
 const files = [];
+// CMS admin shell must be present and its root-relative assets must survive preview rewriting.
+const adminHtml = path.join(DIST, 'blog', 'admin', 'index.html');
+if (fs.existsSync(adminHtml)) {
+  const html = fs.readFileSync(adminHtml, 'utf8');
+  for (const asset of ['/blog/admin/admin.css', '/blog/admin/admin.js']) {
+    if (!html.includes(asset)) {
+      console.error(`CMS admin asset path missing or incorrect: ${asset}`);
+      process.exit(1);
+    }
+  }
+  if (!fs.existsSync(path.join(DIST, 'blog', 'admin', 'admin.css')) || !fs.existsSync(path.join(DIST, 'blog', 'admin', 'admin.js'))) {
+    console.error('CMS admin asset files missing from generated output');
+    process.exit(1);
+  }
+}
+for (const name of ['index.html', 'admin.js', 'admin.css']) {
+  if (!fs.existsSync(path.join(DIST, 'blog', 'admin', name))) {
+    console.error(`CMS admin output missing: /blog/admin/${name}`);
+    process.exit(1);
+  }
+}
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); f.isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })(DIST);
 const toUrl = (f) => '/' + path.relative(DIST, f).replace(/index\.html$/, '').replace(/\\/g, '/');
 const basePrefix = '/chestnutpreview';

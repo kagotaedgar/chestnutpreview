@@ -4,7 +4,7 @@ import path from 'node:path';
 import { site, hasContact } from './src/config.mjs';
 import { business } from './src/products-business.mjs';
 import { personal, financial } from './src/products-personal.mjs';
-import { guides } from './src/guides.mjs';
+import { guides } from './src/cms-guides.mjs';
 import { industries } from './src/industries.mjs';
 import { specialBusiness } from './src/special-business.mjs';
 import { legacy } from './src/redirects.mjs';
@@ -309,12 +309,13 @@ function guidePage(g) {
   const label = registry.get(g.path).label;
   const trail = crumbTrail(g.path, label);
   const rel = g.related.filter((x) => registry.has(x));
+  const guideDate = g.publishedAt || site.published;
   const body = `
 <section class="article-hero"><div class="wrap">
   ${crumbsHtml(trail)}
   <p style="margin-top:var(--s5)"><span class="pill">${esc(g.category)} guide</span></p>
   <h1>${esc(g.h1)}</h1>
-  <p class="byline">${esc(site.name)} editorial team &middot; Published ${new Date(site.published).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+  <p class="byline">${esc(site.name)} editorial team &middot; Published ${new Date(guideDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
 </div></section>
 <article class="article">
   <p class="answer">${esc(g.answer)}</p>
@@ -325,7 +326,7 @@ function guidePage(g) {
 </article>`;
   emit(g.path, layout({
     path: g.path, title: g.title, desc: g.desc, body, ogType: 'article',
-    schema: [{ '@type': 'Article', headline: g.h1, description: g.desc, datePublished: site.published, dateModified: site.published, mainEntityOfPage: abs(g.path), author: { '@id': abs('/#org') }, publisher: { '@id': abs('/#org') } }, crumbsSchema(trail)]
+    schema: [{ '@type': 'Article', headline: g.h1, description: g.desc, datePublished: guideDate, dateModified: g.updatedAt || guideDate, mainEntityOfPage: abs(g.path), author: { '@id': abs('/#org') }, publisher: { '@id': abs('/#org') } }, crumbsSchema(trail)]
   }));
 }
 guides.forEach(guidePage);
@@ -455,7 +456,7 @@ ${ctaBand()}`;
     h1: 'Insurance Blog: Guides, Risk Insights & Practical Advice for Kenya', lead: 'Insurance insights for Kenyan businesses, professionals, employers, families, motorists, importers and property owners. Explore practical guides, risk checklists, insurance costs, claims advice and cover requirements.',
     body: (() => {
       const imageFor = (category) => category === 'Motor' ? '/images/site/motor.jpg' : category === 'Employers' ? '/images/site/business.jpg' : category === 'Professionals' ? '/images/site/individuals.jpg' : category === 'Marine' ? '/images/site/marine.jpg' : category === 'Medical' ? '/images/site/medical.jpg' : category === 'Travel' ? '/images/site/travel.jpg' : category === 'Claims' ? '/images/site/claims.jpg' : category === 'SMEs' ? '/images/site/business.jpg' : '/images/site/wealth.jpg';
-      const card = (g, featured = false) => `<article class="blog-card${featured ? ' blog-card-featured' : ''}"><a class="blog-card-image" href="${g.path}"><img src="${imageFor(g.category)}" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="blog-category">${esc(g.category)}</span></a><div class="blog-card-body"><p class="blog-meta">Chestnut Editorial · ${new Date(site.published).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</p><h3><a href="${g.path}">${esc(g.h1)}</a></h3><p>${esc(g.desc)}</p><a class="blog-read" href="${g.path}">Read more <span aria-hidden="true">→</span></a></div></article>`;
+      const card = (g, featured = false) => `<article class="blog-card${featured ? ' blog-card-featured' : ''}"><a class="blog-card-image" href="${g.path}"><img src="${imageFor(g.category)}" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="blog-category">${esc(g.category)}</span></a><div class="blog-card-body"><p class="blog-meta">Chestnut Editorial · ${new Date(g.publishedAt || site.published).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</p><h3><a href="${g.path}">${esc(g.h1)}</a></h3><p>${esc(g.desc)}</p><a class="blog-read" href="${g.path}">Read more <span aria-hidden="true">→</span></a></div></article>`;
       const featured = guides[0], rest = guides.slice(1);
       return `<section class="blog-listing"><div class="wrap"><div class="blog-featured">${card(featured,true)}</div><div class="blog-grid">${rest.map(g=>card(g)).join('')}</div></div></section>`;
     })()
@@ -709,6 +710,13 @@ const redirectLines = [...redirectMap.entries()].map(([from, to]) => `${from} ${
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
 for (const f of fs.readdirSync('public')) { const src=path.join('public', f), dest=path.join(DIST, f); if (fs.statSync(src).isDirectory()) fs.cpSync(src, dest, {recursive:true}); else fs.copyFileSync(src, dest); }
+// CMS admin is served at /blog/admin/ in production and the project preview.
+const adminSource = path.resolve('cms/admin');
+const adminDest = path.join(DIST, 'blog', 'admin');
+fs.mkdirSync(adminDest, { recursive: true });
+for (const f of fs.readdirSync(adminSource)) {
+  if (fs.statSync(path.join(adminSource, f)).isFile()) fs.copyFileSync(path.join(adminSource, f), path.join(adminDest, f));
+}
 for (const pg of pages) {
   const file = pg.path.endsWith('.html') ? path.join(DIST, pg.path) : path.join(DIST, pg.path, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -716,7 +724,8 @@ for (const pg of pages) {
 }
 const indexable = [...pages.filter((p) => !p.noindex).map((p) => p.path), '/motor-insurance-calculator/'].sort();
 const today = site.published;
-fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${abs(p)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+const guideLastmod = new Map(guides.map((g) => [g.path, g.updatedAt || g.publishedAt || today]));
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${abs(p)}</loc><lastmod>${guideLastmod.get(p) || today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
 fs.writeFileSync(path.join(DIST, '_redirects'), redirectLines.join('\n') + '\n');
 fs.writeFileSync(path.join(DIST, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/styles.css\n  Cache-Control: public, max-age=3600\n/app.js\n  Cache-Control: public, max-age=3600\n`);
