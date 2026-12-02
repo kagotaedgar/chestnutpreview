@@ -19,6 +19,7 @@ Set Worker variables:
 - `GITHUB_BRANCH` = `main` (change to the approved content branch if desired)
 - `ACCESS_TEAM_DOMAIN` = your Cloudflare Access team domain, e.g. `team-name.cloudflareaccess.com`
 - `ACCESS_AUD` = the Access application AUD tag
+- `CMS_ALLOWED_ORIGIN` = the exact browser origin hosting the admin (for example, the approved admin hostname; no wildcard). The Worker rejects browser requests from other origins.
 
 Set Worker secret:
 - `GITHUB_TOKEN` = fine-grained token with Contents read/write on this repository only.
@@ -32,5 +33,6 @@ Guide records are JSON files in `content/guides/`. A guide is public only when `
 
 - The static build now imports `src/cms-guides.mjs`, which layers published JSON guides over the existing legacy guide catalogue. Draft and archived records are omitted; a duplicate legacy path fails the build.
 - CMS records use `/insurance-guides/<slug>/`. Their publication/update dates feed article metadata and listing dates.
-- The Worker validates required fields and basic lengths, rejects duplicate slugs, and returns the saved GitHub content SHA for optimistic editing.
+- The Worker validates required fields and basic lengths, rejects duplicate slugs, and returns content SHAs in both guide listings and save responses for optimistic editing.
+- The admin currently calls `/api/guides` on its own origin. Before deployment, configure routing/proxying so that this path reaches the Worker; the static admin and API are not yet wired to a deployed endpoint.
 - The admin and Worker are not yet deployed or end-to-end tested. The current GitHub Pages workflow is unchanged, and Cloudflare remains deferred.
