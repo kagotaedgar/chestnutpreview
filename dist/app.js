@@ -37,6 +37,31 @@
     syncConditional();
   }
 
+  // A motor-calculator selection is a confirmation request, not a fresh quote.
+  var quoteParams = new URLSearchParams(location.search);
+  if (quoteParams.get('stage') === 'confirm') {
+    var pageTitle = document.querySelector('.page-hero h1');
+    var pageLead = document.querySelector('.page-hero .lead');
+    var quoteSubmit = document.querySelector('form[data-chestnut-form="quote"] button[type="submit"]');
+    var quoteForm = document.querySelector('form[data-chestnut-form="quote"]');
+    var messageField = document.getElementById('message');
+    var details = [
+      'Motor quotation confirmation request',
+      'Insurer: ' + (quoteParams.get('insurer') || ''),
+      'Cover: ' + (quoteParams.get('cover_type') || ''),
+      'Vehicle: ' + (quoteParams.get('vehicle') || ''),
+      quoteParams.get('vehicle_value') ? 'Vehicle value: KES ' + quoteParams.get('vehicle_value') : '',
+      quoteParams.get('registration') ? 'Registration: ' + quoteParams.get('registration') : '',
+      quoteParams.get('total') ? 'Indicative total: KES ' + Number(quoteParams.get('total')).toLocaleString('en-KE', {minimumFractionDigits:2,maximumFractionDigits:2}) : '',
+      quoteParams.get('benefits') ? 'Benefits: ' + quoteParams.get('benefits') : ''
+    ].filter(Boolean).join('\\n');
+    if (pageTitle) pageTitle.textContent = 'Confirm your motor quotation';
+    if (pageLead) pageLead.textContent = 'Your indicative premium is shown below. Share your contact details so Chestnut can confirm the insurer’s final premium and terms.';
+    if (quoteSubmit) quoteSubmit.textContent = 'Send confirmation request';
+    if (quoteForm) quoteForm.setAttribute('data-subject', 'Motor quotation confirmation request');
+    if (messageField) messageField.value = details;
+  }
+
   // Forms: validation, then delivery by whichever route is configured
   document.querySelectorAll('form[data-chestnut-form]').forEach(function (form) {
     var status = form.querySelector('.form-status');
