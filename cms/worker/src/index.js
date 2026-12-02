@@ -59,7 +59,15 @@ function validId(id) { return /^[a-z0-9-]{3,80}$/.test(id || ""); }
 function contentPath(id) { return `content/guides/${id}.json`; }
 function validGuide(g) {
   const str = (v, min, max) => typeof v === "string" && v.length >= min && v.length <= max;
-  return !!g && validId(g.id) &&
+  const dateTime = v => typeof v === "string" && v.length <= 40 && !Number.isNaN(Date.parse(v));
+  const uri = v => {
+    if (typeof v !== "string") return false;
+    try { const parsed = new URL(v); return ["http:", "https:"].includes(parsed.protocol); }
+    catch { return false; }
+  };
+  const allowed = new Set(["id", "slug", "status", "title", "h1", "description", "excerpt", "category", "parent", "body", "author", "canonicalUrl", "ogImage", "related", "publishedAt", "createdAt", "updatedAt"]);
+  if (!g || typeof g !== "object" || Array.isArray(g) || Object.keys(g).some(key => !allowed.has(key))) return false;
+  return validId(g.id) &&
     ["draft", "published", "archived"].includes(g.status) &&
     typeof g.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(g.slug) &&
     str(g.title, 10, 70) && str(g.h1, 5, 100) && str(g.description, 50, 160) &&
@@ -68,8 +76,11 @@ function validGuide(g) {
     (!("category" in g) || str(g.category, 0, 80)) &&
     (!("parent" in g) || (typeof g.parent === "string" && g.parent.startsWith("/") && g.parent.length <= 300)) &&
     (!("author" in g) || str(g.author, 0, 100)) &&
+    (!("canonicalUrl" in g) || uri(g.canonicalUrl)) &&
+    (!("ogImage" in g) || uri(g.ogImage)) &&
+    (!("publishedAt" in g) || dateTime(g.publishedAt)) &&
     (!("related" in g) || (Array.isArray(g.related) && g.related.length <= 30 && g.related.every(x => typeof x === "string" && x.startsWith("/") && x.length <= 300))) &&
-    str(g.createdAt, 1, 40) && str(g.updatedAt, 1, 40);
+    dateTime(g.createdAt) && dateTime(g.updatedAt);
 }
 function bytesToBase64(bytes) {
   let binary = "";
