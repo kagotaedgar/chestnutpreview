@@ -75,12 +75,12 @@ export function validGuide(g) {
     str(g.body, 1, 200000) &&
     (!("excerpt" in g) || str(g.excerpt, 0, 300)) &&
     (!("category" in g) || str(g.category, 0, 80)) &&
-    (!("parent" in g) || (typeof g.parent === "string" && g.parent.startsWith("/") && g.parent.length <= 300)) &&
+    (!("parent" in g) || localPath(g.parent)) &&
     (!("author" in g) || str(g.author, 0, 100)) &&
     (!("canonicalUrl" in g) || uri(g.canonicalUrl)) &&
     (!("ogImage" in g) || uri(g.ogImage)) &&
     (!("publishedAt" in g) || dateTime(g.publishedAt)) &&
-    (!("related" in g) || (Array.isArray(g.related) && g.related.length <= 30 && g.related.every(x => typeof x === "string" && x.startsWith("/") && x.length <= 300))) &&
+    (!("related" in g) || (Array.isArray(g.related) && g.related.length <= 30 && g.related.every(localPath))) &&
     dateTime(g.createdAt) && dateTime(g.updatedAt);
 }
 function bytesToBase64(bytes) {
