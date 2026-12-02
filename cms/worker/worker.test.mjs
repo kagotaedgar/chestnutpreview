@@ -74,3 +74,10 @@ test('allows CORS preflight only with the configured origin header', async () =>
   assert.equal(response.status, 204);
   assert.equal(response.headers.get('access-control-allow-origin'), 'https://chestnut.co.ke');
 });
+
+
+test('rejects protocol-relative and backslash paths in guide relationships', () => {
+  assert.equal(validGuide({ ...guide(), parent: '//external.example/path' }), false);
+  assert.equal(validGuide({ ...guide(), parent: '/\\\\external.example/path' }), false);
+  assert.equal(validGuide({ ...guide(), related: ['//external.example/path'] }), false);
+});
