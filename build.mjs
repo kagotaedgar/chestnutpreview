@@ -185,72 +185,6 @@ ${ctaBand('Let us review your business risks.', 'Share your business details and
 }
 industryPages();
 
-function businessLandingPage(p) {
-  const trail = crumbTrail(p.path, p.label);
-  const coverGroups = [
-    { title: 'Property and assets', intro: 'Buildings, stock, equipment and the income your business relies on.', links: ['/business-property-insurance/', '/business-property-insurance/fire/', '/business-property-insurance/burglary/', '/business-property-insurance/business-interruption/'], art: 'property', tone: 'light' },
-    { title: 'People and employee benefits', intro: 'Cover for employees and benefits you provide to your team.', links: ['/wiba-insurance-kenya/', '/employers-liability-insurance-kenya/', '/medical-insurance-kenya/group/', '/group-life-insurance-kenya/'], art: 'people', tone: 'mint' },
-    { title: 'Liability and professional risk', intro: 'Claims involving customers, third parties, professional services or management.', links: ['/public-liability-insurance-kenya/', '/professional-indemnity-insurance-kenya/', '/directors-officers-insurance-kenya/', '/cyber-insurance-kenya/'], art: 'shield', tone: 'blush' },
-    { title: 'Operations, transit and projects', intro: 'Goods in transit, vehicles, equipment and construction projects.', links: ['/marine-insurance-kenya/', '/goods-in-transit-insurance-kenya/', '/motor-insurance-kenya/commercial-fleet/', '/engineering-insurance-kenya/', '/contractors-all-risks-insurance-kenya/', '/contractors-plant-machinery-insurance-kenya/'], art: 'operations', tone: 'dark' }
-  ];
-  const businessTypes = [
-    ['Retail, wholesale and distribution', 'Stock, premises, customer liability, money, deliveries and employee risks.', '/images/website-generated/sme.jpg', 'retail'],
-    ['Hospitality, restaurants and accommodation', 'Property, interruption, guest liability, staff and day-to-day operations.', '/images/website-generated/for-your-business.avif', 'hospitality', '/insurance-for-hotels-kenya/'],
-    ['Contractors and project businesses', 'Contract works, plant, third-party liability, WIBA and tender requirements.', '/images/website-generated/for-projects-and-engineering.avif', 'contractors', '/insurance-for-contractors-kenya/'],
-    ['Professional and service businesses', 'Professional indemnity, cyber, office assets, employee benefits and liability.', '/images/website-generated/for-your-profession.avif', 'professional'],
-    ['Manufacturing, workshops and logistics', 'Machinery, property, interruption, transit, fleet and workforce risks.', '/images/website-generated/cargo.jpg', 'logistics'],
-    ['Schools, clinics and organisations', 'Property, liability, employees, specialist equipment and service-related exposures.', '/images/website-generated/for-your-employees.avif', 'organisations', '/insurance-for-schools-kenya/']
-  ];
-  const coverLinks = (links) => links.filter(x => registry.has(x)).map(x => `<li><a href="${x}">${esc(registry.get(x).label)} <span aria-hidden="true">↗</span></a></li>`).join('');
-  const jumpLinks = coverGroups.map((g,i) => `<a href="#biz-cover-${i+1}">${esc(g.title)}</a>`).join('');
-  const quoteChecklist = (p.info || []).map(item => `<li><span class="biz-check-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M3.2 8.2 6.4 11l6.3-6.1"/></svg></span><span>${esc(item)}</span></li>`).join('');
-  const relatedPills = (p.related || []).filter(x => registry.has(x)).map(x => `<a href="${x}">${esc(registry.get(x).label)} <span aria-hidden="true">→</span></a>`).join('');
-  const body = `
-<section class="biz-hero"><div class="wrap">
-  ${crumbsHtml(trail)}
-  <div class="biz-hero-grid">
-    <div class="biz-hero-copy">
-      <p class="eyebrow">Business insurance · Kenya</p>
-      <h1>${esc(p.h1)}</h1>
-      <p class="biz-hero-lead">Your business has its own risks. We help you identify what needs protecting, compare suitable insurance options and understand the cover before you decide.</p>
-      <div class="biz-hero-actions"><a class="btn btn-primary" href="/get-a-quote/?cover=%2Fbusiness-insurance-kenya%2F">Request business insurance options</a><a class="biz-hero-secondary" href="https://wa.me/254721233951?text=Hello%20Chestnut%2C%20I%20would%20like%20to%20discuss%20business%20insurance." rel="noopener">Talk to us on WhatsApp <span aria-hidden="true">↗</span></a></div>
-      <p class="biz-hero-note">For SMEs, employers, organisations and corporate businesses.</p>
-    </div>
-    <div class="biz-hero-image">
-      <img src="/images/website-generated/business-hub.jpg" alt="Business owners and teams at work in Kenya" width="900" height="700" loading="eager" fetchpriority="high">
-      <div class="biz-image-caption"><span>CHESTNUT</span><strong>Insurance advice built around the business you run.</strong></div>
-    </div>
-  </div>
-</div></section>
-<nav class="biz-jump-strip" aria-label="Business insurance sections"><div class="wrap"><span class="biz-jump-label">JUMP TO</span>${jumpLinks}</div></nav>
-<section class="section biz-cover-section"><div class="wrap">
-  <div class="biz-section-heading"><div><p class="eyebrow">Explore business cover</p><h2>What does your business need to protect?</h2></div><p>Start with the assets, people, responsibilities and operations that matter to your business. These are the main areas we can help you review.</p></div>
-  <div class="biz-cover-groups">
-    ${coverGroups.map((g,i)=>`<article id="biz-cover-${i+1}" class="biz-cover-group biz-cover-${g.tone}"><span class="biz-cover-number">0${i+1}</span><div class="biz-cover-content"><h3>${esc(g.title)}</h3><p>${esc(g.intro)}</p><ul>${coverLinks(g.links)}</ul></div></article>`).join('')}
-  </div>
-</div></section>
-<section class="section section-warm biz-sectors"><div class="wrap">
-  <div class="biz-section-heading"><div><p class="eyebrow">Industry and operations</p><h2>Insurance for different types of businesses</h2></div><p>Two businesses can own similar assets but face different risks. We consider how you work, who you serve and the contracts you need to meet.</p></div>
-  <div class="biz-sector-list">${businessTypes.map(([h,t,img,slug,url],i)=>`<article class="biz-sector-tile biz-sector-${slug}"><img src="${img}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div class="biz-sector-overlay"><span class="biz-sector-number">0${i+1}</span><h3>${url ? `<a class="biz-sector-link" href="${url}">${esc(h)} <span aria-hidden="true">↗</span></a>` : esc(h)}</h3><p>${esc(t)}</p></div></article>`).join('')}</div><p class="biz-industry-more"><a class="btn btn-ghost" href="/insurance-by-industry/">Explore insurance by industry</a></p>
-</div></section>
-<section class="section biz-review"><div class="wrap">
-  <div class="biz-review-grid"><div><p class="eyebrow">Insurance review</p><h2>Small gaps can become expensive problems.</h2><p>Insurance is worth reviewing when your business changes, or when the values, terms and requirements in your existing policies may no longer match your operations.</p><a class="btn btn-primary" href="/insurance-portfolio-review/">Review your existing cover</a></div>
-    <div class="biz-review-points"><article><h3>Values that have changed</h3><p>Stock, equipment and buildings may be insured at values that no longer reflect replacement costs.</p></article><article><h3>Cover that doesn't connect</h3><p>One policy may protect property while another addresses liability, leaving gaps between the two.</p></article><article><h3>Requirements you need to meet</h3><p>Clients, tenders, landlords and lenders may require specific cover or limits.</p></article></div>
-  </div>
-</div></section>
-<section class="section biz-process"><div class="wrap">
-  <div class="biz-section-heading"><div><p class="eyebrow">How we work</p><h2>From business details to clear options</h2></div><p>You remain in control. We help you understand the risk, approach suitable insurers and make an informed decision.</p></div>
-  <div class="biz-process-steps"><article><span>01</span><h3>Understand your business</h3><p>We discuss your operations, assets, people, locations and insurance requirements.</p></article><article><span>02</span><h3>Compare suitable options</h3><p>We seek terms where appropriate and explain differences in cover, limits, exclusions, excesses and price.</p></article><article><span>03</span><h3>Support beyond placement</h3><p>We help with onboarding, policy changes, renewals and claims follow-up.</p></article></div>
-</div></section>
-<section class="section section-warm biz-quote-info"><div class="wrap">
-  <div class="biz-quote-grid"><div><p class="eyebrow">Getting started</p><h2>What helps us prepare a quote?</h2><p>Share what you know. If anything is missing, we can guide you through the next steps.</p></div><div class="biz-quote-list"><ul class="biz-quote-checklist">${quoteChecklist}</ul><a href="/get-a-quote/?cover=%2Fbusiness-insurance-kenya%2F" class="btn btn-primary">Start a business enquiry <span aria-hidden="true">→</span></a></div></div>
-</div></section>
-<section class="section biz-faq"><div class="wrap"><div class="biz-section-heading"><div><p class="eyebrow">Common questions</p><h2>Business insurance FAQs</h2></div><p>Understand the basics before you decide what to arrange.</p></div><div class="biz-faq-content">${faqHtml(p.faqs).replace('<details>', '<details open>')}</div></div></section>
-<section class="section biz-related"><div class="wrap"><div class="biz-section-heading"><div><p class="eyebrow">Further help</p><h2>Explore related cover and advice</h2></div><p>Visit a specific cover page or speak to us if you need help identifying the right starting point.</p></div><div class="biz-related-pills">${relatedPills}</div><div class="biz-related-cta"><a class="btn btn-primary" href="/get-a-quote/">Request business insurance options</a><a class="biz-text-link" href="/insurance-advisory-services/">Explore advisory services <span aria-hidden="true">→</span></a></div></div></section>
-${ctaBand('Let’s review what your business needs to protect.', 'Tell us about your business and the cover you need. We will help you identify the next step and explain your options.')}`;
-  emit(p.path, layout({ path:p.path, title:p.title, desc:p.desc, body, schema:[{ '@type':'WebPage', '@id':abs(p.path)+'#page', url:abs(p.path), name:p.title, description:p.desc, isPartOf:{'@id':abs('/#website')} }, crumbsSchema(trail), faqSchema(p.faqs)] }));
-}
-
 function productPage(p) {
 if (p.path === '/business-insurance-kenya/') { const trail = crumbTrail(p.path, p.label); emit(p.path, layout({ path:p.path, title:p.title, desc:p.desc, body: businessBody({ p, trail, registry, esc, crumbsHtml, ctaBand }), schema:[{ '@type':'WebPage', '@id':abs(p.path)+'#page', url:abs(p.path), name:p.title, description:p.desc, isPartOf:{'@id':abs('/#website')} }, crumbsSchema(trail), faqSchema(p.faqs)] })); return; }
   const isFin = Boolean(p.financial);
@@ -672,7 +606,7 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
     <div class="testimonial-controls"><button class="testimonial-prev" type="button" aria-label="Previous slide">‹</button><div class="testimonial-dots" role="group" aria-label="Choose slide"><button type="button" class="is-active" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button><button type="button" aria-label="Slide 4"></button><button type="button" aria-label="Slide 5"></button></div><button class="testimonial-next" type="button" aria-label="Next slide">›</button></div>
   </div>
 </div></section>
-<script>document.addEventListener('DOMContentLoaded',()=>{const root=document.querySelector('.testimonial-carousel');if(!root)return;const slides=[...root.querySelectorAll('.testimonial-slide')],dots=[...root.querySelectorAll('.testimonial-dots button')];let i=0,timer;function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),7000)}function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,k)=>{s.classList.toggle('is-active',k===i);s.setAttribute('aria-hidden',k===i?'false':'true')});dots.forEach((d,k)=>d.classList.toggle('is-active',k===i));restart()}root.querySelector('.testimonial-prev').addEventListener('click',()=>show(i-1));root.querySelector('.testimonial-next').addEventListener('click',()=>show(i+1));dots.forEach((d,k)=>d.addEventListener('click',()=>show(k)));root.addEventListener('mouseenter',()=>clearInterval(timer));root.addEventListener('mouseleave',restart);show(0);});</script>
+
 
 <section class="section section-warm homepage-questions" id="homepage-questions"><div class="wrap"><div class="split">
   <div><p class="eyebrow">Questions</p><h2>Common questions</h2></div>
