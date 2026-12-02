@@ -57,6 +57,11 @@ async function verifyAccess(request, env) {
 
 function validId(id) { return /^[a-z0-9-]{3,80}$/.test(id || ""); }
 function contentPath(id) { return `content/guides/${id}.json`; }
+
+export function publishedSlugChangeError(current, next) {
+  if (!current || current.slug === next.slug) return false;
+  return current.status === "published" || current.status === "archived" || Boolean(current.publishedAt);
+}
 export function validGuide(g) {
   const str = (v, min, max) => typeof v === "string" && v.length >= min && v.length <= max;
   const dateTime = v => typeof v === "string" && v.length <= 40 && !Number.isNaN(Date.parse(v));
@@ -168,7 +173,8 @@ export default {
         const current = await readGuide(env, id);
         const suppliedSha = request.headers.get("If-Match");
         if (current && (!suppliedSha || suppliedSha !== current.sha)) return json({ error: "Content changed or missing version. Refresh before saving." }, 409, request, env);
-        if (current?.guide.status === "published" && current.guide.slug !== guide.slug) return json({ error: "A published guide URL cannot be changed here. Keep the existing slug to avoid breaking its public URL; redirect support is not yet implemented." }, 409, request, env);
+        if (current?.guide.status === "archived" && guide.status !== "archived") return json({ error: "Archived guides cannot be reactivated here. Create a new draft instead." }, 409, request, env);
+        if (publishedSlugChangeError(current?.guide, guide)) return json({ error: "A published guide URL cannot be changed here. Keep the existing slug to avoid breaking its public URL; redirect support is not yet implemented." }, 409, request, env);
         if (!current && suppliedSha) return json({ error: "Guide no longer exists. Refresh before saving." }, 409, request, env);
         const listResponse = await githubRequest(env, "content/guides", { headers: { "cache-control": "no-cache" } });
         if (listResponse.ok) {
