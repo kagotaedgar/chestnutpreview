@@ -9,7 +9,7 @@
     "check": "node check.mjs",
     "test": "node build.mjs && node check.mjs",
     "test:browser": "node regression-browser.mjs",
-    "test:cms": "node --test cms/guide-loader.test.mjs"
+    "test:cms": "node --test cms/guide-loader.test.mjs cms/worker/worker.test.mjs"
   },
   "engines": {
     "node": ">=18"
