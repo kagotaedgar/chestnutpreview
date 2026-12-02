@@ -1150,3 +1150,11 @@ a.bz-sector:hover img { transform: scale(1.04); }
 .bz-related-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin: 2rem 0 0; }
 .bz-text-link { color: #006C67; font-weight: 700; text-decoration: none; border-bottom: 2px solid #D23C3C; }
 @media (prefers-reduced-motion: reduce) { .bz-sector img { transition: none; } a.bz-sector:hover img { transform: none; } }
+
+/* Keep the business hero actions inside narrow mobile viewports. */
+@media (max-width: 400px) {
+  .bz-hero-copy { min-width: 0; }
+  .bz-hero-actions > a { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; text-align: center; }
+  .bz-hero-media { min-width: 0; margin-right: 0; }
+  .bz-hero-media::before { right: 0; }
+}
