@@ -10,10 +10,10 @@ const COVER = [
 ];
 
 const SECTORS = [
-  ['Retail, wholesale and distribution', 'Stock, premises, customer liability, money, deliveries and employee risks.', 'sme.jpg', ''],
+  ['Retail, wholesale and distribution', 'Stock, premises, customer liability, money, deliveries and employee risks.', 'sme.webp', ''],
   ['Hospitality, restaurants and accommodation', 'Property, interruption, guest liability, staff and day-to-day operations.', 'biz-hotel.webp', '/insurance-for-hotels-kenya/'],
   ['Contractors and project businesses', 'Contract works, plant, third-party liability, WIBA and tender requirements.', 'for-projects-and-engineering.avif', '/insurance-for-contractors-kenya/'],
-  ['Professional and service businesses', 'Professional indemnity, cyber, office assets, employee benefits and liability.', 'professional.jpg', ''],
+  ['Professional and service businesses', 'Professional indemnity, cyber, office assets, employee benefits and liability.', 'professional.webp', ''],
   ['Manufacturing, workshops and logistics', 'Machinery, property, interruption, transit, fleet and workforce risks.', 'biz-factory.webp', ''],
   ['Schools, clinics and organisations', 'Property, liability, employees, specialist equipment and service-related exposures.', 'for-your-employees.avif', '/insurance-for-schools-kenya/']
 ];
