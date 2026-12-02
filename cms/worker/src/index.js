@@ -139,6 +139,15 @@ export default {
         return json({ error: "Invalid guide payload" }, 400);
       }
       const current = await readGuide(env, id);
+      const listing = await githubRequest(env, "content/guides?ref=" + encodeURIComponent(env.GITHUB_BRANCH || "main"));
+      if (!listing.ok && listing.status !== 404) throw new Error(`GitHub list failed: ${listing.status}`);
+      if (listing.ok) {
+        const files = await listing.json();
+        for (const file of files.filter(f => f.name.endsWith(".json") && f.name !== `${id}.json`)) {
+          const other = await readGuide(env, file.name.slice(0, -5));
+          if (other?.guide?.slug === guide.slug) return json({ error: "That slug is already used by another guide." }, 409);
+        }
+      }
       const suppliedSha = request.headers.get("If-Match")?.replaceAll('"', "");
       if (current && suppliedSha && suppliedSha !== current.sha) return json({ error: "Content changed in GitHub. Refresh before saving." }, 409);
       return await writeGuide(env, guide, current?.sha);
