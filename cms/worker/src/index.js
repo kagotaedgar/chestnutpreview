@@ -57,7 +57,7 @@ async function verifyAccess(request, env) {
 
 function validId(id) { return /^[a-z0-9-]{3,80}$/.test(id || ""); }
 function contentPath(id) { return `content/guides/${id}.json`; }
-function validGuide(g) {
+export function validGuide(g) {
   const str = (v, min, max) => typeof v === "string" && v.length >= min && v.length <= max;
   const dateTime = v => typeof v === "string" && v.length <= 40 && !Number.isNaN(Date.parse(v));
   const uri = v => {
