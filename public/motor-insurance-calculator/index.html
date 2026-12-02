@@ -652,7 +652,7 @@ function combobox(input, getItems) {
     var q = input.value.trim().toLowerCase(), data = getItems(), items = data.items, head = data.head;
     var starts = [], has = [];
     if (q) { items.forEach(function (i) { var l = i.toLowerCase(); if (l.indexOf(q) === 0) starts.push(i); else if (l.indexOf(q) > -1) has.push(i); }); shown = starts.concat(has).slice(0, 60); head = null; }
-    else shown = items.slice(0, 60);
+    else shown = items;
     list.innerHTML = '';
     if (!shown.length) { var e = document.createElement('li'); e.className = 'cb-empty'; e.setAttribute('role', 'presentation'); e.textContent = 'No match. You can type it in manually.'; list.appendChild(e); }
     if (head && shown.length) { var h = document.createElement('li'); h.className = 'cb-head'; h.setAttribute('role', 'presentation'); h.textContent = head; list.appendChild(h); }
@@ -679,7 +679,16 @@ function combobox(input, getItems) {
     else if (e.key === 'Enter' && open && active > -1) { e.preventDefault(); choose(active); }
     else if (e.key === 'Escape' && open) { e.stopPropagation(); setOpen(false); }
   });
-  wrap.querySelector('.chev').style.pointerEvents = 'none';
+  var arrow = wrap.querySelector('.chev');
+  arrow.style.pointerEvents = 'auto';
+  arrow.style.cursor = 'pointer';
+  arrow.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  arrow.addEventListener('click', function(e){
+    e.preventDefault();
+    if (open) { setOpen(false); return; }
+    if (document.activeElement !== input) input.focus();
+    render(); setOpen(true);
+  });
   return {refresh: function () { if (open) render(); }};
 }
 function makeKey() { var v = makeEl.value.trim().toUpperCase(); return v; }
