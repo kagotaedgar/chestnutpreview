@@ -710,6 +710,13 @@ const redirectLines = [...redirectMap.entries()].map(([from, to]) => `${from} ${
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
 for (const f of fs.readdirSync('public')) { const src=path.join('public', f), dest=path.join(DIST, f); if (fs.statSync(src).isDirectory()) fs.cpSync(src, dest, {recursive:true}); else fs.copyFileSync(src, dest); }
+// CMS admin is served at /blog/admin/ in production and the project preview.
+const adminSource = path.resolve('cms/admin');
+const adminDest = path.join(DIST, 'blog', 'admin');
+fs.mkdirSync(adminDest, { recursive: true });
+for (const f of fs.readdirSync(adminSource)) {
+  if (fs.statSync(path.join(adminSource, f)).isFile()) fs.copyFileSync(path.join(adminSource, f), path.join(adminDest, f));
+}
 for (const pg of pages) {
   const file = pg.path.endsWith('.html') ? path.join(DIST, pg.path) : path.join(DIST, pg.path, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
