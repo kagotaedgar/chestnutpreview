@@ -722,7 +722,7 @@ function loadMakeCatalogue(index) {
     return r.json();
   }).then(function (l) {
     if (!Array.isArray(l) || !l.length) throw new Error('Empty vehicle make catalogue');
-    makeCatalogue = l.filter(function (n) { return !/^\\d+$/.test(n) && !/^(TO BE ADVISED|NOT|NEW|BLACK|HIGH|ROAD|WORLD|POWER|POLE|STAR|TRAIN|TRUCK|TRAILER|TRACTOR|TANKER|TIPPER|DUMP|SHOVEL)$/.test(n); });
+    makeCatalogue = l.filter(function (n) { return !/^[0-9]+$/.test(n) && !/^(TO BE ADVISED|NOT|NEW|BLACK|HIGH|ROAD|WORLD|POWER|POLE|STAR|TRAIN|TRUCK|TRAILER|TRACTOR|TANKER|TIPPER|DUMP|SHOVEL)$/.test(n); });
     makeCb.refresh();
   }).catch(function () { loadMakeCatalogue(index + 1); });
 }
