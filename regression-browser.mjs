@@ -220,9 +220,14 @@ try {
   await page.locator('#year').selectOption('2018');
   assert.equal(await page.locator('#year').inputValue(), '2018', 'year selector should accept a year');
 
+  // Required customer details must be supplied before calculating.
+  await page.locator('#mc-customer-name').fill('Regression Test');
+  await page.locator('#mc-customer-email').fill('regression@example.com');
+  await page.locator('#mc-customer-mobile').fill('0712345678');
+
   // Comprehensive calculation must return insurer estimates.
   await page.locator('#si').fill('2500000');
-  await page.locator('.mc-submit').click({ force: true });
+  await page.locator('#mc-form button[type="submit"]').click({ force: true });
   await page.locator('.mc-results .mc-q').first().waitFor({ state: 'visible', timeout: 10000 });
   assert.ok(await page.locator('.mc-results .mc-q').count() > 0, 'calculation should produce insurer results');
   assert.match(await page.locator('#mc-results').innerText(), /KES/i, 'results should display KES premiums');
