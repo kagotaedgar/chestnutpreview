@@ -28,3 +28,9 @@ Do not configure or deploy this Worker until the Cloudflare setup/go-live step i
 ## Content model
 
 Guide records are JSON files in `content/guides/`. A guide is public only when `status` is `published`; drafts are not included in the generated site. See `guide.schema.json`.
+## Current implementation status
+
+- The static build now imports `src/cms-guides.mjs`, which layers published JSON guides over the existing legacy guide catalogue. Draft and archived records are omitted; a duplicate legacy path fails the build.
+- CMS records use `/insurance-guides/<slug>/`. Their publication/update dates feed article metadata and listing dates.
+- The Worker validates required fields and basic lengths, rejects duplicate slugs, and returns the saved GitHub content SHA for optimistic editing.
+- The admin and Worker are not yet deployed or end-to-end tested. The current GitHub Pages workflow is unchanged, and Cloudflare remains deferred.
