@@ -32,9 +32,10 @@ async function verifyAccess(request, env) {
     header = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[0])));
     claims = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[1])));
   } catch { return false; }
-  if (header.alg !== "RS256" || claims.aud !== env.ACCESS_AUD) return false;
+  if (header.alg !== "RS256" || !(Array.isArray(claims.aud) ? claims.aud.includes(env.ACCESS_AUD) : claims.aud === env.ACCESS_AUD)) return false;
   const now = Math.floor(Date.now() / 1000);
-  if (typeof claims.exp !== "number" || claims.exp <= now) return false;\n  if (claims.nbf !== undefined && (typeof claims.nbf !== "number" || claims.nbf > now)) return false;
+  if (typeof claims.exp !== "number" || claims.exp <= now) return false;
+  if (claims.nbf !== undefined && (typeof claims.nbf !== "number" || claims.nbf > now)) return false;
   const issuer = `https://${env.ACCESS_TEAM_DOMAIN}`;
   if (claims.iss !== issuer) return false;
 
@@ -125,3 +126,50 @@ export default {
     if (!["GET", "PUT"].includes(request.method)) return json({ error: "Method not allowed" }, 405, request, env);
     if (!(await verifyAccess(request, env))) return json({ error: "Authentication required" }, 401, request, env);
     if (!env.GITHUB_TOKEN || !env.GITHUB_OWNER || !env.GITHUB_REPO) return json({ error: "CMS is not configured" }, 503, request, env);
+
+    const match = url.pathname.match(/(?:^|\/)api\/guides(?:\/([a-z0-9-]{3,80}))?\/?$/);
+    if (!match) return json({ error: "Not found" }, 404, request, env);
+    const id = match[1];
+    try {
+      if (request.method === "GET" && !id) {
+        const response = await githubRequest(env, "content/guides", { headers: { "cache-control": "no-cache" } });
+        if (response.status === 404) return json({ guides: [] }, 200, request, env);
+        if (!response.ok) throw new Error(`GitHub list failed: ${response.status}`);
+        const files = await response.json();
+        const guides = [];
+        for (const file of files.filter(x => x.type === "file" && x.name.endsWith(".json"))) {
+          const item = await readGuide(env, file.name.slice(0, -5));
+          if (item) guides.push({ ...item.guide, sha: item.sha });
+        }
+        guides.sort((a, b) => a.title.localeCompare(b.title));
+        return json({ guides }, 200, request, env);
+      }
+      if (request.method === "GET" && id) {
+        const item = await readGuide(env, id);
+        return item ? json({ ...item.guide, sha: item.sha }, 200, request, env) : json({ error: "Guide not found" }, 404, request, env);
+      }
+      if (request.method === "PUT" && id) {
+        let guide;
+        try { guide = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400, request, env); }
+        if (!validGuide(guide) || guide.id !== id) return json({ error: "Invalid guide data or ID mismatch" }, 400, request, env);
+        const current = await readGuide(env, id);
+        const suppliedSha = request.headers.get("If-Match");
+        if (current && (!suppliedSha || suppliedSha !== current.sha)) return json({ error: "Content changed or missing version. Refresh before saving." }, 409, request, env);
+        if (!current && suppliedSha) return json({ error: "Guide no longer exists. Refresh before saving." }, 409, request, env);
+        const listResponse = await githubRequest(env, "content/guides", { headers: { "cache-control": "no-cache" } });
+        if (listResponse.ok) {
+          const files = await listResponse.json();
+          for (const file of files.filter(x => x.type === "file" && x.name.endsWith(".json") && fileIdFromName(x.name) !== id)) {
+            const other = await readGuide(env, fileIdFromName(file.name));
+            if (other?.guide.slug === guide.slug) return json({ error: "That slug is already in use." }, 409, request, env);
+          }
+        } else if (listResponse.status !== 404) throw new Error(`GitHub list failed: ${listResponse.status}`);
+        return await writeGuide(env, guide, current?.sha, request);
+      }
+      return json({ error: "Method not allowed" }, 405, request, env);
+    } catch (error) {
+      return json({ error: error.message || "CMS request failed" }, 502, request, env);
+    }
+  }
+};
+function fileIdFromName(name) { return name.endsWith(".json") ? name.slice(0, -5) : ""; }
