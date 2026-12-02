@@ -486,7 +486,7 @@ ${ctaBand()}`;
   const trail = crumbTrail('/get-a-quote/', 'Get a Quote');
   const body = `
 <section class="page-hero"><div class="wrap">${crumbsHtml(trail)}<h1 style="margin-top:var(--s5)">Get a quote</h1><p class="lead">Tell us what you need and an advisor will come back with options. We only ask for what we need to start. We will ask for more detail later.</p></div></section>
-<div class="wrap product-grid"><div class="panel">${formShell('quote', 'Quote request from website', inner, 'Request my quote')}</div>
+<div class="wrap product-grid"><div class="panel">${formShell('quote', 'Quote request from website', inner, 'Submit')}</div>
 <aside class="aside"><div class="aside-box"><h2>What happens next</h2><ul class="steps" style="gap:var(--s4)"><li><h3>We review</h3><p>An advisor reads your request and checks what insurers will need.</p></li><li><h3>We ask questions</h3><p>We follow up by your preferred route for anything missing.</p></li><li><h3>You get options</h3><p>We explain the cover, limits, exclusions and premiums in plain language.</p></li></ul>
 ${site.whatsapp ? `<a class="btn btn-ghost" href="${esc(waLink())}" rel="noopener">Prefer WhatsApp?</a>` : ''}</div></aside></div>`;
   emit('/get-a-quote/', layout({ path: '/get-a-quote/', title: 'Get an Insurance Quote in Kenya | Chestnut Insurance Agency', desc: 'Request an insurance quotation from Chestnut for business, professional or personal cover. Tell us what you need and an advisor will respond.', body, schema: [{ '@type': 'WebPage', url: abs('/get-a-quote/') }, crumbsSchema(trail)] }));
