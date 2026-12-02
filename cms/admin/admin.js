@@ -2,7 +2,9 @@ const API = new URL("../../api/guides", window.location.href).pathname;
 const $ = (id) => document.getElementById(id);
 let records = [];
 let currentSha = null;
-let originalStatus = null;\nlet activeStatus = "all";\nlet sortMode = "newest";
+let originalStatus = null;
+let activeStatus = "all";
+let sortMode = "newest";
 
 function notice(message, error = false) {
   $("notice").textContent = message;
