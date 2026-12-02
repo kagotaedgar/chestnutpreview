@@ -34,5 +34,5 @@ Guide records are JSON files in `content/guides/`. A guide is public only when `
 - The static build now imports `src/cms-guides.mjs`, which layers published JSON guides over the existing legacy guide catalogue. Draft and archived records are omitted; a duplicate legacy path fails the build.
 - CMS records use `/insurance-guides/<slug>/`. Their publication/update dates feed article metadata and listing dates.
 - The Worker validates required fields and basic lengths, rejects duplicate slugs, and returns content SHAs in both guide listings and save responses for optimistic editing.
-- The admin currently calls `/api/guides` on its own origin. Before deployment, configure routing/proxying so that this path reaches the Worker; the static admin and API are not yet wired to a deployed endpoint.
+- The build copies the admin interface to `/blog/admin/` (GitHub Pages preview: `/chestnutpreview/blog/admin/`). Its API path resolves as `/api/guides` on production and `/chestnutpreview/api/guides` in the project preview. Configure routing/proxying for those paths to the Worker before deployment.
 - The admin and Worker are not yet deployed or end-to-end tested. The current GitHub Pages workflow is unchanged, and Cloudflare remains deferred.
