@@ -2,36 +2,44 @@
 // Draft and archived records are intentionally excluded from public output.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { guides as legacyGuides } from './guides.mjs';
 
-const contentDir = path.resolve('content/guides');
-const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const moduleDir = path.dirname(fileURLToPath(import.meta.url));
+const defaultContentDir = path.resolve(moduleDir, '../content/guides');
 
 function markdownSections(markdown) {
   const sections = [];
   let current = { h: '', p: [], ul: [] };
+  let paragraph = [];
+  const flushParagraph = () => {
+    if (paragraph.length) current.p.push(paragraph.join(' '));
+    paragraph = [];
+  };
   const flush = () => {
+    flushParagraph();
     if (current.h || current.p.length || current.ul.length) sections.push(current);
     current = { h: '', p: [], ul: [] };
   };
-  for (const line of String(markdown || '').split(/\r?\n/)) {
+  for (const line of String(markdown || '').split(/\\r?\\n/)) {
     const trimmed = line.trim();
-    if (!trimmed) { if (current.p.length) current.p.push(''); continue; }
-    if (/^#{1,2}\s+/.test(trimmed)) {
+    if (!trimmed) { flushParagraph(); continue; }
+    if (/^#{1,2}\\s+/.test(trimmed)) {
       flush();
-      current.h = trimmed.replace(/^#{1,2}\s+/, '');
-    } else if (/^[-*]\s+/.test(trimmed)) {
-      current.ul.push(trimmed.replace(/^[-*]\s+/, ''));
+      current.h = trimmed.replace(/^#{1,2}\\s+/, '');
+    } else if (/^[-*]\\s+/.test(trimmed)) {
+      flushParagraph();
+      current.ul.push(trimmed.replace(/^[-*]\\s+/, ''));
     } else {
-      if (current.ul.length) { flush(); }
-      current.p.push(trimmed);
+      if (current.ul.length) flush();
+      paragraph.push(trimmed);
     }
   }
   flush();
-  return sections.map((s) => ({ ...s, p: s.p.filter(Boolean) }));
+  return sections;
 }
 
-function loadCmsGuides() {
+export function loadCmsGuides(contentDir = defaultContentDir) {
   if (!fs.existsSync(contentDir)) return [];
   return fs.readdirSync(contentDir).filter((name) => name.endsWith('.json')).sort().map((name) => {
     const record = JSON.parse(fs.readFileSync(path.join(contentDir, name), 'utf8'));
