@@ -23,7 +23,7 @@ function walk(dir) {
       let html = fs.readFileSync(full, 'utf8');
       html = html.replace(/<base[^>]*>\s*/gi, '');
       html = html.replace(/(\b(?:href|src|action|poster)\s*=\s*['"])(\/[^'"]*)(['"])/gi, (m, a, url, b) => a + toRelative(url) + b);
-      html = html.replace(/(\bstyle\s*=\s*['"])([\s\S]*?)(['"])/gi, (m, a, css, b) => a + rewriteCss(css) + b);
+      html = html.replace(/(\bstyle\s*=\s*")([^"]*)(")/gi, (m, a, css, b) => a + rewriteCss(css) + b);
       html = html.replace(/<head>/i, `<head><base href="${base}"><meta name="robots" content="noindex,nofollow">`);
       fs.writeFileSync(full, html);
     } else if (entry.name.endsWith('.css')) {
