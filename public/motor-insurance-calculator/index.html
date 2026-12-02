@@ -266,8 +266,14 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
   .mc-cover-row{grid-template-columns:1fr}
   .mc-card{padding:1rem;border-radius:18px}
   .mc-q{grid-template-columns:1fr;gap:.7rem}
-  .mc-q-price{border-left:0;border-top:1px solid var(--mc-line);padding:.7rem 0 0;text-align:left;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.3rem}
-  .mc-q-logo{width:84px;height:44px}
+  .mc-q{min-width:0;box-sizing:border-box;width:100%;padding:.7rem}
+  .mc-q-who{min-width:0;width:100%;gap:.55rem}
+  .mc-q-who>span{min-width:0;overflow-wrap:anywhere}
+  .mc-q-price{box-sizing:border-box;width:100%;min-width:0;border-left:0;border-top:1px solid var(--mc-line);padding:.65rem 0 0;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem .5rem}
+  .mc-q-price small{grid-column:1/-1}
+  .mc-q-price strong{min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:clamp(1.1rem,5vw,1.45rem)}
+  .mc-q-price .mc-buy{margin-top:0;max-width:100%;padding:.48rem .65rem}
+  .mc-q-logo{width:64px;height:40px}
   .mc-select{flex-direction:column;align-items:flex-start}
   .mc-edit{border-left:0;padding-left:0}
   .mc-res-top{flex-direction:column}
