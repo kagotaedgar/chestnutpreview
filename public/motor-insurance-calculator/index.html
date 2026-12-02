@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32"><link rel="icon" href="/brand/icon-192.png?v=2" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="styles.css">
 <style>
 /* ===== Chestnut Motor Calculator (redesign) =====
    Uses site tokens from styles.css (--red, --teal, --ink, --paper, --line). Everything is scoped to .mc-* */
@@ -267,16 +267,16 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
 <header class="site-header">
 <div class="wrap">
 <div class="nav-bar">
-<a class="brand" href="../" aria-label="Chestnut home"><img class="brand-logo" src="../images/chestnut-logo-correct.png" alt="Chestnut Insurance Agency" width="400" height="120" loading="eager" decoding="async"></a>
+<a class="brand" href="./" aria-label="Chestnut home"><img class="brand-logo" src="images/chestnut-logo-correct.png" alt="Chestnut Insurance Agency" width="400" height="120" loading="eager" decoding="async"></a>
 <nav aria-label="Primary">
 <ul class="nav-list">
 <li><a href="/">Home</a></li>
-<li><a href="../insurance-solutions/">Products</a></li>
-<li><a href="../insurance-guides/">Our Blog</a></li>
-<li><a href="../contact-us/">Contact</a></li>
+<li><a href="insurance-solutions/">Products</a></li>
+<li><a href="insurance-guides/">Our Blog</a></li>
+<li><a href="contact-us/">Contact</a></li>
 </ul>
 </nav>
-<a class="btn btn-primary nav-cta" href="../get-a-quote/">Get a quote</a>
+<a class="btn btn-primary nav-cta" href="get-a-quote/">Get a quote</a>
 <button class="menu-btn" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
 </div>
 </div>
@@ -294,12 +294,12 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
 
 <main id="main" class="mc">
 <section class="mc-hero" aria-labelledby="mc-h1">
-  <img class="mc-hero-img" src="../images/motor-hero.webp" alt="" width="1272" height="354" loading="eager" fetchpriority="high" decoding="async">
+  <img class="mc-hero-img" src="images/motor-hero.webp" alt="" width="1272" height="354" loading="eager" fetchpriority="high" decoding="async">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
       <ol>
         <li><a href="/">Home</a></li>
-        <li><a href="../motor-insurance-kenya/">Motor Insurance</a></li>
+        <li><a href="motor-insurance-kenya/">Motor Insurance</a></li>
         <li><span aria-current="page">Motor Insurance Calculator</span></li>
       </ol>
     </nav>
@@ -503,7 +503,7 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
       <p>Tell Chestnut what you need and we'll help confirm available terms.</p>
     </div>
     <div class="btn-row">
-      <a class="btn btn-primary" href="../get-a-quote/?cover=%2Fmotor-insurance-kenya%2F">Request a formal quote</a>
+      <a class="btn btn-primary" href="get-a-quote/?cover=%2Fmotor-insurance-kenya%2F">Request a formal quote</a>
       <a class="btn btn-ghost" href="https://wa.me/254721233951?text=Hello%20Chestnut%2C%20I%20used%20the%20motor%20insurance%20calculator%20and%20would%20like%20a%20formal%20quotation." rel="noopener">WhatsApp Chestnut</a>
     </div>
   </div>
@@ -536,7 +536,7 @@ fieldset.mc-fs{border:0;margin:0 0 .7rem;padding:0;min-width:0}
 </div>
 </footer>
 
-<script src="../app.js" defer></script>
+<script src="app.js" defer></script>
 <script>
 (function () {
 'use strict';
@@ -794,7 +794,7 @@ function openQuote(q, s) {
       '<tr><td>Training Levy (0.20%)</td><td>' + fmt(q.ch.training) + '</td></tr>' +
       '<tr><td>Stamp Duty</td><td>' + fmt(q.ch.stamp) + '</td></tr>' +
       '<tr class="quote-total"><td>Total payable</td><td>' + fmt(q.ch.total) + '</td></tr></table>' +
-    '<div class="quote-actions"><a class="btn btn-primary" href="../get-a-quote/?cover=%2Fmotor-insurance-kenya%2F">Request formal quote</a>' +
+    '<div class="quote-actions"><a class="btn btn-primary" href="get-a-quote/?cover=%2Fmotor-insurance-kenya%2F">Request formal quote</a>' +
     '<a class="btn btn-ghost" rel="noopener" href="https://wa.me/254721233951?text=' + encodeURIComponent(wa) + '">WhatsApp</a></div>' +
     '<p class="quote-note">Indicative pricing only. A formal quotation from the insurer confirms final terms.</p>';
   modal.classList.add('open'); document.body.style.overflow = 'hidden'; $('quote-close').focus();
