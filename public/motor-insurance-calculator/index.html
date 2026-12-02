@@ -670,7 +670,12 @@ function combobox(input, getItems) {
     input.setAttribute('aria-activedescendant', opts[active].id); opts[active].scrollIntoView({block:'nearest'});
   }
   function choose(i) { input.value = shown[i]; setOpen(false); input.dispatchEvent(new Event('change', {bubbles:true})); }
-  input.addEventListener('focus', function () { render(); setOpen(true); });
+  input.addEventListener('focus', function () {
+    /* Show the catalogue on focus; selecting existing text lets typing replace it. */
+    render(true);
+    if (input.value) input.select();
+    setOpen(true);
+  });
   input.addEventListener('input', function () { render(); setOpen(true); });
   input.addEventListener('blur', function () { setTimeout(function () { setOpen(false); }, 120); });
   input.addEventListener('keydown', function (e) {
