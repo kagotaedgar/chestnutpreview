@@ -881,9 +881,39 @@ function openQuote(q, s) {
       '<tr><td>Training Levy (0.20%)</td><td>' + fmt(q.ch.training) + '</td></tr>' +
       '<tr><td>Stamp Duty</td><td>' + fmt(q.ch.stamp) + '</td></tr>' +
       '<tr class="quote-total"><td>Total payable</td><td>' + fmt(q.ch.total) + '</td></tr></table>' +
-    '<div class="quote-actions"><a class="btn btn-primary" href="get-a-quote/?cover=%2Fmotor-insurance-kenya%2F&amp;stage=confirm&amp;insurer=' + encodeURIComponent(q.n) + '&amp;cover_type=' + encodeURIComponent(s.type) + '&amp;vehicle=' + encodeURIComponent(s.make + ' (' + s.year + ')') + '&amp;vehicle_value=' + encodeURIComponent(s.value || '') + '&amp;registration=' + encodeURIComponent(s.reg || '') + '&amp;total=' + encodeURIComponent(q.ch.total.toFixed(2)) + '&amp;benefits=' + encodeURIComponent(benefits.join(', ')) + '">Proceed with this quotation</a>' +
+    '<div class="quote-actions"><button class="btn btn-primary" type="button" id="mc-confirm-buy">Buy Now</button>' +
     '<a class="btn btn-ghost" rel="noopener" href="https://wa.me/254721233951?text=' + encodeURIComponent(wa) + '">WhatsApp</a></div>' +
-    '<p class="quote-note">Indicative pricing only. A formal quotation from the insurer confirms final terms.</p>';
+    '<p class="quote-note">Indicative pricing only. Chestnut will confirm the insurer’s final premium and terms.</p>';
+  var buyButton = $('mc-confirm-buy');
+  buyButton.addEventListener('click', async function () {
+    var endpoint = new URL('../api/motor-quote', window.location.href);
+    buyButton.disabled = true;
+    buyButton.textContent = 'Submitting…';
+    var payload = {
+      customer: {
+        name: $('mc-customer-name').value.trim(),
+        email: $('mc-customer-email').value.trim(),
+        mobile: $('mc-customer-mobile').value.trim()
+      },
+      quotation: {
+        insurer: q.n, cover: s.type, vehicleMake: s.make, vehicleYear: s.year,
+        vehicleValue: s.value || null, registration: s.reg || null,
+        benefits: benefits, basicPremium: q.basic, charges: q.ch, indicativeTotal: q.ch.total
+      }
+    };
+    try {
+      var response = await fetch(endpoint.href, {
+        method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error('Submission failed');
+      closeQuote();
+      window.alert('Thank you. A Chestnut representative will get back to you shortly.');
+    } catch (error) {
+      buyButton.disabled = false;
+      buyButton.textContent = 'Buy Now';
+      window.alert('We couldn’t submit your request just now. Please try again or contact Chestnut on WhatsApp.');
+    }
+  });
   modal.classList.add('open'); document.body.style.overflow = 'hidden'; $('quote-close').focus();
 }
 function closeQuote() { modal.classList.remove('open'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
