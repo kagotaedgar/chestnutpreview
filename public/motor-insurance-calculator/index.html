@@ -735,7 +735,10 @@ var contactForm = $('mc-contact-form');
 contactForm.addEventListener('submit', function(e){
   e.preventDefault();
   if (!contactForm.reportValidity()) return;
-  $('mc-form').querySelector('input[name=cover]').focus({preventScroll:true});
+  var vehicleStep = $('mc-calculator-step');
+  vehicleStep.scrollIntoView({behavior:'smooth', block:'start'});
+  var first = $('mc-form').querySelector('input[name=cover]');
+  if (first) first.focus({preventScroll:true});
 });
 
 /* ---------- pricing ---------- */
