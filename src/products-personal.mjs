@@ -241,7 +241,7 @@ export const personal = [
   }
 ];
 
-// Financial products. Distinct from insurance. Verify provider and authority before launch.
+// Financial products. Distinct from insurance.
 export const financial = [
   {
     path: '/money-market-funds-kenya/',
@@ -249,7 +249,7 @@ export const financial = [
     label: 'Money Market Funds',
     title: 'Money Market Funds Kenya | Chestnut Financial Products',
     h1: 'Money Market Funds in Kenya',
-    desc: 'General information about money market funds in Kenya. Not insurance. Provider arrangements to be confirmed.',
+    desc: 'Understand money market funds in Kenya, including how they work, risks and factors to compare.',
     lead: 'A money market fund pools investors\u2019 money into short-term, relatively liquid instruments. Funds are issued and managed by licensed fund managers, not by Chestnut. This page is general information to help you understand how these funds work.',
     covers: ['Pooled investment in short-term instruments such as treasury bills and fixed deposits', 'Easy access in many funds, subject to the fund\u2019s terms', 'Returns that vary and are not guaranteed'],
     who: ['Individuals saving for the short to medium term', 'Businesses managing surplus cash', 'Investors who want liquidity'],
@@ -257,7 +257,7 @@ export const financial = [
     limits: ['Always read the fund\u2019s offer documents and fees.', 'Past performance is not a reliable guide to future returns.', 'Investment products are regulated by capital markets and related authorities, not the insurance regulator.'],
     factors: ['Fund manager and fees', 'Minimum investment', 'Withdrawal terms', 'Prevailing interest rates'],
     info: ['Your goals and time horizon', 'Amount and access needs'],
-    faqs: [['Does Chestnut manage these funds?', 'No. Funds are managed by licensed fund managers. Any arrangement through which Chestnut assists with access is to be confirmed and disclosed before launch.']],
+    faqs: [['Does Chestnut manage these funds?', 'No. Funds are managed by licensed fund managers. Chestnut can help you understand the available options and compare them against your goals.']],
     related: ['/savings-and-education-plans-kenya/', '/pension-and-retirement-planning-kenya/'],
     guides: [],
     financial: true
