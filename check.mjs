@@ -8,7 +8,7 @@ const adminHtml = path.join(DIST, 'blog', 'admin', 'index.html');
 if (fs.existsSync(adminHtml)) {
   const html = fs.readFileSync(adminHtml, 'utf8');
   for (const asset of ['/blog/admin/admin.css', '/blog/admin/admin.js']) {
-    if (!html.includes(asset)) {
+    if (!html.includes(asset) && !html.includes(`${basePrefix}${asset}`)) {
       console.error(`CMS admin asset path missing or incorrect: ${asset}`);
       process.exit(1);
     }
@@ -51,7 +51,7 @@ for (const f of files) {
     if (!desc) errs.push(`${url}: missing description`); else { if (descs.has(desc)) errs.push(`${url}: duplicate description with ${descs.get(desc)}`); descs.set(desc, url); if (desc.length > 175) errs.push(`${url}: description ${desc.length} chars`); if (desc.length < 100 || desc.length > 160) seoWarnings.push(`${url}: description length ${desc.length} (recommended 100-160)`); }
     const canonical = m(/<link rel="canonical" href="([^"]+)">/);
     if (!canonical) errs.push(`${url}: no canonical`);
-    else if (canonical !== `https://www.chestnut.co.ke${url}`) errs.push(`${url}: canonical mismatch ${canonical}`);
+    else if (canonical !== `https://chestnut.co.ke${url}`) errs.push(`${url}: canonical mismatch ${canonical}`);
     const ogTitle = m(/<meta property="og:title" content="(.*?)">/), ogDesc = m(/<meta property="og:description" content="(.*?)">/), ogUrl = m(/<meta property="og:url" content="(.*?)">/);
     if (ogTitle !== title) errs.push(`${url}: Open Graph title does not match page title`);
     if (ogDesc !== desc) errs.push(`${url}: Open Graph description does not match meta description`);
