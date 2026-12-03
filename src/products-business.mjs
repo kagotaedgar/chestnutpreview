@@ -117,8 +117,7 @@ export const business = [
       ['What information is needed to arrange WIBA?', 'Prepare employee numbers, payroll totals, job descriptions or categories, work locations and details of any hazardous or field duties. Accurate workforce information helps the insurer assess the risk.']
     ],
     guides: ['/wiba-insurance-kenya/guide/'],
-    related: ['/employers-liability-insurance-kenya/', '/group-life-insurance-kenya/', '/sme-insurance-kenya/', '/medical-insurance-kenya/group/'],
-    guides: ['/wiba-insurance-kenya/guide/']
+    related: ['/employers-liability-insurance-kenya/', '/group-life-insurance-kenya/', '/sme-insurance-kenya/', '/medical-insurance-kenya/group/']
   },
   {
     path: '/public-liability-insurance-kenya/',
@@ -171,8 +170,7 @@ export const business = [
     info: ['Business activity and workforce size', 'Payroll', 'Current WIBA policy details', 'Claims history'],
     faqs: [['Do I need employer\u2019s liability as well as WIBA?', 'It depends on your activities and what your WIBA policy includes. A short review of your current wording will show whether a gap exists.']],
     guides: ['/wiba-insurance-kenya/guide/'],
-    related: ['/wiba-insurance-kenya/', '/public-liability-insurance-kenya/', '/group-life-insurance-kenya/'],
-    guides: ['/wiba-insurance-kenya/guide/']
+    related: ['/wiba-insurance-kenya/', '/public-liability-insurance-kenya/', '/group-life-insurance-kenya/']
   },
   {
     path: '/professional-indemnity-insurance-kenya/',
@@ -298,8 +296,7 @@ export const business = [
     info: ['Annual revenue and gross profit', 'Fixed costs', 'Realistic time to restart after a major loss', 'Underlying property insurance'],
     faqs: [['Does business interruption pay if I close because of a flood warning?', 'Usually not unless the policy specifically includes it. Cover generally needs insured physical damage. Check the wording.']],
     guides: ['/business-insurance-kenya/renewal-checklist/'],
-    related: ['/business-property-insurance/fire/', '/business-property-insurance/', '/sme-insurance-kenya/'],
-    guides: []
+    related: ['/business-property-insurance/fire/', '/business-property-insurance/', '/sme-insurance-kenya/']
   },
   {
     path: '/business-property-insurance/burglary/',
@@ -317,8 +314,7 @@ export const business = [
     info: ['Premises description and security', 'Stock and contents values', 'Claims history'],
     faqs: [['Does burglary insurance cover theft by staff?', 'Not normally. Employee dishonesty is addressed by a fidelity guarantee policy.']],
     guides: ['/business-insurance-kenya/renewal-checklist/'],
-    related: ['/business-property-insurance/fire/', '/business-property-insurance/', '/sme-insurance-kenya/'],
-    guides: []
+    related: ['/business-property-insurance/fire/', '/business-property-insurance/', '/sme-insurance-kenya/']
   },
   {
     path: '/marine-insurance-kenya/',

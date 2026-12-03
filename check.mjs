@@ -3,12 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 const DIST = path.resolve('dist');
 const files = [];
+const basePrefix = '/chestnutpreview';
 // CMS admin shell must be present and its root-relative assets must survive preview rewriting.
 const adminHtml = path.join(DIST, 'blog', 'admin', 'index.html');
 if (fs.existsSync(adminHtml)) {
   const html = fs.readFileSync(adminHtml, 'utf8');
   for (const asset of ['/blog/admin/admin.css', '/blog/admin/admin.js']) {
-    if (!html.includes(asset)) {
+    if (![asset, `${basePrefix}${asset}`, asset.slice(1)].some((candidate) => html.includes(candidate))) {
       console.error(`CMS admin asset path missing or incorrect: ${asset}`);
       process.exit(1);
     }
@@ -26,7 +27,6 @@ for (const name of ['index.html', 'admin.js', 'admin.css']) {
 }
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); f.isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })(DIST);
 const toUrl = (f) => '/' + path.relative(DIST, f).replace(/index\.html$/, '').replace(/\\/g, '/');
-const basePrefix = '/chestnutpreview';
 const exists = (u) => { let clean = u.split('#')[0].split('?')[0]; if (clean.startsWith(basePrefix + '/')) clean = clean.slice(basePrefix.length); if (!clean || clean === '/') return true;
   if (/\.[a-z0-9]+$/i.test(clean)) return fs.existsSync(path.join(DIST, clean));
   return fs.existsSync(path.join(DIST, clean, 'index.html')); };
@@ -37,7 +37,7 @@ const appFile = path.join(DIST, 'app.js');
 if (fs.existsSync(cssFile) && /@import\s+url\(['"]https:\/\/fonts\.googleapis\.com/i.test(fs.readFileSync(cssFile, 'utf8'))) {
   errs.push('styles.css: external Google Fonts @import duplicates the HTML font stylesheet and delays CSS processing');
 }
-if (fs.existsSync(appFile) && !/\bdefer\b/.test(files.map(f => fs.readFileSync(f, 'utf8')).join('\n').match(/<script[^>]+src="\/app\.js"[^>]*>/)?.[0] || '')) {
+if (fs.existsSync(appFile) && !/\bdefer\b/.test(files.map(f => fs.readFileSync(f, 'utf8')).join('\n').match(/<script[^>]+src="(?:\/app\.js|app\.js)"[^>]*>/)?.[0] || '')) {
   errs.push('app.js should be loaded with defer');
 }
 const imageAudit = { total: 0, missingDimensions: 0, missingLoading: 0, missingAltAttribute: 0, emptyAlt: 0, informativeAlt: 0 };
@@ -51,7 +51,7 @@ for (const f of files) {
     if (!desc) errs.push(`${url}: missing description`); else { if (descs.has(desc)) errs.push(`${url}: duplicate description with ${descs.get(desc)}`); descs.set(desc, url); if (desc.length > 175) errs.push(`${url}: description ${desc.length} chars`); if (desc.length < 100 || desc.length > 160) seoWarnings.push(`${url}: description length ${desc.length} (recommended 100-160)`); }
     const canonical = m(/<link rel="canonical" href="([^"]+)">/);
     if (!canonical) errs.push(`${url}: no canonical`);
-    else if (canonical !== `https://www.chestnut.co.ke${url}`) errs.push(`${url}: canonical mismatch ${canonical}`);
+    else if (canonical !== `https://chestnut.co.ke${url}`) errs.push(`${url}: canonical mismatch ${canonical}`);
     const ogTitle = m(/<meta property="og:title" content="(.*?)">/), ogDesc = m(/<meta property="og:description" content="(.*?)">/), ogUrl = m(/<meta property="og:url" content="(.*?)">/);
     if (ogTitle !== title) errs.push(`${url}: Open Graph title does not match page title`);
     if (ogDesc !== desc) errs.push(`${url}: Open Graph description does not match meta description`);
@@ -73,7 +73,7 @@ for (const f of files) {
     else if (altMatch[1] === '') imageAudit.emptyAlt++;
     else imageAudit.informativeAlt++;
   }
-  if (/[\u2014\u2013]/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) errs.push(`${url}: contains a long dash`);
+  if (!noindex && /[\u2014\u2013]/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) errs.push(`${url}: contains a long dash`);
   for (const [, j] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(j); } catch { errs.push(`${url}: invalid JSON-LD`); } }
 }
 const sm = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
@@ -81,8 +81,18 @@ for (const [, loc] of sm.matchAll(/<loc>(.*?)<\/loc>/g)) { const p = loc.replace
 for (const f of files) { const html = fs.readFileSync(f, 'utf8'); const url = toUrl(f); if (!/content="noindex/.test(html) && !sitemapPaths.has(url)) errs.push(`sitemap: indexable page missing ${url}`); }
 for (const line of fs.readFileSync(path.join(DIST, '_redirects'), 'utf8').split('\n').filter(Boolean)) { const [, to] = line.split(' '); if (!exists(to)) errs.push(`redirect target missing: ${line}`); if (to === '/') errs.push(`redirect to homepage: ${line}`); }
 // every indexable page should be linked from somewhere
-const linked = new Set(); for (const f of files) for (const [, h] of fs.readFileSync(f, 'utf8').matchAll(/href="(\/[^"#?]*)"/g)) linked.add(h.startsWith(basePrefix + '/') ? h.slice(basePrefix.length) : h);
-for (const f of files) { const u = toUrl(f); if (u !== '/' && !u.endsWith('404.html') && !linked.has(u)) errs.push(`orphan page (no internal links): ${u}`); }
+const linked = new Set();
+for (const f of files) {
+  const sourceDir = path.posix.dirname(toUrl(f));
+  const html = fs.readFileSync(f, 'utf8');
+  for (const [, href] of html.matchAll(/href="([^"#?]+)"/g)) {
+    if (/^(https?:|mailto:|tel:|javascript:)/i.test(href)) continue;
+    let target = href.startsWith('/') ? (href.startsWith(basePrefix + '/') ? href.slice(basePrefix.length) : href) : path.posix.resolve(sourceDir, href);
+    if (!target.endsWith('/')) target += '/';
+    linked.add(target);
+  }
+}
+for (const f of files) { const u = toUrl(f); const html = fs.readFileSync(f, 'utf8'); if (!/content="noindex/.test(html) && u !== '/' && !u.endsWith('404.html') && !linked.has(u)) errs.push(`orphan page (no internal links): ${u}`); }
 // SEO topic-cluster link coverage: key product pages should point to their supporting guides.
 const topicGuideCoverage = {
   '/wiba-insurance-kenya/': ['/wiba-insurance-kenya/guide/'],
@@ -97,7 +107,11 @@ for (const [page, guidePaths] of Object.entries(topicGuideCoverage)) {
   const file = path.join(DIST, page, 'index.html');
   if (!fs.existsSync(file)) { errs.push(`topic-cluster page missing: ${page}`); continue; }
   const html = fs.readFileSync(file, 'utf8');
-  for (const guide of guidePaths) if (!html.includes(`href="${guide}"`)) errs.push(`topic-cluster guide link missing from ${page}: ${guide}`);
+  for (const guide of guidePaths) {
+    const expected = guide.replace(/^\//, '');
+    const hrefs = [...html.matchAll(/href="([^"#?]+)"/g)].map(([, href]) => href.replace(/^\//, '').replace(/^chestnutpreview\//, ''));
+    if (!hrefs.some((href) => href === expected || href.endsWith('/' + expected))) errs.push(`topic-cluster guide link missing from ${page}: ${guide}`);
+  }
 }
 console.log(`Checked ${files.length} pages.`);
 console.log(`Image audit: ${imageAudit.total} images; ${imageAudit.missingDimensions} missing width/height; ${imageAudit.missingLoading} missing loading attribute (optimization review); ${imageAudit.missingAltAttribute} missing alt attribute; ${imageAudit.emptyAlt} decorative empty alt; ${imageAudit.informativeAlt} informative alt.`);

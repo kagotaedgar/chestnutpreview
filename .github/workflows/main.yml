@@ -5,6 +5,10 @@ on:
     branches:
       - main
       - phase1-regression-protection
+  pull_request:
+    branches:
+      - main
+      - phase1-regression-protection
   workflow_dispatch:
 
 permissions:
@@ -34,9 +38,8 @@ jobs:
           node build.mjs
           node github-preview.mjs
 
-      - name: Run site checks (baseline non-blocking)
+      - name: Run site checks
         run: node check.mjs
-        continue-on-error: true
 
       - name: Install Playwright
         run: |
@@ -52,6 +55,7 @@ jobs:
           path: ./dist
 
   deploy:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

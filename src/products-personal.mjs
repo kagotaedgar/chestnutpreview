@@ -92,8 +92,7 @@ export const personal = [
     faqs: [['Why do I need to disclose my medical history?', 'Insurers rely on accurate disclosure to price and accept cover. Non-disclosure can lead to a claim being declined. Tell us everything relevant and we will present it properly.'], ['Individual or group cover?', 'Employers with enough staff can often arrange group cover, which may offer broader acceptance terms. Individuals usually buy personal cover. We guide you on what is available.'],
       ['What should I compare besides the premium?', 'Compare inpatient and outpatient limits, hospital network, room limits, co-payments, exclusions, waiting periods, pre-existing-condition rules, dependant eligibility and how claims or pre-authorisation are handled.']],
     related: ['/medical-insurance-kenya/individual-family/', '/medical-insurance-kenya/group/', '/personal-accident-insurance-kenya/', '/travel-insurance-kenya/'],
-    guides: ['/medical-insurance-kenya/guides/'],
-    guides: []
+    guides: ['/medical-insurance-kenya/guides/']
   },
   {
     path: '/medical-insurance-kenya/individual-family/',
@@ -129,8 +128,7 @@ export const personal = [
     info: ['Employee count and demographic summary', 'Current benefits and renewal date', 'Claims experience summary, if available', 'Budget and priorities'],
     faqs: [['How early should we review before renewal?', 'Ideally two to three months. That leaves time to gather claims data and approach insurers.']],
     guides: ['/medical-insurance-kenya/guides/'],
-    related: ['/group-life-insurance-kenya/', '/wiba-insurance-kenya/', '/insurance-portfolio-review/'],
-    guides: []
+    related: ['/group-life-insurance-kenya/', '/wiba-insurance-kenya/', '/insurance-portfolio-review/']
   },
   {
     path: '/travel-insurance-kenya/',
@@ -221,8 +219,7 @@ export const personal = [
     info: ['Occupation', 'Age and benefit amounts wanted', 'Activities such as motorcycling or sports'],
     faqs: [['How is personal accident different from life insurance?', 'Life insurance pays on death from most causes. Personal accident pays for accidents only, but may include disability. Many people hold both.']],
     guides: ['/wiba-insurance-kenya/guide/'],
-    related: ['/medical-insurance-kenya/', '/group-life-insurance-kenya/', '/home-insurance-kenya/'],
-    guides: []
+    related: ['/medical-insurance-kenya/', '/group-life-insurance-kenya/', '/home-insurance-kenya/']
   },
   {
     path: '/group-life-insurance-kenya/',
@@ -239,13 +236,12 @@ export const personal = [
     factors: ['Number of employees', 'Salary roll', 'Benefit multiple', 'Age profile'],
     info: ['Employee numbers and salary roll', 'Benefit multiple wanted', 'Existing scheme details'],
     faqs: [['Is group life the same as WIBA?', 'No. Group life pays on death from most causes. WIBA addresses work injury and disease. Employers often have both.']],
-    guides: ['/employee-benefits/group-life-vs-wiba/'],
-    related: ['/wiba-insurance-kenya/', '/medical-insurance-kenya/group/', '/personal-accident-insurance-kenya/'],
-    guides: ['/wiba-insurance-kenya/guide/']
+    guides: ['/employee-benefits/group-life-vs-wiba/', '/wiba-insurance-kenya/guide/'],
+    related: ['/wiba-insurance-kenya/', '/medical-insurance-kenya/group/', '/personal-accident-insurance-kenya/']
   }
 ];
 
-// Financial products. Distinct from insurance. Verify provider and authority before launch.
+// Financial products. Distinct from insurance.
 export const financial = [
   {
     path: '/money-market-funds-kenya/',
@@ -253,7 +249,7 @@ export const financial = [
     label: 'Money Market Funds',
     title: 'Money Market Funds Kenya | Chestnut Financial Products',
     h1: 'Money Market Funds in Kenya',
-    desc: 'General information about money market funds in Kenya. Not insurance. Provider arrangements to be confirmed.',
+    desc: 'Understand money market funds in Kenya, including how they work, risks and factors to compare.',
     lead: 'A money market fund pools investors\u2019 money into short-term, relatively liquid instruments. Funds are issued and managed by licensed fund managers, not by Chestnut. This page is general information to help you understand how these funds work.',
     covers: ['Pooled investment in short-term instruments such as treasury bills and fixed deposits', 'Easy access in many funds, subject to the fund\u2019s terms', 'Returns that vary and are not guaranteed'],
     who: ['Individuals saving for the short to medium term', 'Businesses managing surplus cash', 'Investors who want liquidity'],
@@ -261,7 +257,7 @@ export const financial = [
     limits: ['Always read the fund\u2019s offer documents and fees.', 'Past performance is not a reliable guide to future returns.', 'Investment products are regulated by capital markets and related authorities, not the insurance regulator.'],
     factors: ['Fund manager and fees', 'Minimum investment', 'Withdrawal terms', 'Prevailing interest rates'],
     info: ['Your goals and time horizon', 'Amount and access needs'],
-    faqs: [['Does Chestnut manage these funds?', 'No. Funds are managed by licensed fund managers. Any arrangement through which Chestnut assists with access is to be confirmed and disclosed before launch.']],
+    faqs: [['Does Chestnut manage these funds?', 'No. Funds are managed by licensed fund managers. Chestnut can help you understand the available options and compare them against your goals.']],
     related: ['/savings-and-education-plans-kenya/', '/pension-and-retirement-planning-kenya/'],
     guides: [],
     financial: true
@@ -272,15 +268,15 @@ export const financial = [
     label: 'Savings and Education Plans',
     title: 'Savings & Education Plans Kenya | Chestnut',
     h1: 'Savings and Education Plans in Kenya',
-    desc: 'General information on long-term savings and education plans offered by licensed providers. Provider details to be confirmed.',
-    lead: 'Savings and education plans are long-term products, typically offered by licensed life insurers, that combine a savings element with protection features. They are provided by the insurer under its own terms. Chestnut\u2019s role, if any, is that of an intermediary and must be confirmed before launch.',
+    desc: 'Explore long-term savings and education plans to help prepare for future milestones.',
+    lead: 'Savings and education plans help individuals and families build funds for future goals such as school fees, university costs or other major milestones. Depending on the plan, they may combine regular contributions, a savings element and life protection. We can help you compare options against your goal, timeframe and contribution budget.',
     covers: ['Regular or lump-sum contributions towards a future goal', 'Life cover features on some plans', 'Benefits payable on maturity or on defined events, according to the policy'],
     who: ['Parents saving for school fees', 'Individuals building long-term savings'],
     risks: [['Early exit costs', 'Surrendering early can reduce what you receive.'], ['Illustrations are not guarantees', 'Projected values can differ from actual outcomes.']],
     limits: ['Terms, charges and benefits are set by the provider.', 'Read the policy document and projections carefully.'],
     factors: ['Contribution level', 'Term', 'Provider', 'Benefits chosen'],
     info: ['Goal and time horizon', 'Contribution capacity'],
-    faqs: [['Who provides these plans?', 'Licensed insurers. Which providers Chestnut works with must be confirmed before this page goes live.']],
+    faqs: [['How do I choose a plan?', 'Compare the goal, contribution amount, term, charges, maturity benefits and any life protection. We can help you review options and understand the trade-offs.']],
     related: ['/money-market-funds-kenya/', '/pension-and-retirement-planning-kenya/', '/personal-accident-insurance-kenya/'],
     guides: [],
     financial: true
@@ -291,15 +287,15 @@ export const financial = [
     label: 'Pensions and Annuities',
     title: 'Pension & Retirement Planning Kenya | Chestnut',
     h1: 'Pensions and Retirement Planning in Kenya',
-    desc: 'General information on pensions and annuities in Kenya, provided by licensed providers. Provider arrangements to be confirmed.',
-    lead: 'Pension schemes and annuities help people replace income in retirement. They are provided by regulated pension administrators and insurers. This page is general information. Chestnut\u2019s distribution role and authority for these products must be confirmed before launch.',
+    desc: 'Explore pension and retirement planning options, including individual pensions, employer schemes and annuities.',
+    lead: 'Pension schemes and annuities can help build or provide income for retirement. The right approach depends on your age, income, existing savings, desired retirement date and income needs. We can help you understand available options and plan the next steps.',
     covers: ['Employer-sponsored schemes and individual pension plans', 'Annuities that convert a lump sum into regular retirement income', 'Tax treatment that depends on the product and current law'],
     who: ['Employers designing a retirement benefit', 'Individuals planning for retirement'],
     risks: [['Underestimating retirement needs', 'Many people save too little too late.'], ['Product complexity', 'Charges, investment choices and tax rules differ by provider.']],
     limits: ['Pensions are regulated separately from general insurance.', 'Get advice from an appropriately authorised adviser for your own circumstances.'],
     factors: ['Contribution level', 'Time to retirement', 'Provider and charges'],
     info: ['Age and retirement goals', 'Existing pension arrangements'],
-    faqs: [['Can Chestnut advise on my retirement?', 'Only within the authority and arrangements Chestnut holds. This must be confirmed before launch, and we will say so plainly on the page.']],
+    faqs: [['How can I start planning for retirement?', 'Start by estimating your retirement income needs, reviewing existing pension arrangements and setting a contribution plan. We can help you assess the options available.']],
     related: ['/group-life-insurance-kenya/', '/money-market-funds-kenya/', '/savings-and-education-plans-kenya/'],
     guides: [],
     financial: true

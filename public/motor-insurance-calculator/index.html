@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Motor Insurance Calculator | Chestnut Insurance Agency</title>
-<meta name="description" content="Compare indicative motor insurance premiums from leading insurers in Kenya.">
-<link rel="canonical" href="https://www.chestnut.co.ke/motor-insurance-calculator/">
-<meta name="robots" content="index,follow">
+<meta name="description" content="Compare indicative motor insurance premiums in Kenya by vehicle value and cover type. Explore options and request a formal quote from Chestnut.">
+<meta property="og:title" content="Motor Insurance Calculator | Chestnut">
+<meta property="og:description" content="Compare indicative motor insurance premiums in Kenya by vehicle value and cover type. Explore options and request a formal quote from Chestnut.">
+<meta property="og:url" content="https://chestnut.co.ke/motor-insurance-calculator/">
+<meta property="og:image" content="https://chestnut.co.ke/images/motor-hero.webp">
+<link rel="canonical" href="https://chestnut.co.ke/motor-insurance-calculator/">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#006C67">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32"><link rel="icon" href="/brand/icon-192.png?v=2" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -662,32 +666,6 @@ var RATES = {
 var ORDER = ['Fidelity Shield','CIC','Old Mutual','APA','Britam','First Assurance'];
 var MIN_SI = 600000, FREE_WIND = 50000, WIND_RATE = .1, SHOW_DEFAULT = 3;
 
-/* Common models offered as suggestions only; any model can be typed. Not used in pricing. */
-var MODELS = {
- 'TOYOTA':['Allion','Auris','Axio','Corolla','Crown','Fielder','Harrier','Hilux','Land Cruiser','Land Cruiser Prado','Mark X','Noah','Premio','Probox','Prado','Passo','Rav4','Rush','Sienta','Succeed','Vitz','Vanguard','Voxy','Wish','Belta','Camry','Fortuner','Hiace','Raum','Ractis'],
- 'NISSAN':['AD Van','Dualis','Juke','Latio','March','Note','NP300','Navara','Patrol','Qashqai','Serena','Sylphy','Tiida','Wingroad','X-Trail','Xtrail','Murano','Sunny'],
- 'MAZDA':['Atenza','Axela','Bongo','CX-3','CX-5','CX-8','Demio','Premacy','Mazda 3','Mazda 6','BT-50','Verisa'],
- 'SUBARU':['Forester','Impreza','Legacy','Levorg','Outback','XV','WRX','Exiga'],
- 'HONDA':['Accord','CR-V','Civic','Fit','Freed','Grace','Insight','Jazz','Shuttle','Vezel','HR-V','Stream'],
- 'MITSUBISHI':['ASX','Colt','Delica','Fuso','L200','Lancer','Outlander','Pajero','Pajero IO','RVR','Canter','Eclipse Cross'],
- 'SUZUKI':['Alto','Escudo','Ertiga','Jimny','Spacia','Swift','Vitara','Wagon R','Every','Baleno','Ignis'],
- 'ISUZU':['D-Max','MU-X','Elf','NQR','FRR','FVR','Forward','Bighorn'],
- 'VOLKSWAGEN':['Golf','Passat','Polo','Tiguan','Touareg','Amarok','Jetta'],
- 'MERCEDES':['A-Class','C-Class','E-Class','S-Class','GLA','GLC','GLE','ML','Sprinter','Vito'],
- 'B.M.W.':['1 Series','3 Series','5 Series','7 Series','X1','X3','X5','X6'],
- 'FORD':['EcoSport','Everest','Fiesta','Focus','Ranger','Kuga','Escape','Transit'],
- 'HYUNDAI':['Accent','Creta','Elantra','i10','i20','Santa Fe','Tucson','Venue'],
- 'KIA':['Picanto','Rio','Seltos','Sorento','Sportage','Cerato','Carens'],
- 'LANDROVER':['Defender','Discovery','Discovery Sport','Freelander','Range Rover','Range Rover Sport','Range Rover Evoque','Range Rover Velar'],
- 'AUDI':['A3','A4','A6','Q3','Q5','Q7'],
- 'LEXUS':['ES','GX','IS','LX','NX','RX'],
- 'PEUGEOT':['206','207','208','307','308','3008','5008'],
- 'JEEP':['Cherokee','Compass','Grand Cherokee','Renegade','Wrangler'],
- 'VOLVO':['S60','S90','V40','XC60','XC90'],
- 'DAIHATSU':['Terios','Mira','Hijet','Move'],
- 'MAHINDRA':['Scorpio','XUV500','Bolero','Pik Up'],
- 'RENAULT':['Duster','Kwid','Clio','Captur']
-};
 var POPULAR = ['TOYOTA','NISSAN','MAZDA','SUBARU','HONDA','MITSUBISHI','SUZUKI','ISUZU','VOLKSWAGEN','MERCEDES','B.M.W.','FORD','HYUNDAI','KIA','LANDROVER'];
 
 /* ---------- helpers ---------- */
@@ -773,11 +751,6 @@ function makeItems() {
     .filter(function (m) { return pop.indexOf(m) === -1; })
     .sort(function (a, b) { return a.localeCompare(b); });
   return {items: pop.concat(rest), head: 'Popular makes'};
-}
-function modelItems() {
-  var k = makeKey().replace(/\s+/g, ''), list = [];
-  Object.keys(MODELS).forEach(function (m) { if (m.replace(/\s+/g, '') === k) list = MODELS[m]; });
-  return {items: list, head: list.length ? 'Common models' : null};
 }
 var makeCb = combobox(makeEl, makeItems);
 var makeDataBase = window.location.pathname.replace(/motor-insurance-calculator\/?$/, '');
