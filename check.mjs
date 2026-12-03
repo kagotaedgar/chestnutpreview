@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const DIST = path.resolve('dist');
 const files = [];
+const basePrefix = '/chestnutpreview';
 // CMS admin shell must be present and its root-relative assets must survive preview rewriting.
 const adminHtml = path.join(DIST, 'blog', 'admin', 'index.html');
 if (fs.existsSync(adminHtml)) {
@@ -26,7 +27,6 @@ for (const name of ['index.html', 'admin.js', 'admin.css']) {
 }
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); f.isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })(DIST);
 const toUrl = (f) => '/' + path.relative(DIST, f).replace(/index\.html$/, '').replace(/\\/g, '/');
-const basePrefix = '/chestnutpreview';
 const exists = (u) => { let clean = u.split('#')[0].split('?')[0]; if (clean.startsWith(basePrefix + '/')) clean = clean.slice(basePrefix.length); if (!clean || clean === '/') return true;
   if (/\.[a-z0-9]+$/i.test(clean)) return fs.existsSync(path.join(DIST, clean));
   return fs.existsSync(path.join(DIST, clean, 'index.html')); };
