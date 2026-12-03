@@ -92,7 +92,7 @@ for (const f of files) {
     linked.add(target);
   }
 }
-for (const f of files) { const u = toUrl(f); if (u !== '/' && !u.endsWith('404.html') && !linked.has(u)) errs.push(`orphan page (no internal links): ${u}`); }
+for (const f of files) { const u = toUrl(f); const html = fs.readFileSync(f, 'utf8'); if (!/content="noindex/.test(html) && u !== '/' && !u.endsWith('404.html') && !linked.has(u)) errs.push(`orphan page (no internal links): ${u}`); }
 // SEO topic-cluster link coverage: key product pages should point to their supporting guides.
 const topicGuideCoverage = {
   '/wiba-insurance-kenya/': ['/wiba-insurance-kenya/guide/'],
