@@ -9,7 +9,7 @@ const adminHtml = path.join(DIST, 'blog', 'admin', 'index.html');
 if (fs.existsSync(adminHtml)) {
   const html = fs.readFileSync(adminHtml, 'utf8');
   for (const asset of ['/blog/admin/admin.css', '/blog/admin/admin.js']) {
-    if (!html.includes(asset) && !html.includes(`${basePrefix}${asset}`) && !html.includes(asset.replace(/^\\//, ''))) {
+    if (![asset, `${basePrefix}${asset}`, asset.slice(1)].some((candidate) => html.includes(candidate))) {
       console.error(`CMS admin asset path missing or incorrect: ${asset}`);
       process.exit(1);
     }
