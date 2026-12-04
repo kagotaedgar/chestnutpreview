@@ -92,3 +92,7 @@ Added `/wiba-insurance-kenya/casual-seasonal-workers-guide/`, linked from the ex
 ## Recovery of the hotel interruption guide
 
 The earlier hotel business interruption guide was not present in the current `main` branch despite the industry page linking to it. It has now been restored in the same content batch at `/insurance-for-hotels-kenya/business-interruption-guide/` so the hospitality cluster link is not left pointing to a missing article.
+
+## Fifth implementation — PI claims-made continuity guide
+
+Added `/professional-indemnity-insurance-kenya/claims-made-retroactive-date-run-off/` and linked it from the existing PI guide. It explains claims-made triggers, retroactive dates, continuity when changing insurers, notification obligations and run-off considerations for retirement or cessation. The guide uses policy-dependent caveats and does not imply that prior-acts protection or run-off is automatic. The new route and links are subject to the normal build, site checks, browser regression and preview deployment workflow.
