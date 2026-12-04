@@ -564,23 +564,29 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
   ];
   const latest = guides.slice(0, 4).map((g) => g.path);
   const body = `
-<section class="hero hero-photo"><div class="wrap hero-grid">
-  <div>
-    <p class="eyebrow">The Insurance Experts &middot; Nairobi</p>
-    <h1>Insurance advice and protection for <span class="hero-highlight">individuals, businesses and organisations</span></h1>
-    <p class="lead">Chestnut Insurance Agency is a Kenyan insurance agency helping businesses, professionals, families and organisations arrange motor, medical, business, property, liability, marine cargo and specialist insurance. We work with established insurance companies in Kenya including APA, Britam, CIC, Jubilee, Old Mutual and other providers to source suitable cover, compare terms and support clients through renewals and claims.</p>
-    <div class="btn-row"><a class="btn btn-primary" href="${esc(consultationLink())}">Book a Consultation</a><a class="btn btn-light" href="/insurance-portfolio-review/">Free Insurance Review</a><a class="btn btn-ghost" href="/get-a-quote/">Get a Quote</a></div>
+<section class="hero hero-home-redesign"><div class="wrap hero-home-grid">
+  <div class="hero-home-copy">
+    <p class="eyebrow">The Insurance Experts <span aria-hidden="true">&middot;</span> Nairobi, Kenya</p>
+    <h1>Protecting what matters.<br><span class="hero-highlight">Securing what comes next.</span></h1>
+    <p class="lead">From personal protection to complex corporate risks, we help you make smarter insurance and financial decisions—with clear advice, suitable options and support beyond purchase.</p>
+    <div class="btn-row"><a class="btn btn-primary" href="/insurance-solutions/">Explore Insurance Solutions</a><a class="btn btn-ghost" href="${esc(consultationLink())}">Talk to an Expert</a></div>
+    <p class="hero-proof"><span class="hero-proof-mark" aria-hidden="true"></span>Independent insurance advice, grounded in the Kenyan market.</p>
   </div>
-  <div class="paths">
-    <p class="paths-title">Where would you like to start?</p><p class="paths-sub">Choose the path closest to you.</p>
-    <ul>
-      <li><a href="/business-insurance-kenya/"><span class="path-num">01</span><span><span class="path-name">My business</span><span class="path-desc">Property, people, liability, transit and operations</span></span><span class="path-arrow" aria-hidden="true">&rarr;</span></a></li>
-      <li><a href="/professional-indemnity-insurance-kenya/"><span class="path-num">02</span><span><span class="path-name">My profession</span><span class="path-desc">Professional indemnity, directors and cyber cover</span></span><span class="path-arrow" aria-hidden="true">&rarr;</span></a></li>
-      <li><a href="/personal-insurance/"><span class="path-num">03</span><span><span class="path-name">Myself and my family</span><span class="path-desc">Motor, medical, travel, home and accident</span></span><span class="path-arrow" aria-hidden="true">&rarr;</span></a></li>
-      <li><a href="/contractors-all-risks-insurance-kenya/"><span class="path-num">04</span><span><span class="path-name">My project or property</span><span class="path-desc">Construction, plant, buildings and stock</span></span><span class="path-arrow" aria-hidden="true">&rarr;</span></a></li>
-      <li><a href="/financial-products/"><span class="path-num">05</span><span><span class="path-name">My wealth and financial goals</span><span class="path-desc">Money market funds, savings, education and retirement solutions</span></span><span class="path-arrow" aria-hidden="true">&rarr;</span></a></li>
-    </ul>
-  </div>
+  <aside class="paths paths-home-redesign" aria-label="Choose an insurance or financial solution">
+    <div class="paths-home-image"><img src="/images/main-photo.jpg" alt="Nairobi business district and city skyline" width="1200" height="675" fetchpriority="high" decoding="async"></div>
+    <div class="paths-home-body">
+      <p class="paths-kicker">Start with what matters to you</p>
+      <p class="paths-title">Where would you like to start?</p>
+      <p class="paths-sub">Choose the path closest to your needs.</p>
+      <ul>
+        <li><a href="/business-insurance-kenya/"><span class="path-num">01</span><span><span class="path-name">My business</span><span class="path-desc">Property, people, liability, transit and operations</span></span><span class="path-arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/professional-indemnity-insurance-kenya/"><span class="path-num">02</span><span><span class="path-name">My profession</span><span class="path-desc">Professional indemnity, directors and cyber cover</span></span><span class="path-arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/personal-insurance/"><span class="path-num">03</span><span><span class="path-name">Myself and my family</span><span class="path-desc">Motor, medical, travel and home protection</span></span><span class="path-arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/contractors-all-risks-insurance-kenya/"><span class="path-num">04</span><span><span class="path-name">My project or property</span><span class="path-desc">Construction, plant, buildings and stock</span></span><span class="path-arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/financial-products/"><span class="path-num">05</span><span><span class="path-name">My wealth and financial goals</span><span class="path-desc">Money market funds, savings, education and retirement</span></span><span class="path-arrow" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </div>
+  </aside>
 </div></section>
 
 

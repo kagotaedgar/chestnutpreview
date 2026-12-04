@@ -5,6 +5,7 @@ on:
     branches:
       - chestnut-site-improvements
       - phase1-regression-protection
+      - phase1-homepage-redesign
       - feature/guide-cms-infrastructure
 
 permissions:
