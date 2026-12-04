@@ -264,42 +264,39 @@ if (p.path === '/business-insurance-kenya/') { const trail = crumbTrail(p.path, 
   const finBox = isFin
     ? (p.path === '/money-market-funds-kenya/' ? '' : `<div class="callout"><strong>This is not insurance.</strong> Chestnut does not manufacture, manage or guarantee this product. It is provided by a licensed provider under that provider\u2019s terms, and returns or benefits are not guaranteed. ${todo('CONFIRM before launch: Chestnut\u2019s authority and provider arrangements for this product, and add the provider disclosures')}</div>`)
     : disclaimer;
-  const body = `
-<section class="page-hero"><div class="wrap">
-  ${crumbsHtml(trail)}
-  <p style="margin-top:var(--s5)"><span class="pill${isFin ? ' pill-fin' : ''}">${group}</span></p>
-  <h1>${esc(p.h1)}</h1>
-  <p class="lead">${esc(p.lead)}</p>
-  ${isFin ? `<div class="btn-row"><a class="btn btn-primary" href="${esc(consultationLink())}">Speak to an advisor</a></div>` : heroCtas(p.path)}
-</div></section>
-<div class="wrap product-grid">
-  <article class="prose">
-    ${finBox}
-    <h2>${isFin ? 'What to know' : 'What it covers'}</h2>${ul(p.covers)}
-    <h2>Who needs it</h2>${ul(p.who)}
-    <h2>Common risks</h2>${p.risks.map(([t, x]) => `<div class="risk"><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}
-    <h2>Important considerations and exclusions</h2>${ul(p.limits)}
-    <h2>${isFin ? 'What affects the outcome' : 'What affects the premium'}</h2>${ul(p.factors)}
-    ${isFin ? '' : `<p>Premiums are set by insurers, so we do not publish figures. Tell us about your situation and we will explain what is driving the quotation.</p>`}
-    <h2>${isFin ? 'What to prepare' : 'What we need for a quotation'}</h2>${ul(p.info)}
-    <h2>How Chestnut can help</h2>
-    <p>${isFin ? 'We can explain the options in plain language and tell you what Chestnut can and cannot assist with.' : 'We explain the cover in plain language, collect the information insurers need, approach suitable insurers for terms, and help with renewals and claims. Policies are issued by insurers, and you decide what to buy.'}</p>
-    <h2>Frequently asked questions</h2>${faqHtml(p.faqs)}
-  </article>
-  <aside class="aside">
-    <div class="aside-box">
-      <h2>${isFin ? 'Talk to an advisor' : `Request a ${esc(p.label.toLowerCase())} quote`}</h2>
-      <p>${isFin ? 'Tell us your goal and we will explain what is available and what Chestnut can assist with.' : 'Share a few details and an advisor will respond with options. It takes about two minutes.'}</p>
-      <a class="btn btn-primary" href="${isFin ? consultationLink() : quoteLink(p.path)}">${isFin ? 'Speak to an advisor' : 'Get a quote'}</a>
-      ${site.whatsapp ? `<a class="btn btn-ghost" href="${esc(waLink(`Hello Chestnut, I would like to ask about ${p.label}.`))}" rel="noopener">Chat on WhatsApp</a>` : ''}
-      ${site.phone ? `<a class="btn btn-ghost" href="${esc(telLink())}">Call ${esc(site.phoneDisplay || site.phone)}</a>` : ''}
-    </div>
-    ${rel.length ? `<div class="aside-links"><h3>Related cover</h3><ul>${rel.map((x) => `<li><a href="${x}">${esc(registry.get(x).label)}</a></li>`).join('')}</ul></div>` : ''}
-    ${gds.length ? `<div class="aside-links"><h3>Guides</h3><ul>${gds.map((x) => `<li><a href="${x}">${esc(registry.get(x).label)}</a></li>`).join('')}</ul></div>` : ''}
-    <div class="aside-links"><h3>Also see</h3><ul><li><a href="/insurance-portfolio-review/">Insurance portfolio review</a></li><li><a href="/claims-assistance/">Claims assistance</a></li></ul></div>
-  </aside>
+  const body = `<div class="product-page-v3">
+<section class="product-hero-v3"><div class="wrap product-hero-grid-v3">
+<div class="product-hero-copy-v3">
+${crumbsHtml(trail)}
+<p class="product-kicker-v3"><span class="pill${isFin ? ' pill-fin' : ''}">${group}</span></p>
+<h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p>
+<div class="product-hero-actions-v3">${isFin ? '<a class="btn btn-primary" href="' + esc(consultationLink()) + '">Speak to an advisor</a>' : heroCtas(p.path)}</div>
+<p class="product-hero-note-v3">Cover, limits, exclusions and acceptance are subject to the insurer's policy wording and underwriting terms.</p>
 </div>
-${ctaBand()}`;
+<aside class="product-hero-aside-v3"><p class="eyebrow">Start here</p><h2>${isFin ? 'Discuss your financial goals' : 'Explore your cover options'}</h2>
+<p>${isFin ? 'Tell us what you are looking to achieve and we can explain what information is available.' : 'A useful first step is to share what you need to protect and how the asset, person or business is used.'}</p>
+<a class="btn btn-primary" href="${isFin ? consultationLink() : quoteLink(p.path)}">${isFin ? 'Speak to an advisor' : 'Request a quote'}</a>
+${site.whatsapp ? '<a class="product-contact-link-v3" href="' + esc(waLink('Hello Chestnut, I would like to ask about ' + p.label + '.')) + '" rel="noopener">Chat on WhatsApp ↗</a>' : ''}
+${site.phone ? '<a class="product-contact-link-v3" href="' + esc(telLink()) + '">Call ' + esc(site.phoneDisplay || site.phone) + '</a>' : ''}
+</aside></div></section>
+<nav class="product-jump-v3" aria-label="On this page"><div class="wrap"><span>On this page</span><a href="#product-cover">Cover</a><a href="#product-fit">Who it is for</a><a href="#product-risks">Risks and exclusions</a><a href="#product-cost">Pricing factors</a><a href="#product-quote">Quotation details</a><a href="#product-faq">FAQs</a></div></nav>
+<div class="wrap product-layout-v3"><article class="prose product-content-v3">
+${finBox}
+<section id="product-cover" class="product-section-v3"><p class="eyebrow">The essentials</p><h2>${isFin ? 'What to know' : 'What it covers'}</h2>${ul(p.covers)}</section>
+<section id="product-fit" class="product-section-v3"><p class="eyebrow">Suitability</p><h2>Who needs it</h2>${ul(p.who)}</section>
+<section id="product-risks" class="product-section-v3"><p class="eyebrow">Read before choosing</p><h2>Common risks</h2>${p.risks.map(([t, x]) => '<div class="risk"><h3>' + esc(t) + '</h3><p>' + esc(x) + '</p></div>').join('')}<h2>Important considerations and exclusions</h2>${ul(p.limits)}</section>
+<section id="product-cost" class="product-section-v3"><p class="eyebrow">What shapes the terms</p><h2>${isFin ? 'What affects the outcome' : 'What affects the premium'}</h2>${ul(p.factors)}${isFin ? '' : '<p>Premiums are set by insurers. Tell us about your situation and we will explain the factors influencing the quotation.</p>'}</section>
+<section id="product-quote" class="product-section-v3"><p class="eyebrow">Prepare to enquire</p><h2>${isFin ? 'What to prepare' : 'What we need for a quotation'}</h2>${ul(p.info)}<h2>How Chestnut can help</h2><p>${isFin ? 'We can explain the options in plain language and tell you what Chestnut can and cannot assist with.' : 'We explain the cover in plain language, collect the information insurers need, approach suitable insurers for terms, and help with renewals and claims. Policies are issued by insurers, and you decide what to buy.'}</p></section>
+<section id="product-faq" class="product-section-v3"><p class="eyebrow">Your questions</p><h2>Frequently asked questions</h2>${faqHtml(p.faqs)}</section>
+</article><aside class="product-sidebar-v3">
+${rel.length ? '<div class="product-sidebar-block-v3"><h2>Related cover</h2><ul>' + rel.map((x) => '<li><a href="' + x + '">' + esc(registry.get(x).label) + '</a></li>').join('') + '</ul></div>' : ''}
+${gds.length ? '<div class="product-sidebar-block-v3"><h2>Helpful guides</h2><ul>' + gds.map((x) => '<li><a href="' + x + '">' + esc(registry.get(x).label) + '</a></li>').join('') + '</ul></div>' : ''}
+<div class="product-sidebar-block-v3"><h2>Need help beyond this page?</h2><ul><li><a href="/insurance-portfolio-review/">Insurance portfolio review</a></li><li><a href="/claims-assistance/">Claims assistance</a></li></ul></div>
+</aside></div>
+<section class="product-endcap-v3"><div class="wrap"><div><p class="eyebrow">Next step</p><h2>Understand the cover before you commit.</h2><p>Share your requirements and Chestnut will help you identify the information needed to discuss suitable options.</p></div><a class="btn btn-primary" href="${isFin ? consultationLink() : quoteLink(p.path)}">${isFin ? 'Speak to an advisor' : 'Request a quote'}</a></div></section>
+${ctaBand()}
+</div>`;
+
   emit(p.path, layout({
     path: p.path, title: p.title, desc: p.desc, body,
     schema: [{ '@type': 'WebPage', '@id': abs(p.path) + '#page', url: abs(p.path), name: p.title, description: p.desc, isPartOf: { '@id': abs('/#website') } }, crumbsSchema(trail), faqSchema(p.faqs)]
