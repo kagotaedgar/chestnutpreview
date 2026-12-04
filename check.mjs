@@ -80,9 +80,19 @@ const sm = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
 for (const [, loc] of sm.matchAll(/<loc>(.*?)<\/loc>/g)) { const p = loc.replace(/^https?:\/\/[^/]+/, ''); sitemapPaths.add(p); if (!exists(p)) errs.push(`sitemap: ${p} not built`); }
 for (const f of files) { const html = fs.readFileSync(f, 'utf8'); const url = toUrl(f); if (!/content="noindex/.test(html) && !sitemapPaths.has(url)) errs.push(`sitemap: indexable page missing ${url}`); }
 for (const line of fs.readFileSync(path.join(DIST, '_redirects'), 'utf8').split('\n').filter(Boolean)) { const [, to] = line.split(' '); if (!exists(to)) errs.push(`redirect target missing: ${line}`); if (to === '/') errs.push(`redirect to homepage: ${line}`); }
-// every indexable page should be linked from somewhere
+// every indexable page should be linked from somewhere. Noindex utility surfaces
+// such as the CMS admin are intentionally excluded from the public content graph.
 const linked = new Set(); for (const f of files) for (const [, h] of fs.readFileSync(f, 'utf8').matchAll(/href="(\/[^"#?]*)"/g)) linked.add(h.startsWith(basePrefix + '/') ? h.slice(basePrefix.length) : h);
-for (const f of files) { const u = toUrl(f); if (u !== '/' && !u.endsWith('404.html') && !linked.has(u)) errs.push(`orphan page (no internal links): ${u}`); }
+for (const f of files) {
+  const u = toUrl(f), html = fs.readFileSync(f, 'utf8');
+  if (/content="noindex/i.test(html)) continue;
+  if (u !== '/' && !u.endsWith('404.html') && !linked.has(u)) errs.push(`orphan page (no internal links): ${u}`);
+}
+// The CMS admin must remain explicitly non-indexable.
+const adminFile = path.join(DIST, 'blog', 'admin', 'index.html');
+if (fs.existsSync(adminFile) && !/<meta name="robots" content="noindex, nofollow">/i.test(fs.readFileSync(adminFile, 'utf8'))) {
+  errs.push('CMS admin must declare robots noindex, nofollow');
+}
 // SEO topic-cluster link coverage: key product pages should point to their supporting guides.
 const topicGuideCoverage = {
   '/wiba-insurance-kenya/': ['/wiba-insurance-kenya/guide/'],
