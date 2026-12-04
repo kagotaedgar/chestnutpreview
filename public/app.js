@@ -116,8 +116,10 @@
       else { input.removeAttribute('aria-invalid'); if (err) err.textContent = ''; }
     }
     form.setAttribute('novalidate', '');
+    var submitting = false;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (submitting) return;
       track('form_submit_attempt', { form: form.getAttribute('data-chestnut-form') || 'unknown', page_location: location.pathname });
       if (form.querySelector('.hp input') && form.querySelector('.hp input').value) return; // honeypot
       var bad = null;
@@ -137,10 +139,33 @@
       var endpoint = form.getAttribute('data-endpoint'), email = form.getAttribute('data-email');
 
       if (endpoint) {
-        say('warn', 'Sending...');
-        fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); syncConditional(); track('form_submit', { form: data._form, delivery: 'endpoint' }); track('form_delivery_success', { form: data._form, delivery: 'endpoint' }); say('ok', 'Thank you. Your enquiry has been sent. An advisor will get back to you.'); })
-          .catch(function () { say('bad', 'We could not send your enquiry. Please try again, or contact us directly using the details on this page.'); });
+        submitting = true;
+        var submitButton = form.querySelector('[type="submit"]');
+        var originalButtonText = submitButton ? submitButton.textContent : '';
+        if (submitButton) { submitButton.disabled = true; submitButton.setAttribute('aria-disabled', 'true'); }
+        say('warn', 'Sending your enquiry securely...');
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timeout = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
+        fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: controller ? controller.signal : undefined })
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r;
+          })
+          .then(function () {
+            form.reset(); syncConditional();
+            track('form_submit', { form: data._form, delivery: 'endpoint' });
+            track('form_delivery_success', { form: data._form, delivery: 'endpoint' });
+            say('ok', 'Thank you. Your enquiry has been received. An advisor will get back to you.');
+          })
+          .catch(function () {
+            track('form_delivery_failure', { form: data._form, delivery: 'endpoint' });
+            say('bad', 'We could not confirm receipt of your enquiry. Please try again, or contact us directly using the details on this page.');
+          })
+          .then(function () {
+            if (timeout) clearTimeout(timeout);
+            submitting = false;
+            if (submitButton) { submitButton.disabled = false; submitButton.removeAttribute('aria-disabled'); submitButton.textContent = originalButtonText; }
+          });
       } else if (email) {
         var lines = Object.keys(data).filter(function (k) { return k.charAt(0) !== '_' && data[k]; }).map(function (k) { return k + ': ' + data[k]; });
         location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(form.getAttribute('data-subject') || 'Enquiry') + '&body=' + encodeURIComponent(lines.join('\n'));
