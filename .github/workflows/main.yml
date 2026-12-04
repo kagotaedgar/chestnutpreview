@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - phase1-regression-protection
+      - phase1-homepage-redesign
   workflow_dispatch:
 
 permissions:
