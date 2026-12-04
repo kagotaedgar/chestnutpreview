@@ -1,4 +1,4 @@
-name: Deploy Chestnut Preview # Phase 2 audience pages
+name: Deploy Chestnut Preview # Phase 3 product page redesign
 
 on:
   push:
