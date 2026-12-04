@@ -317,8 +317,7 @@ export const business = [
     info: ['Premises description and security', 'Stock and contents values', 'Claims history'],
     faqs: [['Does burglary insurance cover theft by staff?', 'Not normally. Employee dishonesty is addressed by a fidelity guarantee policy.']],
     guides: ['/business-insurance-kenya/renewal-checklist/'],
-    related: ['/business-property-insurance/fire/', '/business-property-insurance/', '/sme-insurance-kenya/'],
-    guides: []
+    related: ['/business-property-insurance/fire/', '/business-property-insurance/', '/sme-insurance-kenya/']
   },
   {
     path: '/marine-insurance-kenya/',
