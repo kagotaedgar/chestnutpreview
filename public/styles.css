@@ -1167,3 +1167,308 @@ a.bz-sector:hover img { transform: scale(1.04); }
   .bz-hero-media { margin-right: 0; }
   .bz-hero-media::before { right: 0; }
 }
+
+
+/* -------------------------------------------------------------------------
+   PHASE 1 — Chestnut visual system and homepage refresh
+   Preserve the established brand; introduce a lighter, editorial surface.
+   ------------------------------------------------------------------------- */
+:root {
+  --surface-soft: #F1F7F5;
+  --surface-mint: #E7F1EE;
+  --surface-white: #FFFFFF;
+  --ink-heading: #173B37;
+  --ink-muted: #586762;
+  --border-soft: #DCE8E4;
+  --shadow-soft: 0 18px 48px rgba(17, 61, 55, .09);
+  --shadow-card: 0 8px 24px rgba(17, 61, 55, .06);
+  --radius-editorial: 18px;
+}
+
+/* Homepage hero: light, confident and image-led without changing the page order. */
+.hero-home-redesign {
+  overflow: hidden;
+  padding: clamp(2.8rem, 5.4vw, 5.2rem) 0 clamp(2.8rem, 5vw, 4.6rem);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 7% 12%, rgba(0,108,103,.065), transparent 26rem),
+    linear-gradient(135deg, #F5F9F7 0%, #EDF5F2 100%);
+}
+.hero-home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(360px, .98fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4.5rem);
+}
+.hero-home-copy { max-width: 650px; padding-block: .5rem; }
+.hero-home-copy .eyebrow {
+  color: var(--red);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+}
+.hero-home-copy h1 {
+  max-width: 12ch;
+  color: var(--ink-heading);
+  font-size: clamp(2.65rem, 4.7vw, 4.35rem);
+  font-weight: 750;
+  letter-spacing: -.055em;
+  line-height: 1.035;
+  margin: 0 0 1.35rem;
+}
+.hero-home-copy .hero-highlight {
+  color: var(--teal);
+  font-weight: inherit;
+}
+.hero-home-copy .lead {
+  max-width: 54ch;
+  color: var(--ink-muted);
+  font-size: clamp(1.02rem, 1.25vw, 1.15rem);
+  line-height: 1.72;
+  margin: 0 0 1.65rem;
+}
+.hero-home-copy .btn-row { gap: .8rem; }
+.hero-home-copy .btn-primary {
+  min-height: 48px;
+  padding-inline: 1.35rem;
+  box-shadow: 0 7px 18px rgba(210,60,60,.18);
+}
+.hero-home-copy .btn-ghost {
+  min-height: 48px;
+  color: var(--teal-deep);
+  border: 1px solid rgba(0,108,103,.3);
+  background: rgba(255,255,255,.58);
+}
+.hero-home-copy .btn-ghost:hover { background: #fff; border-color: var(--teal); }
+.hero-proof {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 1.5rem 0 0;
+  color: #687772;
+  font-size: .86rem;
+  font-weight: 600;
+}
+.hero-proof-mark {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 4px rgba(210,60,60,.1);
+}
+
+/* Audience selector becomes a refined white panel with the existing Nairobi image. */
+.paths-home-redesign {
+  overflow: hidden;
+  padding: 0;
+  color: var(--ink);
+  background: var(--surface-white);
+  border: 1px solid rgba(0,108,103,.1);
+  border-radius: var(--radius-editorial);
+  box-shadow: var(--shadow-soft);
+}
+.paths-home-redesign::before { display: none; }
+.paths-home-image {
+  position: relative;
+  height: clamp(145px, 17vw, 205px);
+  overflow: hidden;
+  background: var(--surface-mint);
+}
+.paths-home-image::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(0deg, rgba(12,49,45,.26), transparent);
+}
+.paths-home-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+.paths-home-body { padding: 1.45rem clamp(1.2rem, 2vw, 1.8rem) 1.1rem; }
+.paths-home-redesign .paths-kicker {
+  color: var(--red);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin: 0 0 .35rem;
+}
+.paths-home-redesign .paths-title {
+  color: var(--ink-heading);
+  font-family: var(--font-display);
+  font-size: clamp(1.28rem, 1.8vw, 1.55rem);
+  font-weight: 750;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  margin: 0 0 .3rem;
+}
+.paths-home-redesign .paths-sub {
+  color: var(--ink-muted);
+  font-size: .88rem;
+  margin: 0 0 .65rem;
+}
+.paths-home-redesign ul { list-style: none; margin: 0; padding: 0; }
+.paths-home-redesign li { border-top: 1px solid var(--border-soft); }
+.paths-home-redesign li a {
+  display: grid;
+  grid-template-columns: 2rem minmax(0,1fr) auto;
+  align-items: center;
+  gap: .8rem;
+  color: var(--ink);
+  text-decoration: none;
+  padding: .72rem .25rem;
+  transition: background .18s ease, padding .18s ease;
+}
+.paths-home-redesign li a:hover {
+  padding-inline: .6rem;
+  background: #F2F8F6;
+}
+.paths-home-redesign .path-num {
+  color: var(--red);
+  font-family: var(--font-display);
+  font-size: .78rem;
+  font-weight: 800;
+  opacity: 1;
+}
+.paths-home-redesign .path-name {
+  color: var(--ink-heading);
+  font-size: .98rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.paths-home-redesign .path-desc {
+  color: #687772;
+  font-size: .79rem;
+  line-height: 1.35;
+  margin-top: .18rem;
+}
+.paths-home-redesign .path-arrow {
+  color: var(--red);
+  font-size: 1.2rem;
+}
+
+/* Bring the homepage's existing sections into one calmer visual language. */
+.chestnut-solutions { background: #fff; }
+.chestnut-solutions .section-head { max-width: 760px; margin-bottom: 2rem; }
+.chestnut-solutions .section-head .eyebrow,
+.partners-section .section-head .eyebrow { color: var(--red); }
+.chestnut-solutions .section-head h2,
+.partners-section .section-head h2 {
+  color: var(--ink-heading);
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  letter-spacing: -.04em;
+  line-height: 1.12;
+}
+.solution-feature {
+  border-color: var(--border-soft);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+.solution-feature:hover { box-shadow: var(--shadow-soft); }
+.solution-feature>img { height: 185px; }
+.solution-feature-content { padding: 1.25rem; }
+.solution-link-grid>a {
+  border-color: var(--border-soft);
+  border-radius: 11px;
+  box-shadow: none;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.solution-link-grid>a:hover {
+  background: var(--surface-soft);
+  border-color: rgba(0,108,103,.32);
+  transform: translateY(-2px);
+}
+
+/* Partner section: quieter backdrop and more consistent logo presentation. */
+.partners-section {
+  background: var(--surface-soft);
+  padding-block: clamp(2.8rem, 5vw, 4.4rem);
+}
+.partners-section .section-head { max-width: 760px; }
+.partners-section .section-head p:not(.eyebrow) { color: var(--ink-muted); }
+.partner-logo {
+  height: 96px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(17,61,55,.035);
+}
+
+/* Advisory section becomes lighter and more editorial; no content is removed. */
+.advisory-services-band {
+  background: #EAF3F0 !important;
+  color: var(--ink);
+}
+.advisory-services-band h2 { color: var(--ink-heading) !important; }
+.advisory-services-band .eyebrow { color: var(--red) !important; }
+.advisory-services-band .split > div:first-child > p:not(.eyebrow) { color: var(--ink-muted) !important; }
+.advisory-services-band .adv { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+.advisory-services-band .adv a {
+  display: block;
+  padding: 1.1rem 1.15rem;
+  color: var(--ink);
+  background: rgba(255,255,255,.82);
+  border: 1px solid rgba(0,108,103,.1);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.advisory-services-band .adv a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0,108,103,.3);
+  box-shadow: var(--shadow-card);
+}
+.advisory-services-band .adv strong { color: var(--ink-heading); font-size: 1rem; }
+.advisory-services-band .adv p { color: var(--ink-muted) !important; font-size: .88rem; margin: .35rem 0 0; line-height: 1.5; }
+
+/* Testimonials and editorial content: less visual weight, clearer hierarchy. */
+.testimonials-section { background: #fff; }
+.testimonials-section .section-head h2,
+.homepage-questions .split > div:first-child h2,
+.homepage-blog .section-head h2 { color: var(--ink-heading); letter-spacing: -.035em; }
+.testimonial-card {
+  border-color: var(--border-soft);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(17,61,55,.045);
+}
+.homepage-blog { background: var(--surface-soft); border-top: 0; }
+.home-blog-card {
+  border-color: var(--border-soft);
+  border-radius: 13px;
+  box-shadow: 0 6px 20px rgba(17,61,55,.045);
+}
+.home-blog-image { background: var(--surface-mint); }
+.home-blog-body { padding: 1.35rem; }
+.home-blog-body h3 { color: var(--ink-heading); letter-spacing: -.02em; }
+.home-blog-body p { line-height: 1.6; }
+
+/* Responsive behaviour: preserve a comfortable, uncluttered mobile hero. */
+@media (max-width: 899px) {
+  .hero-home-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-home-copy { max-width: 760px; }
+  .hero-home-copy h1 { max-width: 13ch; font-size: clamp(2.45rem, 7vw, 3.65rem); }
+  .paths-home-redesign { max-width: 720px; width: 100%; }
+  .paths-home-image { height: clamp(145px, 32vw, 210px); }
+}
+@media (max-width: 640px) {
+  .hero-home-redesign { padding-block: 2.2rem 2.5rem; }
+  .hero-home-grid { gap: 1.65rem; }
+  .hero-home-copy h1 { font-size: clamp(2.25rem, 10vw, 3rem); line-height: 1.06; }
+  .hero-home-copy .lead { font-size: 1rem; line-height: 1.62; }
+  .hero-home-copy .btn-row { display: grid; grid-template-columns: 1fr; }
+  .hero-home-copy .btn-row .btn { width: 100%; justify-content: center; }
+  .hero-proof { align-items: flex-start; font-size: .8rem; }
+  .paths-home-body { padding: 1.15rem 1rem .85rem; }
+  .paths-home-redesign li a { grid-template-columns: 1.65rem minmax(0,1fr) auto; gap: .55rem; padding: .68rem .1rem; }
+  .paths-home-redesign .path-name { font-size: .94rem; }
+  .paths-home-redesign .path-desc { font-size: .76rem; }
+  .advisory-services-band .adv { grid-template-columns: 1fr; }
+  .solution-featured { grid-template-columns: 1fr; }
+  .solution-feature>img { height: 190px; }
+  .solution-groups { grid-template-columns: 1fr; gap: 1.7rem; }
+  .solution-link-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paths-home-redesign li a, .solution-feature, .solution-link-grid>a,
+  .advisory-services-band .adv a { transition: none; }
+}
