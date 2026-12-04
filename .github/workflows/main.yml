@@ -1,4 +1,4 @@
-name: Deploy Chestnut Preview # Redeploy restored v1
+name: Deploy Chestnut Preview # Phase 2 audience pages
 
 on:
   push:
