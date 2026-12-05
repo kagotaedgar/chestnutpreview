@@ -587,7 +587,7 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
   <div class="hero-home-copy">
     <p class="eyebrow">The Insurance Experts <span aria-hidden="true">&middot;</span> Nairobi, Kenya</p>
     <h1>Protecting what matters.<br><span class="hero-highlight">Securing what comes next.</span></h1>
-    <p class="lead">From personal protection to complex corporate risks, we help you make smarter insurance and financial decisions—with clear advice, suitable options and support beyond purchase.</p>
+    <p class="lead">From personal protection to complex corporate risks, we help you make smarter insurance and financial decisions, with clear advice, suitable options and support beyond purchase.</p>
     <div class="btn-row"><a class="btn btn-primary" href="/insurance-solutions/">Explore Insurance Solutions</a><a class="btn btn-ghost" href="${esc(consultationLink())}">Talk to an Expert</a></div>
     <p class="hero-proof"><span class="hero-proof-mark" aria-hidden="true"></span>Independent insurance advice, grounded in the Kenyan market.</p>
   </div>
