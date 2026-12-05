@@ -1923,3 +1923,46 @@ a.bz-sector:hover img { transform: scale(1.04); }
 .home-blog-body .blog-read span { color: var(--red); transition: transform .2s ease; }
 .home-blog-body .blog-read:hover span { transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) { .home-blog-card, .home-blog-image img, .home-blog-body .blog-read span { transition: none; } .home-blog-card:hover, .home-blog-card:hover .home-blog-image img { transform: none; } }
+
+
+/* Homepage closing CTA and responsive footer hierarchy. */
+.homepage-closing-cta { position: relative; overflow: hidden; background: var(--red); color: var(--white); }
+.homepage-closing-cta-inner { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(220px,.65fr); gap: 2rem; align-items: center; }
+.homepage-closing-copy { max-width: 760px; }
+.homepage-closing-copy .eyebrow { color: var(--white); opacity: .86; }
+.homepage-closing-copy h2 { max-width: 20ch; margin: 0 0 .85rem; color: var(--white); font-size: clamp(2rem,3.5vw,3.1rem); line-height: 1.08; }
+.homepage-closing-copy > p:last-child { max-width: 65ch; margin: 0; color: rgba(255,255,255,.9); line-height: 1.7; }
+.homepage-closing-actions { display: flex; flex-direction: column; align-items: stretch; gap: .75rem; max-width: 260px; }
+.homepage-closing-actions .btn { justify-content: center; min-height: 48px; }
+.homepage-closing-actions .btn-primary { border-color: var(--white); background: var(--white); color: var(--red); }
+.homepage-closing-actions .btn-primary:hover { background: var(--white); color: var(--teal); }
+.homepage-closing-actions .btn-light { border-color: var(--white); color: var(--white); background: transparent; }
+.site-footer .wrap { max-width: 1440px; }
+.foot-grid { align-items: start; }
+.foot-brand { min-width: 0; }
+.foot-brand p { line-height: 1.7; }
+.site-footer h2 { line-height: 1.4; }
+.site-footer li { line-height: 1.45; }
+.site-footer a { text-underline-offset: 3px; }
+.site-footer a:hover { text-decoration-color: var(--red); }
+.foot-legal { grid-template-columns: minmax(0,1fr) auto; align-items: start; line-height: 1.55; }
+@media (min-width: 760px) and (max-width: 1299px) {
+  .foot-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .foot-brand { grid-column: 1 / -1; max-width: 760px; }
+}
+@media (min-width: 1300px) {
+  .foot-grid { grid-template-columns: minmax(230px,1.5fr) repeat(5,minmax(0,1fr)); gap: 1.25rem; }
+}
+@media (max-width: 759px) {
+  .homepage-closing-cta-inner { grid-template-columns: minmax(0,1fr); gap: 1.4rem; }
+  .homepage-closing-actions { flex-direction: row; flex-wrap: wrap; max-width: none; }
+  .homepage-closing-actions .btn { flex: 1 1 180px; }
+  .foot-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.6rem 1rem; }
+  .foot-brand { grid-column: 1 / -1; }
+  .foot-legal { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 380px) {
+  .foot-grid { grid-template-columns: minmax(0,1fr); }
+  .foot-brand { grid-column: auto; }
+  .homepage-closing-actions { flex-direction: column; }
+}
