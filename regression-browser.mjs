@@ -116,16 +116,17 @@ try {
   await page.goto(siteBase + '/', { waitUntil: 'domcontentloaded' });
   await page.setViewportSize({ width: 390, height: 844 });
 
-  // Test each mobile navigation destination and verify the menu closes after selection.
-  const expectedMobileRoutes = ['/personal-insurance/', '/business-insurance-kenya/', '/financial-products/', '/insurance-advisory-services/', '/insurance-guides/', '/about/', '/contact-us/'];
+  // Mobile navigation groups expose the complete registered route inventory as real links.
+  const expectedMobileRoutes = ['/motor-insurance-kenya/', '/personal-insurance/', '/business-insurance-kenya/', '/financial-products/', '/insurance-advisory-services/', '/insurance-guides/', '/about/', '/contact-us/'];
   const navLinks = mobileMenu.locator('a');
-  assert.equal(await navLinks.count(), expectedMobileRoutes.length, 'mobile navigation should expose all expected destinations');
-  for (let i = 0; i < expectedMobileRoutes.length; i++) {
+  assert.ok(await navLinks.count() >= 50, 'mobile navigation should retain the registered page links');
+  for (const route of expectedMobileRoutes) {
+    const link = mobileMenu.locator('a[href="' + route + '"]').first();
+    assert.equal(await link.count(), 1, 'mobile navigation should include ' + route);
     await menuButton.click();
-    const link = navLinks.nth(i);
     await link.click();
     await page.waitForLoadState('domcontentloaded');
-    assert.equal(new URL(page.url()).pathname.replace('/chestnutpreview', ''), expectedMobileRoutes[i], 'mobile menu link should route correctly');
+    assert.equal(new URL(page.url()).pathname.replace('/chestnutpreview', ''), route, 'mobile menu link should route correctly');
     assert.equal(await page.locator('#mobile-menu').isVisible(), false, 'menu should close after navigation');
     await page.goto(siteBase + '/contact-us/', { waitUntil: 'domcontentloaded' });
   }
