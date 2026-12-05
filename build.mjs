@@ -746,8 +746,8 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
 
 
 
-<section class="section section-dark advisory-services-band" style="background-color:#006C67 !important;"><div class="wrap"><div class="split">
-  <div><p class="eyebrow">Advisory services</p><h2>Useful services for HR, Procurement, Finance and Admin teams</h2><p style="color:rgba(255,255,255,.85)">Ways we help you get more from your Insurance Program.</p></div>
+<section class="section section-dark advisory-services-band"><div class="wrap"><div class="split advisory-services-layout">
+  <div class="advisory-services-intro"><p class="eyebrow">Advisory services</p><h2>Practical support for the people managing your insurance programme</h2><p>Useful services for HR, Procurement, Finance and Admin teams — from reviewing existing cover to preparing for tenders and managing claims.</p><a class="advisory-services-link" href="/insurance-advisory-services/">Explore advisory services <span aria-hidden="true">→</span></a></div>
   <div class="adv">
     <a href="/insurance-portfolio-review/"><strong>Insurance portfolio review</strong><p>Find gaps, overlaps and outdated values before renewal.</p></a>
     <a href="/claims-assistance/"><strong>Claims assistance</strong><p>Prepare, submit and follow up a claim with confidence.</p></a>
