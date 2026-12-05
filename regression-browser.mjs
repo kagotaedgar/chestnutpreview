@@ -89,16 +89,6 @@ try {
       }
     }
   }
-  if (mobileOverflow.length) {
-    await page.setViewportSize({ width: 768, height: 850 });
-    await page.goto(siteBase + '/', { waitUntil: 'domcontentloaded' });
-    const offenders = await page.evaluate(() => Array.from(document.querySelectorAll('body *')).map(el => {
-      const r = el.getBoundingClientRect();
-      const cs = getComputedStyle(el);
-      return { tag: el.tagName, cls: typeof el.className === 'string' ? el.className : '', id: el.id, left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width), overflow: cs.overflowX };
-    }).filter(x => x.right > 769 || x.left < -1).sort((a,b) => b.right-a.right).slice(0,25));
-    console.log('HORIZONTAL_OVERFLOW_OFFENDERS', JSON.stringify(offenders));
-  }
   assert.deepEqual(mobileOverflow, [], 'pages should not have horizontal overflow at mobile/tablet widths');
 
   await page.goto(base, { waitUntil: 'networkidle' });
