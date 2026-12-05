@@ -91,7 +91,7 @@ try {
   }
   if (mobileOverflow.length) {
     await page.setViewportSize({width:320,height:850}); await page.goto(siteBase+'/',{waitUntil:'domcontentloaded'});
-    console.log('BODY_CHILDREN',JSON.stringify(await page.evaluate(()=>({body:Array.from(document.body.children).map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'',scroll:e.scrollWidth,client:e.clientWidth,rect:(()=>{const r=e.getBoundingClientRect();return{left:r.left,right:r.right,width:r.width}})()})),skip:(()=>{const e=document.querySelector('.skip');const r=e.getBoundingClientRect();return{position:getComputedStyle(e).position,left:r.left,right:r.right,scroll:document.body.scrollWidth}})()}))));
+    console.log('MAIN_SCROLLERS',JSON.stringify(await page.evaluate(()=>Array.from(document.querySelector('main').querySelectorAll('*')).map(e=>{const r=e.getBoundingClientRect();return{tag:e.tagName,cls:typeof e.className==='string'?e.className:'',id:e.id,scroll:e.scrollWidth,client:e.clientWidth,left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)};}).filter(x=>x.scroll>x.client+1).sort((a,b)=>b.scroll-a.scroll).slice(0,35))));
   }
   assert.deepEqual(mobileOverflow, [], 'pages should not have horizontal overflow at mobile/tablet widths');
 
