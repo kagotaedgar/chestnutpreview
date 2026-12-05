@@ -143,7 +143,31 @@ export function layout(page) {
   const ga = site.ga4Id
     ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(site.ga4Id)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(site.ga4Id)}');</script>`
     : '';
-  const navHtml = nav.map(([p, n]) => `<li><a href="${p}"${path.startsWith(p) && p !== '/' ? ' aria-current="page"' : ''}>${n}</a></li>`).join('');
+  const routeEntries = Array.from(registry.entries())
+    .filter(([p]) => p !== '/' && p !== '/404/' && p !== '/privacy/')
+    .sort((a, b) => a[1].label.localeCompare(b[1].label));
+  const groups = [
+    { id: 'insurance', label: 'Insurance', test: p => /motor-|medical-|business-|sme-|wiba-|liability|professional-indemnity|directors-officers|cyber-|marine-|goods-in-transit|engineering-|contractors-|machinery-|political-|key-person|event-|project-bonds|home-|travel-|group-life|personal-accident|airbnb/i.test(p) },
+    { id: 'serve', label: 'Who We Serve', test: p => /personal-insurance|employers-and-employee-benefits|professional-indemnity-and-specialty-risks|projects-and-engineering-insurance|insurance-by-industry|insurance-for-(hotels|schools|contractors|airbnb)/i.test(p) },
+    { id: 'advisory', label: 'Advisory', test: p => /advisory|portfolio-review|claims-assistance|risk-assessment|tender-support|policy-contract-review|renewal-management|procurement-support|programme-management|employee-insurance-education/i.test(p) },
+    { id: 'investments', label: 'Investments', test: p => /financial-products|money-market-funds|savings-and-education|pension-and-retirement/i.test(p) },
+    { id: 'resources', label: 'Resources', test: p => /guide|checklist|insights|resources/i.test(p) },
+    { id: 'about', label: 'About', test: p => /about|contact-us|get-a-quote|privacy/i.test(p) }
+  ];
+  const assigned = new Set();
+  const grouped = groups.map(group => {
+    const items = routeEntries.filter(([p]) => !assigned.has(p) && group.test(p));
+    items.forEach(([p]) => assigned.add(p));
+    return { ...group, items };
+  });
+  // Keep every registered route discoverable even if a future page does not match a category.
+  const remaining = routeEntries.filter(([p]) => !assigned.has(p));
+  if (remaining.length) grouped[4].items.push(...remaining);
+  const navHtml = grouped.map(group => `<li class="nav-group" data-nav-group="${group.id}">
+    <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-panel-${group.id}">${group.label}<span class="nav-chevron" aria-hidden="true">⌄</span></button>
+    <div class="nav-dropdown" id="nav-panel-${group.id}" hidden><div class="nav-dropdown-inner"><p class="nav-dropdown-title">${group.label}</p><ul>${group.items.map(([p, item]) => `<li><a href="${p}"${path === p ? ' aria-current="page"' : ''}>${esc(item.label)}</a></li>`).join('')}</ul></div></div>
+  </li>`).join('');
+  const mobileNavHtml = grouped.map(group => `<li class="mobile-nav-group"><h2>${group.label}</h2><ul>${group.items.map(([p, item]) => `<li><a href="${p}"${path === p ? ' aria-current="page"' : ''}>${esc(item.label)}</a></li>`).join('')}</ul></li>`).join('');
   const mobileBar = `<div class="mobile-bar"><a class="btn btn-primary" href="/get-a-quote/">Get a quote</a>${
     site.whatsapp ? `<a class="btn btn-light" href="${esc(waLink())}" rel="noopener">WhatsApp</a>` : site.phone ? `<a class="btn btn-light" href="${esc(telLink())}">Call</a>` : `<a class="btn btn-light" href="/contact-us/">Contact</a>`
   }</div>`;
@@ -197,11 +221,11 @@ ${ga}
       <img class="brand-logo" src="/images/chestnut-logo-correct.png" alt="Chestnut Insurance Agency" width="400" height="120" loading="eager" decoding="async">
     </a>
     <nav aria-label="Primary"><ul class="nav-list">${navHtml}</ul></nav>
-    <a class="btn btn-primary nav-cta" href="/get-a-quote/">Get a quote</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    <a class="btn btn-primary nav-cta" href="/get-a-quote/">Get a Quote</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu"><span aria-hidden="true">☰</span><span class="menu-label">Menu</span></button>
   </div>
 </div>
-<div class="mobile-menu" id="mobile-menu"><div class="wrap"><ul>${nav.map(([p, n]) => `<li><a href="${p}">${n}</a></li>`).join('')}</ul></div></div>
+<div class="mobile-menu" id="mobile-menu" hidden><div class="wrap"><ul class="mobile-nav-list">${mobileNavHtml}</ul><a class="btn btn-primary mobile-menu-quote" href="/get-a-quote/">Get a Quote</a></div></div>
 </header>
 <main id="main">
 ${body}
