@@ -624,17 +624,24 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
       <a href="/contractors-all-risks-insurance-kenya/"><span class="sg-icon">⚒</span><span><strong>Contractors All Risks</strong><small>Construction projects and third parties.</small></span><b aria-hidden="true">›</b></a>
       <a href="/marine-insurance-kenya/"><span class="sg-icon">≋</span><span><strong>Marine Cargo</strong><small>Import cover for sea, air and road.</small></span><b aria-hidden="true">›</b></a>
       <a href="/professional-indemnity-insurance-kenya/"><span class="sg-icon">▤</span><span><strong>Professional Indemnity &amp; Cyber</strong><small>Professional errors and digital risks.</small></span><b aria-hidden="true">›</b></a>
-      <a href="/business-property-insurance/"><span class="sg-icon">⌂</span><span><strong>AirBnB Package</strong><small>Cover for short-stay rental properties.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/insurance-for-airbnb-kenya/"><span class="sg-icon">⌂</span><span><strong>AirBnB Package</strong><small>Insurance considerations for short-stay rental properties.</small></span><b aria-hidden="true">›</b></a>
     </div></div>
     <div class="solution-group"><h3>For individuals and families</h3><div class="solution-link-grid">
       <a href="/travel-insurance-kenya/"><span class="sg-icon">✈</span><span><strong>Travel Insurance</strong><small>Medical, trip and baggage cover.</small></span><b aria-hidden="true">›</b></a>
       <a href="/home-insurance-kenya/"><span class="sg-icon">⌂</span><span><strong>Home Insurance</strong><small>Your house, contents and valuables.</small></span><b aria-hidden="true">›</b></a>
       <a href="/medical-insurance-kenya/"><span class="sg-icon">＋</span><span><strong>Medical Insurance</strong><small>Health cover for you and your family.</small></span><b aria-hidden="true">›</b></a>
-      <a href="/group-life-insurance-kenya/"><span class="sg-icon">♧</span><span><strong>Life Insurance</strong><small>Financial protection for your family.</small></span><b aria-hidden="true">›</b></a>
-      <a href="/money-market-funds-kenya/"><span class="sg-icon">◉</span><span><strong>Money Market Funds</strong><small>Investment and savings opportunities.</small></span><b aria-hidden="true">›</b></a>
-      <a href="/pension-and-retirement-planning-kenya/"><span class="sg-icon">⌛</span><span><strong>Pensions &amp; Annuities</strong><small>Prepare for retirement and future income.</small></span><b aria-hidden="true">›</b></a>
     </div></div>
   </div>
+</div></section>
+
+<section class="section section-warm homepage-financial-path"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Financial planning</p><h2>Plan for the goals beyond insurance</h2><p class="lead">Explore savings, education and retirement planning separately from insurance. Product providers, terms, fees and risks should be understood before making a decision.</p></div>
+  <div class="solution-link-grid">
+    <a href="/money-market-funds-kenya/"><span class="sg-icon">◉</span><span><strong>Money Market Funds</strong><small>Explore money market fund information and provider options.</small></span><b aria-hidden="true">›</b></a>
+    <a href="/savings-and-education-plans-kenya/"><span class="sg-icon">▤</span><span><strong>Savings &amp; Education Plans</strong><small>Plan towards education and longer-term savings goals.</small></span><b aria-hidden="true">›</b></a>
+    <a href="/pension-and-retirement-planning-kenya/"><span class="sg-icon">⌛</span><span><strong>Pensions &amp; Retirement</strong><small>Explore retirement planning and future income options.</small></span><b aria-hidden="true">›</b></a>
+  </div>
+  <p style="margin-top:1.25rem"><a class="btn btn-ghost" href="/financial-products/">Explore financial planning</a></p>
 </div></section>
 
 <section class="section partners-section"><div class="wrap">
