@@ -1684,3 +1684,57 @@ a.bz-sector:hover img { transform: scale(1.04); }
   .home-audience-card > img { aspect-ratio: 1.05; }
 }
 @media (prefers-reduced-motion: reduce) { .home-audience-card { transition: none; } }
+
+
+/* Homepage insurance discovery navigation and product group hierarchy. */
+.home-product-nav {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .75rem;
+  margin: 0 0 2rem;
+}
+.home-product-nav a {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: .7rem;
+  padding: .85rem 1rem;
+  color: var(--teal);
+  background: var(--white);
+  border: 1px solid var(--teal-24);
+  border-radius: 9px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background .16s ease, border-color .16s ease;
+}
+.home-product-nav a:hover, .home-product-nav a:focus-visible {
+  background: var(--teal-06);
+  border-color: var(--teal);
+}
+.home-product-nav a > span {
+  color: var(--red);
+  font: 700 .7rem var(--font-mono);
+}
+.home-product-nav a > b {
+  margin-left: auto;
+  color: var(--red);
+  font-size: 1.1rem;
+}
+.solution-group[id] { scroll-margin-top: 96px; }
+.solution-group-specialist {
+  grid-column: 1 / -1;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--teal-24);
+}
+.solution-group-specialist .solution-link-grid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+@media (max-width: 760px) {
+  .home-product-nav { grid-template-columns: 1fr; gap: .55rem; }
+  .home-product-nav a { min-height: 50px; }
+  .solution-group-specialist .solution-link-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 520px) {
+  .solution-group-specialist .solution-link-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .home-product-nav a { transition: none; } }
