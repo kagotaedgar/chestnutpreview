@@ -669,14 +669,19 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
   </div>
 </div></section>
 <section class="section popular-covers-section chestnut-solutions"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">Our insurance solutions</p><h2>Insurance for the way you live and work in Kenya</h2><p class="lead">Compare cover from Kenyan insurers with an advisor who explains the terms and stays with you at claim time.</p></div>
+  <div class="section-head"><p class="eyebrow">Our insurance solutions</p><h2>Insurance for the way you live and work in Kenya</h2><p class="lead">Choose a starting point below. We’ll help you compare suitable cover, understand the terms and get support beyond purchase.</p></div>
+  <nav class="home-product-nav" aria-label="Browse insurance product categories">
+    <a href="#personal-products"><span>01</span> Personal insurance <b aria-hidden="true">↓</b></a>
+    <a href="#business-products"><span>02</span> Business &amp; commercial <b aria-hidden="true">↓</b></a>
+    <a href="#specialist-products"><span>03</span> Specialist &amp; engineering <b aria-hidden="true">↓</b></a>
+  </nav>
   <div class="solution-featured">
     <a class="solution-feature" href="/motor-insurance-kenya/"><img src="/images/site/motor.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async"><div class="solution-feature-content"><span class="solution-icon" aria-hidden="true">🚘</span><div><h3>Motor Insurance</h3><p>Private, commercial, PSV and fleet cover.</p><span class="solution-link">Explore cover <span aria-hidden="true">→</span></span></div></div></a>
     <a class="solution-feature" href="/medical-insurance-kenya/"><img src="/images/site/medical.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async"><div class="solution-feature-content"><span class="solution-icon" aria-hidden="true">♡</span><div><h3>Medical Insurance</h3><p>Individual, family and group cover for hospital and outpatient care.</p><span class="solution-link">Explore cover <span aria-hidden="true">→</span></span></div></div></a>
     <a class="solution-feature" href="/business-insurance-kenya/"><img src="/images/site/business.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async"><div class="solution-feature-content"><span class="solution-icon" aria-hidden="true">▦</span><div><h3>Business Insurance</h3><p>Property, liability, equipment, stock and people in one programme.</p><span class="solution-link">Explore cover <span aria-hidden="true">→</span></span></div></div></a>
   </div>
   <div class="solution-groups">
-    <div class="solution-group"><h3>For employers and businesses</h3><div class="solution-link-grid">
+    <div class="solution-group" id="business-products"><h3>For employers and businesses</h3><div class="solution-link-grid">
       <a href="/wiba-insurance-kenya/"><span class="sg-icon">⌂</span><span><strong>WIBA</strong><small>Statutory work injury cover for employees.</small></span><b aria-hidden="true">›</b></a>
       <a href="/medical-insurance-kenya/group/"><span class="sg-icon">♧</span><span><strong>Group Medical &amp; Life</strong><small>Staff benefits for employers.</small></span><b aria-hidden="true">›</b></a>
       <a href="/contractors-all-risks-insurance-kenya/"><span class="sg-icon">⚒</span><span><strong>Contractors All Risks</strong><small>Construction projects and third parties.</small></span><b aria-hidden="true">›</b></a>
@@ -684,10 +689,16 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
       <a href="/professional-indemnity-insurance-kenya/"><span class="sg-icon">▤</span><span><strong>Professional Indemnity &amp; Cyber</strong><small>Professional errors and digital risks.</small></span><b aria-hidden="true">›</b></a>
       <a href="/insurance-for-airbnb-kenya/"><span class="sg-icon">⌂</span><span><strong>AirBnB Package</strong><small>Insurance considerations for short-stay rental properties.</small></span><b aria-hidden="true">›</b></a>
     </div></div>
-    <div class="solution-group"><h3>For individuals and families</h3><div class="solution-link-grid">
+    <div class="solution-group" id="personal-products"><h3>For individuals and families</h3><div class="solution-link-grid">
       <a href="/travel-insurance-kenya/"><span class="sg-icon">✈</span><span><strong>Travel Insurance</strong><small>Medical, trip and baggage cover.</small></span><b aria-hidden="true">›</b></a>
       <a href="/home-insurance-kenya/"><span class="sg-icon">⌂</span><span><strong>Home Insurance</strong><small>Your house, contents and valuables.</small></span><b aria-hidden="true">›</b></a>
       <a href="/medical-insurance-kenya/"><span class="sg-icon">＋</span><span><strong>Medical Insurance</strong><small>Health cover for you and your family.</small></span><b aria-hidden="true">›</b></a>
+    </div></div>
+    <div class="solution-group solution-group-specialist" id="specialist-products"><h3>Specialist and engineering risks</h3><div class="solution-link-grid">
+      <a href="/professional-indemnity-insurance-kenya/"><span class="sg-icon">▤</span><span><strong>Professional Indemnity</strong><small>Cover for claims arising from professional services.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/directors-officers-insurance-kenya/"><span class="sg-icon">◇</span><span><strong>Directors &amp; Officers</strong><small>Management liability for directors and officers.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/cyber-insurance-kenya/"><span class="sg-icon">⌘</span><span><strong>Cyber Insurance</strong><small>Support for cyber incidents and digital exposures.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/contractors-all-risks-insurance-kenya/"><span class="sg-icon">⚒</span><span><strong>Projects &amp; Engineering</strong><small>Construction, plant and project-related risks.</small></span><b aria-hidden="true">›</b></a>
     </div></div>
   </div>
 </div></section>
