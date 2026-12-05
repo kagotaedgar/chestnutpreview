@@ -1603,3 +1603,84 @@ a.bz-sector:hover img { transform: scale(1.04); }
   .home-credibility-grid > div { padding: .15rem 0 .85rem; border-right: 0; border-bottom: 1px solid var(--white-24); }
   .home-credibility-grid > div:last-child { border-bottom: 0; padding-bottom: 0; }
 }
+
+
+/* Homepage audience pathways — visual entry points following the partner strip. */
+.home-audience-paths { background: var(--white); }
+.home-audience-paths .section-head { max-width: 760px; margin-bottom: 2rem; }
+.home-audience-paths .section-head h2 { color: var(--teal); letter-spacing: -.04em; }
+.home-audience-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 1rem;
+}
+.home-audience-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--teal);
+  background: var(--white);
+  border: 1px solid var(--teal-24);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.home-audience-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--teal);
+  box-shadow: 0 12px 28px var(--teal-12);
+}
+.home-audience-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.25;
+  object-fit: cover;
+}
+.home-audience-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.15rem;
+}
+.home-audience-content small {
+  color: var(--red);
+  font: 700 .68rem var(--font-mono);
+  letter-spacing: .08em;
+}
+.home-audience-content strong {
+  margin-top: .5rem;
+  color: var(--teal);
+  font: 750 1.1rem/1.25 var(--font-display);
+}
+.home-audience-content > span {
+  margin-top: .45rem;
+  color: var(--teal);
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.home-audience-content b {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--teal);
+  font-size: .83rem;
+}
+.home-audience-content i { color: var(--red); font-size: 1.15rem; font-style: normal; }
+.home-audience-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .home-audience-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 520px) {
+  .home-audience-grid { grid-template-columns: 1fr 1fr; gap: .65rem; }
+  .home-audience-content { padding: .85rem; }
+  .home-audience-content strong { font-size: .96rem; }
+  .home-audience-content > span { font-size: .78rem; }
+  .home-audience-content b { font-size: .75rem; }
+  .home-audience-card > img { aspect-ratio: 1.05; }
+}
+@media (prefers-reduced-motion: reduce) { .home-audience-card { transition: none; } }
