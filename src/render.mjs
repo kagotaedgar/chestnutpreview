@@ -1,6 +1,11 @@
 import { site } from './config.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { business } from './products-business.mjs';
+import { personal } from './products-personal.mjs';
+import { specialBusiness } from './special-business.mjs';
+import { guides } from './guides.mjs';
+import { industries } from './industries.mjs';
 
 const cssVersion = createHash('sha256').update(readFileSync('public/styles.css')).digest('hex').slice(0, 12);
 
@@ -143,7 +148,16 @@ export function layout(page) {
   const ga = site.ga4Id
     ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(site.ga4Id)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(site.ga4Id)}');</script>`
     : '';
-  const routeEntries = Array.from(registry.entries())
+  const routeMap = new Map(Array.from(registry.entries()));
+  const addMenuData = (items) => items.forEach(item => {
+    if (item.path && !routeMap.has(item.path)) routeMap.set(item.path, {
+      label: item.label || item.h1 || item.title || item.path.replace(/^\\/+|\\/+$/g, '').replace(/[-/]+/g, ' '),
+      parent: item.parent || null,
+      blurb: item.lead || item.desc || ''
+    });
+  });
+  addMenuData([...business, ...personal, ...specialBusiness, ...guides, ...industries]);
+  const routeEntries = Array.from(routeMap.entries())
     .filter(([p]) => p !== '/' && p !== '/404/' && p !== '/privacy/')
     .sort((a, b) => a[1].label.localeCompare(b[1].label));
   const groups = [
