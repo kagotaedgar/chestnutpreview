@@ -1746,3 +1746,7 @@ a.bz-sector:hover img { transform: scale(1.04); }
   .home-product-nav a { min-width: 0; width: 100%; }
 }
 .home-product-nav, .home-product-nav a { min-width: 0; }
+
+@media (max-width: 800px) {
+  html, body { overflow-x: clip; }
+}
