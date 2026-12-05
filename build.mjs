@@ -703,6 +703,24 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
   </div>
 </div></section>
 
+<section class="home-motor-promo" aria-labelledby="home-motor-promo-title">
+  <div class="wrap home-motor-promo-inner">
+    <div class="home-motor-promo-copy">
+      <p class="eyebrow">A simpler way to compare</p>
+      <h2 id="home-motor-promo-title">Buying or renewing motor insurance?</h2>
+      <p>Get an indicative motor insurance estimate and compare available options from leading insurers in Kenya. See the premium breakdown before you decide.</p>
+      <a class="home-motor-promo-cta" href="/motor-insurance-calculator/">Calculate your motor premium <span aria-hidden="true">→</span></a>
+      <small>Estimates are indicative and subject to insurer underwriting, terms and confirmation.</small>
+    </div>
+    <div class="home-motor-promo-aside" aria-hidden="true">
+      <span class="home-motor-promo-number">01</span>
+      <span class="home-motor-promo-label">MOTOR INSURANCE</span>
+      <strong>Compare.<br>Understand.<br>Choose.</strong>
+      <span class="home-motor-promo-rule"></span>
+    </div>
+  </div>
+</section>
+
 <section class="section section-warm homepage-financial-path"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Financial planning</p><h2>Plan for the goals beyond insurance</h2><p class="lead">Explore savings, education and retirement planning separately from insurance. Product providers, terms, fees and risks should be understood before making a decision.</p></div>
   <div class="solution-link-grid">
