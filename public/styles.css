@@ -1884,3 +1884,21 @@ a.bz-sector:hover img { transform: scale(1.04); }
 .client-commitments-note { max-width: 78ch; margin: 1.2rem 0 0; color: var(--teal); font-size: .82rem; line-height: 1.5; opacity: .86; }
 @media (max-width: 980px) { .client-commitments-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 540px) { .client-commitments-grid { grid-template-columns: minmax(0,1fr); gap: .75rem; } .client-commitment-card { padding: 1.2rem; } }
+
+
+/* Homepage FAQ: readable editorial heading and comfortable accordion width. */
+.homepage-questions .wrap { max-width: 1040px; }
+.homepage-questions-heading { max-width: 760px; margin: 0 0 1.8rem; }
+.homepage-questions-heading h2 { max-width: 22ch; color: var(--teal); }
+.homepage-questions-heading .lead { max-width: 68ch; }
+.homepage-questions-content { max-width: 900px; }
+.homepage-questions .faq { display: grid; gap: .7rem; }
+.homepage-questions .faq details { border: 1px solid var(--teal-24); border-radius: 9px; background: var(--white); padding: 0 1.2rem; }
+.homepage-questions .faq summary { position: relative; padding: 1.1rem 2.2rem 1.1rem 0; color: var(--teal); font-weight: 700; line-height: 1.45; cursor: pointer; list-style: none; }
+.homepage-questions .faq summary::-webkit-details-marker { display: none; }
+.homepage-questions .faq summary::after { content: '+'; position: absolute; right: .15rem; top: 50%; transform: translateY(-50%); color: var(--red); font-size: 1.45rem; font-weight: 500; }
+.homepage-questions .faq details[open] summary::after { content: '−'; }
+.homepage-questions .faq details p { max-width: 78ch; margin: 0; padding: 0 0 1.15rem; color: var(--teal); line-height: 1.7; }
+.homepage-questions .faq summary:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.homepage-questions-contact { margin: 1.25rem 0 0; color: var(--teal); }
+.homepage-questions-contact a { color: var(--teal); font-weight: 700; text-decoration-color: var(--red); text-underline-offset: 3px; }
