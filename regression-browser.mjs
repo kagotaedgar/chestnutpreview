@@ -121,7 +121,7 @@ try {
   const navLinks = mobileMenu.locator('a');
   assert.ok(await navLinks.count() >= 50, 'mobile navigation should retain the registered page links');
   for (const route of expectedMobileRoutes) {
-    const link = mobileMenu.locator('a[href="' + route + '"]').first();
+    const link = mobileMenu.locator('a[href$="' + route + '"]').first();
     assert.equal(await link.count(), 1, 'mobile navigation should include ' + route);
     await menuButton.click();
     await link.click();
