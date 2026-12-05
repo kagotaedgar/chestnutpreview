@@ -723,12 +723,22 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
 
 <section class="section section-warm homepage-financial-path"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Financial planning</p><h2>Plan for the goals beyond insurance</h2><p class="lead">Explore savings, education and retirement planning separately from insurance. Product providers, terms, fees and risks should be understood before making a decision.</p></div>
-  <div class="solution-link-grid">
-    <a href="/money-market-funds-kenya/"><span class="sg-icon">◉</span><span><strong>Money Market Funds</strong><small>Explore money market fund information and provider options.</small></span><b aria-hidden="true">›</b></a>
-    <a href="/savings-and-education-plans-kenya/"><span class="sg-icon">▤</span><span><strong>Savings &amp; Education Plans</strong><small>Plan towards education and longer-term savings goals.</small></span><b aria-hidden="true">›</b></a>
-    <a href="/pension-and-retirement-planning-kenya/"><span class="sg-icon">⌛</span><span><strong>Pensions &amp; Retirement</strong><small>Explore retirement planning and future income options.</small></span><b aria-hidden="true">›</b></a>
+  <div class="home-financial-grid">
+    <a class="home-financial-card" href="/money-market-funds-kenya/">
+      <span class="home-financial-icon" aria-hidden="true">◉</span><span class="home-financial-index">01 / SAVINGS</span>
+      <strong>Money Market Funds</strong><p>Explore money market fund information and provider options.</p><span class="home-financial-link">Explore funds <b aria-hidden="true">→</b></span>
+    </a>
+    <a class="home-financial-card" href="/savings-and-education-plans-kenya/">
+      <span class="home-financial-icon" aria-hidden="true">▤</span><span class="home-financial-index">02 / LIFE GOALS</span>
+      <strong>Savings &amp; Education Plans</strong><p>Plan towards education and longer-term savings goals.</p><span class="home-financial-link">Explore plans <b aria-hidden="true">→</b></span>
+    </a>
+    <a class="home-financial-card" href="/pension-and-retirement-planning-kenya/">
+      <span class="home-financial-icon" aria-hidden="true">⌛</span><span class="home-financial-index">03 / RETIREMENT</span>
+      <strong>Pensions &amp; Retirement</strong><p>Explore retirement planning and future income options.</p><span class="home-financial-link">Explore retirement <b aria-hidden="true">→</b></span>
+    </a>
   </div>
-  <p style="margin-top:1.25rem"><a class="btn btn-ghost" href="/financial-products/">Explore financial planning</a></p>
+  <p class="home-financial-footnote">Financial products are distinct from insurance. Availability, provider arrangements, fees, terms and investment risks vary by product.</p>
+  <p class="home-financial-all"><a class="btn btn-ghost" href="/financial-products/">Explore financial planning</a></p>
 </div></section>
 
 
