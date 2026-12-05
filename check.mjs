@@ -108,7 +108,7 @@ for (const [page, guidePaths] of Object.entries(topicGuideCoverage)) {
   const file = path.join(DIST, page, 'index.html');
   if (!fs.existsSync(file)) { errs.push(`topic-cluster page missing: ${page}`); continue; }
   const html = fs.readFileSync(file, 'utf8');
-  for (const guide of guidePaths) { const relative = guide.replace(/^\\//, ''); if (!html.includes(`href="${guide}"`) && !html.includes(`href="${relative}"`)) errs.push(`topic-cluster guide link missing from ${page}: ${guide}`); }
+  for (const guide of guidePaths) { const relative = guide.startsWith('/') ? guide.slice(1) : guide; if (!html.includes(`href="${guide}"`) && !html.includes(`href="${relative}"`)) errs.push(`topic-cluster guide link missing from ${page}: ${guide}`); }
 }
 console.log(`Checked ${files.length} pages.`);
 console.log(`Image audit: ${imageAudit.total} images; ${imageAudit.missingDimensions} missing width/height; ${imageAudit.missingLoading} missing loading attribute (optimization review); ${imageAudit.missingAltAttribute} missing alt attribute; ${imageAudit.emptyAlt} decorative empty alt; ${imageAudit.informativeAlt} informative alt.`);
