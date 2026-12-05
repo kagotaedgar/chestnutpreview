@@ -608,7 +608,14 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
   </aside>
 </div></section>
 
-
+<section class="home-credibility" aria-label="How Chestnut works">
+  <div class="wrap home-credibility-grid">
+    <div><span class="credibility-index">01</span><strong>Advice before placement</strong><p>Understand your risks and options before choosing cover.</p></div>
+    <div><span class="credibility-index">02</span><strong>Multi-provider access</strong><p>Explore suitable terms from established Kenyan insurers.</p></div>
+    <div><span class="credibility-index">03</span><strong>Personal and corporate depth</strong><p>Support for households, professionals and organisations.</p></div>
+    <div><span class="credibility-index">04</span><strong>Claims advocacy</strong><p>Practical guidance and follow-up when you need to claim.</p></div>
+  </div>
+</section>
 
 <section class="section popular-covers-section chestnut-solutions"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Our insurance solutions</p><h2>Insurance for the way you live and work in Kenya</h2><p class="lead">Compare cover from Kenyan insurers with an advisor who explains the terms and stays with you at claim time.</p></div>
