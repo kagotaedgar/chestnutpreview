@@ -1755,3 +1755,9 @@ a.bz-sector:hover img { transform: scale(1.04); }
 .partners-section { contain: paint; }
 
 .home-product-nav a { box-sizing: border-box; }
+
+@media (max-width: 800px) {
+  .solution-group-specialist .solution-link-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .solution-group-specialist .solution-link-grid > a { min-width: 0; }
+  .solution-group-specialist .solution-link-grid > a > span:nth-child(2) { min-width: 0; }
+}
