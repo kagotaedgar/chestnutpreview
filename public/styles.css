@@ -1872,3 +1872,15 @@ a.bz-sector:hover img { transform: scale(1.04); }
   .advisory-services-link span, .advisory-services-band .adv a { transition: none; }
   .advisory-services-band .adv a:hover { transform: none; }
 }
+
+
+/* Homepage service commitments: factual, non-testimonial presentation. */
+.testimonials-section { background: var(--teal-06); }
+.client-commitments-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; }
+.client-commitment-card { min-width: 0; padding: 1.45rem; border: 1px solid var(--teal-24); border-top: 4px solid var(--red); border-radius: 10px; background: var(--white); }
+.client-commitment-number { display: inline-block; margin-bottom: 1.1rem; color: var(--red); font: 700 .75rem var(--font-mono); letter-spacing: .08em; }
+.client-commitment-card h3 { margin: 0 0 .65rem; color: var(--teal); font-size: 1.18rem; line-height: 1.3; }
+.client-commitment-card p { margin: 0; color: var(--teal); font-size: .94rem; line-height: 1.6; }
+.client-commitments-note { max-width: 78ch; margin: 1.2rem 0 0; color: var(--teal); font-size: .82rem; line-height: 1.5; opacity: .86; }
+@media (max-width: 980px) { .client-commitments-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 540px) { .client-commitments-grid { grid-template-columns: minmax(0,1fr); gap: .75rem; } .client-commitment-card { padding: 1.2rem; } }
