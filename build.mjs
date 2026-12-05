@@ -584,7 +584,18 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
     ['Are the motor insurance calculator results final premiums?', 'No. Calculator results are indicative estimates. The final premium, cover, excesses and conditions are confirmed by the insurer after reviewing the vehicle and proposal details.'],
     ['Does Chestnut also offer savings and investment products?', 'We provide information and access to selected financial planning options, including money market funds, savings and education plans, and retirement planning. These are distinct from insurance; provider terms, fees, risks and eligibility vary.']
   ];
-  const latest = guides.slice(0, 4).map((g) => g.path);
+  const latest = [...guides]
+    .map((guide, index) => ({ guide, index, published: Date.parse(guide.publishedAt || '') }))
+    .sort((a, b) => {
+      const aHasDate = Number.isFinite(a.published);
+      const bHasDate = Number.isFinite(b.published);
+      if (aHasDate && bHasDate) return b.published - a.published;
+      if (aHasDate) return -1;
+      if (bHasDate) return 1;
+      return a.index - b.index;
+    })
+    .slice(0, 3)
+    .map(({ guide }) => guide.path);
   const body = `
 <section class="hero hero-home-redesign"><div class="wrap hero-home-grid">
   <div class="hero-home-copy">
@@ -806,7 +817,7 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
   <p class="homepage-questions-contact">Still have a question? <a href="/contact-us/">Talk to our team</a>.</p>
 </div></section>
 <section class="section homepage-blog" id="blog-preview"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">Our Blog</p><h2>Insurance insights for Kenyan businesses, professionals and households</h2><p class="lead">Practical guides to help you understand insurance and make informed decisions.</p><p><a class="textlink" href="/insurance-guides/">Explore all articles</a></p></div>
+  <div class="section-head"><p class="eyebrow">Knowledge and insights</p><h2>Latest insurance guides</h2><p class="lead">Practical information for Kenyan businesses, professionals and households — to help you understand risks, cover and the questions worth asking.</p><p><a class="textlink" href="/insurance-guides/">Browse all insurance guides <span aria-hidden="true">→</span></a></p></div>
   <div class="home-blog-grid">
     ${latest.slice(0,3).map((p) => { const g=guides.find((g) => g.path === p); const imageFor=(category)=>category === "Motor" ? "/images/site/motor.jpg" : category === "Employers" ? "/images/site/business.jpg" : category === "Professionals" ? "/images/site/individuals.jpg" : category === "Marine" ? "/images/site/marine.jpg" : category === "Medical" ? "/images/site/medical.jpg" : category === "Travel" ? "/images/site/travel.jpg" : category === "Claims" ? "/images/site/claims.jpg" : category === "SMEs" ? "/images/site/business.jpg" : "/images/site/wealth.jpg"; return `<article class="home-blog-card"><a class="home-blog-image" href="${g.path}"><img src="${imageFor(g.category)}" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="blog-category">${esc(g.category)}</span></a><div class="home-blog-body"><h3><a href="${g.path}">${esc(g.h1)}</a></h3><p>${esc(g.desc)}</p><a class="blog-read" href="${g.path}">Read article <span aria-hidden="true">→</span></a></div></article>`; }).join("")} 
   </div>
