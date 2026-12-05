@@ -151,7 +151,7 @@ export function layout(page) {
   const routeMap = new Map(Array.from(registry.entries()));
   const addMenuData = (items) => items.forEach(item => {
     if (item.path && !routeMap.has(item.path)) routeMap.set(item.path, {
-      label: item.label || item.h1 || item.title || item.path.replace(/^\\/+|\\/+$/g, '').replace(/[-/]+/g, ' '),
+      label: item.label || item.h1 || item.title || item.path.split('/').filter(Boolean).join(' ').replaceAll('-', ' '),
       parent: item.parent || null,
       blurb: item.lead || item.desc || ''
     });
