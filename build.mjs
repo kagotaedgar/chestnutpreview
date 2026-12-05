@@ -576,10 +576,13 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
 {
   const featured = ['/professional-indemnity-insurance-kenya/', '/wiba-insurance-kenya/',  '/business-property-insurance/fire/', '/contractors-all-risks-insurance-kenya/', '/cyber-insurance-kenya/', '/directors-officers-insurance-kenya/', '/marine-insurance-kenya/', '/goods-in-transit-insurance-kenya/', '/medical-insurance-kenya/group/'];
   const faqs = [
-    ['What does an insurance agency do?', 'We advise you on the cover you need, collect the information insurers require, approach suitable insurers for terms and support you with renewals and claims. The policy itself is issued by the insurer.'],
-    ['What insurance does my business need?', 'It depends on what you own, who you employ and what you do. Most employers need work injury cover (WIBA), most businesses with premises need property cover and many need liability cover. A short review will give you a clear list.'],
-    ['Do you only work with businesses?', 'No. Our depth is in business and specialist cover, and we also arrange motor, medical, travel, home and personal accident insurance for individuals and families.'],
-    ['Can you help with a claim?', 'Yes. We help you understand your policy, prepare documents and follow up with the insurer. We cannot promise a settlement, since that depends on the policy and the facts of the loss.']
+    ['What does Chestnut Insurance Agency do?', 'We help individuals, families and organisations assess their insurance needs, explore available options from insurers and arrange cover. The insurer assesses the risk, confirms the terms and issues the policy.'],
+    ['What insurance does my business need?', 'That depends on your activities, assets, employees, contracts and risk exposures. Relevant options may include WIBA, property, business interruption, motor, marine or liability covers. We can review your circumstances and help identify covers to discuss with insurers.'],
+    ['Do you only work with businesses?', 'No. We assist businesses and professionals as well as individuals and families. Personal options include motor, medical, home and travel insurance, subject to insurer availability and underwriting.'],
+    ['Can Chestnut help me with a claim?', 'We can help you understand the policy requirements, organise supporting documents and follow up with the insurer. The insurer determines whether a claim is payable under the policy terms; we cannot guarantee a settlement.'],
+    ['How do I get an insurance quotation?', 'Share the type of cover you need and the relevant details through our quote request page. We may ask for additional information before approaching suitable insurers. Any quotation remains subject to the insurer’s assessment and final terms.'],
+    ['Are the motor insurance calculator results final premiums?', 'No. Calculator results are indicative estimates. The final premium, cover, excesses and conditions are confirmed by the insurer after reviewing the vehicle and proposal details.'],
+    ['Does Chestnut also offer savings and investment products?', 'We provide information and access to selected financial planning options, including money market funds, savings and education plans, and retirement planning. These are distinct from insurance; provider terms, fees, risks and eligibility vary.']
   ];
   const latest = guides.slice(0, 4).map((g) => g.path);
   const body = `
@@ -797,10 +800,11 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
 </div></section>
 <script>document.addEventListener('DOMContentLoaded',()=>{const root=document.querySelector('.testimonial-carousel');if(!root)return;const slides=[...root.querySelectorAll('.testimonial-slide')],dots=[...root.querySelectorAll('.testimonial-dots button')];let i=0,timer;function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),7000)}function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,k)=>{s.classList.toggle('is-active',k===i);s.setAttribute('aria-hidden',k===i?'false':'true')});dots.forEach((d,k)=>d.classList.toggle('is-active',k===i));restart()}root.querySelector('.testimonial-prev').addEventListener('click',()=>show(i-1));root.querySelector('.testimonial-next').addEventListener('click',()=>show(i+1));dots.forEach((d,k)=>d.addEventListener('click',()=>show(k)));root.addEventListener('mouseenter',()=>clearInterval(timer));root.addEventListener('mouseleave',restart);show(0);});</script>
 
-<section class="section section-warm homepage-questions" id="homepage-questions"><div class="wrap"><div class="split">
-  <div><p class="eyebrow">Questions</p><h2>Common questions</h2></div>
-  <div>${faqHtml(faqs)}</div>
-</div></div></section>
+<section class="section section-warm homepage-questions" id="homepage-questions"><div class="wrap">
+  <div class="homepage-questions-heading"><p class="eyebrow">A few helpful answers</p><h2>Common questions about working with Chestnut</h2><p class="lead">Understand how we help, what to expect when requesting a quotation and where insurance ends and financial planning begins.</p></div>
+  <div class="homepage-questions-content">${faqHtml(faqs)}</div>
+  <p class="homepage-questions-contact">Still have a question? <a href="/contact-us/">Talk to our team</a>.</p>
+</div></section>
 <section class="section homepage-blog" id="blog-preview"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Our Blog</p><h2>Insurance insights for Kenyan businesses, professionals and households</h2><p class="lead">Practical guides to help you understand insurance and make informed decisions.</p><p><a class="textlink" href="/insurance-guides/">Explore all articles</a></p></div>
   <div class="home-blog-grid">
