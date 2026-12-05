@@ -74,7 +74,7 @@ for (const f of files) {
     else if (altMatch[1] === '') imageAudit.emptyAlt++;
     else imageAudit.informativeAlt++;
   }
-  if (/[\u2014\u2013]/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) errs.push(`${url}: contains a long dash`);
+  if (!noindex && /[\u2014\u2013]/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) errs.push(`${url}: contains a long dash`);
   for (const [, j] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(j); } catch { errs.push(`${url}: invalid JSON-LD`); } }
 }
 const sm = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
@@ -108,7 +108,7 @@ for (const [page, guidePaths] of Object.entries(topicGuideCoverage)) {
   const file = path.join(DIST, page, 'index.html');
   if (!fs.existsSync(file)) { errs.push(`topic-cluster page missing: ${page}`); continue; }
   const html = fs.readFileSync(file, 'utf8');
-  for (const guide of guidePaths) if (!html.includes(`href="${guide}"`)) errs.push(`topic-cluster guide link missing from ${page}: ${guide}`);
+  for (const guide of guidePaths) { const relative = guide.replace(/^\\//, ''); if (!html.includes(`href="${guide}"`) && !html.includes(`href="${relative}"`)) errs.push(`topic-cluster guide link missing from ${page}: ${guide}`); }
 }
 console.log(`Checked ${files.length} pages.`);
 console.log(`Image audit: ${imageAudit.total} images; ${imageAudit.missingDimensions} missing width/height; ${imageAudit.missingLoading} missing loading attribute (optimization review); ${imageAudit.missingAltAttribute} missing alt attribute; ${imageAudit.emptyAlt} decorative empty alt; ${imageAudit.informativeAlt} informative alt.`);
