@@ -35,9 +35,8 @@ jobs:
           node build.mjs
           node github-preview.mjs
 
-      - name: Run site checks (baseline non-blocking)
+      - name: Run site checks
         run: node check.mjs
-        continue-on-error: true
 
       - name: Install Playwright
         run: |
