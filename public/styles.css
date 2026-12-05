@@ -1766,3 +1766,29 @@ a.bz-sector:hover img { transform: scale(1.04); }
   .solution-group-specialist .solution-link-grid { grid-template-columns: minmax(0,1fr); }
   .solution-group-specialist .solution-link-grid > a { grid-template-columns: 36px minmax(0,1fr) 12px; }
 }
+
+
+/* Homepage: why Chestnut and how the advisory process works. */
+.home-approach-section { background: var(--white); }
+.home-approach-heading { max-width: 760px; margin: 0 0 2.25rem; }
+.home-approach-heading h2 { color: var(--teal); }
+.home-approach-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; }
+.home-why-panel, .home-process-panel {
+  min-width: 0; padding: clamp(1.25rem,3vw,2.25rem);
+  border: 1px solid var(--teal-24); border-radius: 14px;
+  background: var(--white);
+}
+.home-process-panel { background: var(--teal-06); }
+.home-panel-kicker { margin: 0 0 .8rem; color: var(--red); font: 700 .7rem var(--font-mono); letter-spacing: .12em; }
+.home-why-panel h3, .home-process-panel h3 { margin: 0 0 1.4rem; color: var(--teal); font-size: 1.45rem; }
+.home-why-panel ul, .home-process-panel ol { display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.home-why-panel li, .home-process-panel li { display: grid; grid-template-columns: 2.1rem minmax(0,1fr); gap: .8rem; align-items: start; }
+.home-why-panel li > span, .home-process-panel li > span { color: var(--red); font: 700 .72rem var(--font-mono); padding-top: .18rem; }
+.home-why-panel li strong, .home-process-panel li strong { display: block; color: var(--teal); font-weight: 750; line-height: 1.3; }
+.home-why-panel li p, .home-process-panel li p { margin: .25rem 0 0; color: var(--teal); font-size: .9rem; line-height: 1.5; }
+@media (max-width: 760px) {
+  .home-approach-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 420px) {
+  .home-why-panel, .home-process-panel { padding: 1.1rem; }
+}
