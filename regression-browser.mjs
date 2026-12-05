@@ -120,6 +120,8 @@ try {
   const expectedMobileRoutes = ['/motor-insurance-kenya/', '/personal-insurance/', '/business-insurance-kenya/', '/financial-products/', '/insurance-advisory-services/', '/insurance-guides/', '/about/', '/contact-us/'];
   const navLinks = mobileMenu.locator('a');
   assert.ok(await navLinks.count() >= 50, 'mobile navigation should retain the registered page links');
+  const renderedMobileHrefs = await mobileMenu.locator('a').evaluateAll(links => links.map(link => ({ href: link.getAttribute('href'), text: link.textContent.trim() })));
+  console.log('MOBILE_NAV_RENDERED_LINKS', JSON.stringify({ page: page.url(), base: await page.locator('base').getAttribute('href'), links: renderedMobileHrefs }));
   for (const route of expectedMobileRoutes) {
     const linkIndex = await mobileMenu.locator('a').evaluateAll((links, expectedRoute) => {
       const normalize = (href) => {
