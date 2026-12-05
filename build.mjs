@@ -732,6 +732,31 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
 
 
 
+<section class="section home-approach-section"><div class="wrap">
+  <div class="home-approach-heading"><p class="eyebrow">The Chestnut difference</p><h2>Good insurance starts with good advice</h2><p class="lead">We help you understand the risks, compare suitable options and make informed decisions. Our role does not end when a policy is issued.</p></div>
+  <div class="home-approach-grid">
+    <article class="home-why-panel">
+      <p class="home-panel-kicker">WHY CHESTNUT</p>
+      <h3>A clearer way to arrange insurance</h3>
+      <ul>
+        <li><span>01</span><div><strong>Advice grounded in your needs</strong><p>Start with your circumstances, operations and risk exposures—not a one-size-fits-all product.</p></div></li>
+        <li><span>02</span><div><strong>Options from established insurers</strong><p>Explore available terms and understand the differences in cover, limits and exclusions.</p></div></li>
+        <li><span>03</span><div><strong>Support beyond placement</strong><p>Get practical assistance with policy questions, renewals and claims follow-up.</p></div></li>
+      </ul>
+    </article>
+    <article class="home-process-panel">
+      <p class="home-panel-kicker">HOW WE WORK</p>
+      <h3>Four steps. Clear decisions.</h3>
+      <ol>
+        <li><span>01</span><div><strong>Understand</strong><p>We learn what matters to you and identify the risks that need attention.</p></div></li>
+        <li><span>02</span><div><strong>Review and compare</strong><p>We approach suitable providers and review the available terms.</p></div></li>
+        <li><span>03</span><div><strong>Explain and arrange</strong><p>We walk you through the cover, conditions and costs before you decide.</p></div></li>
+        <li><span>04</span><div><strong>Stay involved</strong><p>We remain available for service, renewal guidance and claims assistance.</p></div></li>
+      </ol>
+    </article>
+  </div>
+</div></section>
+
 <section class="section testimonials-section"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Client experience</p><h2>What working with Chestnut should feel like</h2><p class="lead">Insurance advice built around clarity, responsiveness and practical support.</p></div>
   <div class="testimonial-carousel" aria-roledescription="carousel" aria-label="Client experience">
