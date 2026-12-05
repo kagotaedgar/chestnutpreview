@@ -417,7 +417,19 @@ hubPage({
   </div>
   <div class="advisory-hero-image"><img src="/images/website-generated/advisory-services-hero.jpg" alt="African HR professionals reviewing employee benefits and insurance together in a Nairobi office" width="1672" height="941" loading="eager" decoding="async"></div>
 </div></div></section>
-<section class="section advisory-services-section" id="advisory-services"><div class="wrap"><div class="advisory-services-heading"><h2>Nine ways we help</h2><p>Before you buy, at renewal and when a claim arises</p></div><div class="solution-cards advisory-service-cards">${services.map((s, i) => `<article class="solution-card advisory-service-card advisory-service-card-${i+1}"><span class="advisory-service-number" aria-hidden="true">${i+1}</span><h3><a href="${s.path}">${esc(s.label)}</a></h3><p>${esc(s.lead)}</p><a class="textlink" href="${s.path}">Learn more <span aria-hidden="true">→</span></a></article>`).join('')}</div></div></section>
+<section class="section advisory-services-section" id="advisory-services"><div class="wrap"><div class="advisory-services-heading"><h2>Nine ways we help</h2><p>Before you buy, at renewal and when a claim arises</p></div><div class="solution-cards advisory-service-cards">${services.map((s, i) => { const featured = ['review','claims','risk','tender'].includes(s.kind); const target = featured ? '#advisory-' + s.kind : s.path; return `<article class="solution-card advisory-service-card advisory-service-card-${i+1}"><span class="advisory-service-number" aria-hidden="true">${i+1}</span><h3><a href="${target}">${esc(s.label)}</a></h3><p>${esc(s.lead)}</p><a class="textlink" href="${target}">${featured ? 'Explore service' : 'Learn more'} <span aria-hidden="true">→</span></a></article>`; }).join('')}</div></div></section>
+<section class="section section-warm advisory-detail-section" aria-label="Core advisory services"><div class="wrap">
+  <div class="advisory-services-heading"><h2>How we support your organisation</h2><p>Four core services, explained in practical terms</p></div>
+  ${services.filter((s) => ['review','claims','risk','tender'].includes(s.kind)).map((s) => `<article class="advisory-detail" id="advisory-${s.kind}" style="padding:clamp(1.25rem,3vw,2.25rem);margin:0 0 1.25rem;background:#fff;border:1px solid #e6e8e8;border-radius:1rem">
+    <div class="split"><div><p class="eyebrow">Advisory service</p><h2>${esc(s.label)}</h2><p>${esc(s.lead)}</p><a class="btn btn-primary" href="${s.path}">Make an enquiry <span aria-hidden="true">→</span></a></div>
+    <div><h3>What we do</h3>${ul(s.does)}</div></div>
+    <div class="grid grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem;margin-top:1.5rem">
+      <div><h3>How it works</h3><ol class="steps" style="grid-template-columns:1fr">${s.steps.map(([h,t]) => `<li><h4>${esc(h)}</h4><p>${esc(t)}</p></li>`).join('')}</ol></div>
+      <div><h3>What to prepare</h3>${ul(s.need)}<h3>Important considerations</h3>${ul(s.limits)}</div>
+    </div>
+    ${s.faqs?.length ? `<div style="margin-top:1rem"><h3>Common question</h3>${faqHtml(s.faqs)}</div>` : ''}
+  </article>`).join('')}
+</div></section>
 ${ctaBand('Advice for the risks you actually face.', 'Tell us what you need help with and we will guide you through the next step.')}`;
   emit(p, layout({ path:p, title, desc, body, schema:[{ '@type':'CollectionPage', url:abs(p), name:title, description:desc }, crumbsSchema(trail)] }));
 }
