@@ -1,218 +1,152 @@
 # Chestnut Website — Page Architecture Audit
 
 **Repository:** `kagotaedgar/chestnutpreview`  
-**Branch reviewed:** `main`  
+**Branch:** `main`  
 **Audit date:** 5 December 2026  
-**Scope:** 53 generated HTML pages in `dist/`; the standalone motor calculator is also reviewed separately. This is an architecture recommendation, not an instruction to delete URLs.
+**Scope:** 53 generated customer-facing HTML routes, plus the standalone motor calculator.
 
 ## Executive assessment
 
-The site has 53 generated pages, but that number alone does not prove that it has too many. The more important issues are overlapping hubs, service pages that fragment a single advisory proposition, product pages that are not clearly grouped, and a homepage that should carry more of the conversion journey.
+The 53-page count does not mean every page is unnecessary. The structural problem is overlapping hubs, fragmented advisory services, unclear product grouping and a homepage that should carry more of the conversion journey.
 
-The recommended model is:
+Recommended principles:
+1. Make the homepage the primary conversion hero.
+2. Organise discovery around Personal, Business & Corporate, Financial Planning and Advisory.
+3. Keep product pages where they serve distinct buyer needs or search intent.
+4. Keep guides as supporting search content, not main-navigation destinations.
+5. Keep legal and functional pages outside the commercial navigation.
+6. Do not pursue an arbitrary target page count.
 
-1. **Homepage:** primary conversion hero and route into the right journey.
-2. **Four clear discovery areas:** Personal, Business & Corporate, Financial Planning, and Advisory.
-3. **Product pages:** retain where a product has a distinct buyer need, search intent or material coverage differences.
-4. **Guides:** retain as supporting search content, not as primary navigation destinations.
-5. **Utility pages:** quote, contact, privacy and CMS admin remain separate from the commercial navigation.
-
-Do not pursue an arbitrary target page count. A page should be consolidated only when its intent and useful content can be served better elsewhere.
-
-## Recommended navigation architecture
+## Proposed navigation
 
 - **Personal:** Motor, Medical, Home, Travel.
 - **Business & Corporate:** Business insurance, Property, Employee benefits, Professional & specialty risks, Engineering & projects, Marine & transit, Cyber.
 - **Financial Planning:** Money Market Funds, Savings & Education Plans, Pensions & Retirement.
-- **Advisory:** Insurance portfolio review, Business risk assessment, Claims assistance, Tender & RFQ support.
-- **Resources:** Guides and industry content.
+- **Advisory:** Portfolio review, Business risk assessment, Claims assistance, Tender & RFQ support.
+- **Resources:** Guides and useful industry content.
 - **About / Contact**
-- Persistent primary CTA: **Get a quote**. A secondary **Talk to an advisor** action should be available where appropriate.
+- Persistent CTA: **Get a quote**; secondary CTA: **Talk to an advisor**.
 
-The navigation labels are a proposed grouping, not necessarily new landing pages. The homepage should lead with the strongest commercial actions, not reproduce the entire sitemap.
+These are navigation groupings, not a requirement to create additional hub pages.
 
 ## URL-by-URL decision register
 
-Decision meanings:
-- **Retain — primary:** keep as a destination and make discoverable.
-- **Retain — SEO/support:** keep the URL and useful content, but do not give it equal prominence in main navigation.
-- **Consolidate:** merge genuinely overlapping content into a stronger destination; preserve the old URL through a relevant redirect only after content and SEO checks.
-- **Review:** decision depends on Search Console, analytics, backlinks, product availability or content verification.
-- **Utility:** retain for its functional purpose, not as a product-discovery page.
+**Primary** = prominent destination. **SEO/support** = retain URL/content, but not necessarily main navigation. **Consolidate** = merge unique content into a stronger destination; redirect only after SEO review. **Review** = needs search, backlink, availability or content evidence. **Utility** = retain for legal/functional purpose.
 
-| # | Current URL | Current role / observed purpose | Recommended decision | Proposed destination / treatment |
+| # | Current URL | Current role | Recommendation | Proposed treatment |
 |---:|---|---|---|---|
-| 1 | `/` | Homepage; broad brand and product discovery | **Retain — primary; strengthen** | Conversion-led homepage: clear proposition, quote/advisor CTAs, four discovery journeys, motor calculator entry, trust evidence and concise advisory introduction. |
-| 2 | `/personal-insurance/` | Personal insurance hub | **Retain — primary** | Personal hub for Motor, Medical, Home and Travel. Avoid duplicating full product explanations here. |
-| 3 | `/business-insurance-kenya/` | Main business insurance hub with cover categories, sectors, process and FAQs | **Retain — primary** | Main Business & Corporate hub. Clarify how SMEs and larger organisations find the right cover. |
-| 4 | `/sme-insurance-kenya/` | SME package and small-business risk page | **Consolidate / review** | Move its unique small-business examples, package explanation and FAQs into the business hub or a substantial SME section. Retain separate SEO page only if query/backlink evidence and unique content justify it. |
-| 5 | `/insurance-solutions/` | Broad solutions/audience directory | **Review; likely reposition** | Avoid a second generic product directory. Either make it a concise audience selector or remove it from primary navigation after checking inbound links and SEO value. |
-| 6 | `/insurance-advisory-services/` | Advisory services overview | **Retain — primary within Advisory; expand** | One substantial advisory page with detailed expandable sections for each service, deliverables, process, information needed and service-specific enquiry actions. |
-| 7 | `/insurance-portfolio-review/` | Standalone advisory service | **Consolidate** | Merge unique content into the portfolio-review section on `/insurance-advisory-services/`; redirect only after review of backlinks and search data. |
-| 8 | `/business-risk-assessment/` | Standalone advisory service | **Consolidate** | Merge into the business-risk-assessment section on the advisory page. |
-| 9 | `/claims-assistance/` | Standalone claims support service | **Consolidate / review** | Merge service proposition into Advisory. Keep claims guides as separate SEO resources. If this URL has valuable claims search traffic, retain a deeper supporting page. |
-| 10 | `/insurance-tender-support/` | Standalone tender/RFQ advisory service | **Consolidate** | Merge into Advisory with a detailed tender-support section and a clear enquiry route. |
-| 11 | `/financial-products/` | Hub for non-insurance financial products | **Retain — primary** | Separate financial planning area; do not mix with insurance navigation or imply products are issued/managed by Chestnut without confirmed authority/provider arrangements. |
-| 12 | `/money-market-funds-kenya/` | MMF information page | **Retain — SEO/support** | Keep under Financial Planning. Distinct search intent; verify distribution/authority disclosures before promotional claims. |
-| 13 | `/savings-and-education-plans-kenya/` | Savings and education plan information | **Retain — SEO/support; review disclosure** | Keep under Financial Planning. Confirm provider and intermediary role before promoting. |
-| 14 | `/pension-and-retirement-planning-kenya/` | Pension and annuity information | **Retain — SEO/support; review disclosure** | Keep under Financial Planning. Confirm provider and authority arrangements. |
-| 15 | `/motor-insurance-kenya/` | Main motor insurance page | **Retain — primary product** | Main Motor landing page; strong direct route to calculator and quote journey. |
-| 16 | `/motor-insurance-kenya/private-car/` | Private car motor subpage | **Retain — SEO/support** | Keep as a specific private-car intent page; link to calculator and main Motor page. No need for a separate main-navigation item. |
-| 17 | `/motor-insurance-kenya/commercial-fleet/` | Commercial fleet page | **Retain — SEO/support** | Keep for fleet/commercial buyer intent; route to an advisor or fleet enquiry rather than consumer calculator if not supported. |
-| 18 | `/motor-insurance-kenya/psv/` | PSV/taxi motor page | **Retain — SEO/support** | Keep as a distinct vehicle-use page; not a top-level navigation item. |
-| 19 | `/medical-insurance-kenya/` | Main medical insurance page | **Retain — primary product** | Medical landing page with individual/family and group pathways. |
-| 20 | `/medical-insurance-kenya/individual-family/` | Individual and family medical page | **Retain — SEO/support** | Keep because individual/family and group medical have materially different audiences and information needs. |
-| 21 | `/medical-insurance-kenya/group/` | Group medical page | **Retain — SEO/support** | Keep for employer/HR search intent and group scheme requirements. |
-| 22 | `/home-insurance-kenya/` | Home/domestic package product page | **Retain — primary product** | Discoverable under Personal. |
-| 23 | `/travel-insurance-kenya/` | Main travel insurance page | **Retain — primary product** | Discoverable under Personal; route to Schengen and corporate variants where relevant. |
-| 24 | `/travel-insurance-kenya/schengen/` | Schengen visa travel page | **Retain — SEO/support** | Keep for specific visa/travel search intent; update requirements when authoritative rules change. |
-| 25 | `/travel-insurance-kenya/corporate/` | Corporate travel page | **Retain — SEO/support** | Keep under Business & Corporate/Employee Benefits; distinct employer use case. |
-| 26 | `/business-property-insurance/` | Business property hub | **Retain — product hub** | Keep under Business & Corporate as a meaningful property cluster; avoid repeating the whole Business Insurance page. |
-| 27 | `/business-property-insurance/fire/` | Fire and allied perils page | **Retain — SEO/support** | Distinct cover/search intent; link to property hub. |
-| 28 | `/business-property-insurance/burglary/` | Burglary page | **Retain — SEO/support** | Distinct cover/search intent; retain restored renewal-checklist topic link. |
-| 29 | `/business-property-insurance/business-interruption/` | Business interruption page | **Retain — SEO/support** | Distinct and commercially important risk; keep its own explanation and related guides. |
-| 30 | `/wiba-insurance-kenya/` | WIBA product page | **Retain — primary product** | Under Business & Corporate/Employee Benefits; statutory work injury search intent. |
-| 31 | `/employers-liability-insurance-kenya/` | Employer liability page | **Retain — SEO/support** | Keep separate from WIBA because the page explains a different liability exposure; cross-link and clarify distinction. |
-| 32 | `/group-life-insurance-kenya/` | Group life product page | **Retain — SEO/support** | Place under Employee Benefits; distinguish from WIBA and group medical. |
-| 33 | `/professional-indemnity-insurance-kenya/` | Professional indemnity product page | **Retain — primary specialist product** | Place under Professional & Specialty Risks; keep dedicated search destination. |
-| 34 | `/public-liability-insurance-kenya/` | Public liability product page | **Review** | The page exists and supports comparison content. Keep as SEO/support unless product offering/positioning is intentionally withdrawn; do not put in primary navigation by default. |
-| 35 | `/cyber-insurance-kenya/` | Cyber insurance page | **Retain — SEO/support** | Under Business & Corporate/Specialty Risks. Distinct risk and growing educational need; verify product availability and wording. |
-| 36 | `/directors-officers-insurance-kenya/` | D&O product page | **Retain — SEO/support** | Under Corporate/Specialty Risks; distinct board/director audience. |
-| 37 | `/employers-liability-insurance-kenya/` | Employer liability | **Already counted at #31** | One URL only; avoid duplicate entries in navigation. |
-| 38 | `/contractors-all-risks-insurance-kenya/` | Contractors all risks page | **Retain — SEO/support** | Under Engineering & Projects; distinct contract works intent. |
-| 39 | `/contractors-plant-machinery-insurance-kenya/` | Contractors plant and machinery page | **Retain — SEO/support** | Under Engineering & Projects; distinct equipment exposure. |
-| 40 | `/engineering-insurance-kenya/` | Engineering insurance page | **Retain — product hub / review content** | Clarify whether this is a true engineering hub or a single product explanation. Keep if it meaningfully covers engineering classes beyond CAR and plant. |
-| 41 | `/marine-insurance-kenya/` | Marine insurance page | **Retain — SEO/support** | Under Business & Corporate/Marine & Transit; distinct cargo/marine intent. |
-| 42 | `/goods-in-transit-insurance-kenya/` | Goods in transit page | **Retain — SEO/support** | Separate from marine cargo where road/land transit intent and cover differ. |
-| 43 | `/personal-accident-insurance-kenya/` | Personal accident product page | **Review; keep out of main navigation** | User-facing product lineup previously prioritised Medical instead of Personal Accident. Preserve URL pending traffic/backlink review; decide whether to maintain as legacy SEO information or redirect to a genuinely relevant destination. |
-| 44 | `/insurance-guides/` | Guides index | **Retain — Resources** | Main educational library; not a top-level commercial CTA. |
-| 45 | `/insurance-guides/comprehensive-vs-third-party-motor-insurance/` | Motor comparison guide | **Retain — SEO/support** | Keep; link to motor page and calculator. |
-| 46 | `/insurance-guides/public-liability-vs-professional-indemnity/` | Liability comparison guide | **Retain — SEO/support** | Keep; supports two distinct product pages and helps clarify their differences. |
-| 47 | `/professional-indemnity-insurance-kenya/guide/` | PI guide | **Retain — SEO/support** | Keep as educational support for PI; avoid duplicating product-page copy. |
-| 48 | `/wiba-insurance-kenya/guide/` | WIBA guide | **Retain — SEO/support** | Keep as educational support; links to WIBA and related employer benefits. |
-| 49 | `/business-insurance-kenya/renewal-checklist/` | Business renewal checklist | **Retain — SEO/support** | Keep; practical lead-in to business insurance/advisory review. |
-| 50 | `/sme-insurance-kenya/checklist/` | SME checklist | **Retain / consolidate after review** | Keep if it offers a distinct checklist; otherwise merge into the business renewal/checklist resource without losing useful search intent. |
-| 51 | `/about/` | About/company information | **Retain — utility/trust** | Keep accessible from footer and navigation; strengthen evidence of experience, role and credentials. |
-| 52 | `/contact-us/` | Contact details and enquiry route | **Retain — utility/conversion** | Keep; make contact options consistent with site-wide CTAs. |
-| 53 | `/get-a-quote/` | Quote/enquiry flow | **Retain — primary conversion utility** | Keep as the dedicated enquiry destination; ensure form delivery is configured before claiming online submission works. |
-| 54 | `/privacy/` | Privacy policy | **Retain — legal utility** | Keep in footer; verify actual data collection and retention statements against implemented services. |
-| 55 | `/business-risk-assessment/` | Advisory service | **Already counted at #8** | Single route; proposed consolidation into Advisory. |
-| 56 | `/claims-assistance/` | Advisory service | **Already counted at #9** | Single route; proposed consolidation into Advisory. |
-| 57 | `/insurance-portfolio-review/` | Advisory service | **Already counted at #7** | Single route; proposed consolidation into Advisory. |
-| 58 | `/insurance-tender-support/` | Advisory service | **Already counted at #10** | Single route; proposed consolidation into Advisory. |
+| 1 | `/` | Homepage | **Primary — strengthen** | Conversion-led hero, clear proposition, quote/advisor CTAs, discovery journeys, motor calculator entry, trust evidence and concise advisory introduction. |
+| 2 | `/about/` | Company information | **Utility / trust** | Retain; accessible from navigation/footer. Strengthen verifiable experience, role and credentials. |
+| 3 | `/business-insurance-kenya/` | Main business insurance hub | **Primary** | Retain as Business & Corporate destination; clarify SME and corporate pathways. |
+| 4 | `/business-insurance-kenya/renewal-checklist/` | Business renewal checklist | **SEO/support** | Retain as practical guide; link to business hub and Advisory. |
+| 5 | `/business-property-insurance/` | Business property hub | **SEO/support / product hub** | Retain under Business & Corporate; avoid duplicating the main business hub. |
+| 6 | `/business-property-insurance/fire/` | Fire and allied perils | **SEO/support** | Retain; distinct property risk/search intent. |
+| 7 | `/business-property-insurance/burglary/` | Burglary | **SEO/support** | Retain; distinct cover intent and topic-cluster link. |
+| 8 | `/business-property-insurance/business-interruption/` | Business interruption | **SEO/support** | Retain; distinct and commercially important exposure. |
+| 9 | `/business-risk-assessment/` | Advisory service | **Consolidate** | Merge substantive details into Advisory Services; assess old URL before redirect. |
+| 10 | `/claims-assistance/` | Advisory service | **Consolidate / review** | Merge service proposition into Advisory; retain deeper supporting content if search data warrants it. |
+| 11 | `/contact-us/` | Contact and enquiry details | **Utility / conversion** | Retain; consistent contact actions. |
+| 12 | `/contractors-all-risks-insurance-kenya/` | Contractors all risks | **SEO/support** | Retain under Engineering & Projects; distinct contract works intent. |
+| 13 | `/contractors-plant-machinery-insurance-kenya/` | Contractors plant and machinery | **SEO/support** | Retain; distinct equipment exposure. |
+| 14 | `/cyber-insurance-kenya/` | Cyber insurance | **SEO/support** | Retain under Business & Corporate/Specialty Risks; verify availability and wording. |
+| 15 | `/directors-officers-insurance-kenya/` | D&O insurance | **SEO/support** | Retain under Corporate/Specialty Risks; distinct board/director audience. |
+| 16 | `/employers-liability-insurance-kenya/` | Employer liability | **SEO/support** | Retain separately from WIBA; clarify distinction. |
+| 17 | `/engineering-insurance-kenya/` | Engineering insurance | **Review** | Retain if it is a meaningful engineering-class hub; clarify scope relative to CAR and plant pages. |
+| 18 | `/financial-products/` | Non-insurance financial products hub | **Primary** | Retain as separate Financial Planning area; do not mix with insurance. |
+| 19 | `/get-a-quote/` | Quote/enquiry flow | **Primary conversion utility** | Retain; verify delivery integration before claiming online submission works. |
+| 20 | `/goods-in-transit-insurance-kenya/` | Goods in transit | **SEO/support** | Retain separately from marine cargo where land-transit intent/cover differ. |
+| 21 | `/group-life-insurance-kenya/` | Group life | **SEO/support** | Retain under Employee Benefits; distinguish from WIBA and group medical. |
+| 22 | `/home-insurance-kenya/` | Home/domestic package | **Primary product** | Retain under Personal. |
+| 23 | `/insurance-advisory-services/` | Advisory services overview | **Primary within Advisory — expand** | One substantial page with detailed expandable service sections, deliverables, process, required information and service-specific enquiry actions. |
+| 24 | `/insurance-guides/` | Guides index | **Resources** | Retain as educational library; not a primary commercial CTA. |
+| 25 | `/insurance-guides/comprehensive-vs-third-party-motor-insurance/` | Motor comparison guide | **SEO/support** | Retain; link to motor page and calculator. |
+| 26 | `/insurance-guides/public-liability-vs-professional-indemnity/` | Liability comparison guide | **SEO/support** | Retain; supports two distinct product intents. |
+| 27 | `/insurance-portfolio-review/` | Advisory service | **Consolidate** | Merge unique content into Advisory Services; review backlinks/search before redirect. |
+| 28 | `/insurance-solutions/` | Broad solutions/audience directory | **Review / reposition** | Avoid second generic directory; reposition as concise audience selector or remove from main nav after SEO/link review. |
+| 29 | `/insurance-tender-support/` | Advisory service | **Consolidate** | Merge into Advisory with tender-support process and enquiry action. |
+| 30 | `/marine-insurance-kenya/` | Marine insurance | **SEO/support** | Retain under Business & Corporate/Marine & Transit. |
+| 31 | `/medical-insurance-kenya/` | Medical insurance hub | **Primary product** | Retain; route to individual/family and group medical. |
+| 32 | `/medical-insurance-kenya/group/` | Group medical | **SEO/support** | Retain for employer/HR intent and scheme information. |
+| 33 | `/medical-insurance-kenya/individual-family/` | Individual/family medical | **SEO/support** | Retain; different buyer and information needs from group medical. |
+| 34 | `/money-market-funds-kenya/` | MMF information | **SEO/support** | Retain under Financial Planning; verify provider/authority disclosures. |
+| 35 | `/motor-insurance-kenya/` | Main motor insurance | **Primary product** | Retain; prominent route to calculator and quote journey. |
+| 36 | `/motor-insurance-kenya/private-car/` | Private car motor | **SEO/support** | Retain for private-car intent; link to calculator and main Motor page. |
+| 37 | `/motor-insurance-kenya/commercial-fleet/` | Commercial fleet | **SEO/support** | Retain for fleet buyer intent; direct to advisor/fleet enquiry. |
+| 38 | `/motor-insurance-kenya/psv/` | PSV/taxi motor | **SEO/support** | Retain for distinct vehicle-use intent; not top-level navigation. |
+| 39 | `/pension-and-retirement-planning-kenya/` | Pensions and annuities | **SEO/support** | Retain under Financial Planning; verify provider/authority arrangements. |
+| 40 | `/personal-accident-insurance-kenya/` | Personal accident product | **Review** | Keep out of primary navigation. Preserve URL pending traffic/backlink review; then retain as legacy SEO content or redirect only to a relevant destination. |
+| 41 | `/personal-insurance/` | Personal insurance hub | **Primary** | Retain as Personal discovery page for Motor, Medical, Home and Travel. |
+| 42 | `/privacy/` | Privacy policy | **Utility / legal** | Retain in footer; verify against actual data collection and retention. |
+| 43 | `/professional-indemnity-insurance-kenya/` | Professional indemnity | **Primary specialist product** | Retain under Professional & Specialty Risks; dedicated search destination. |
+| 44 | `/professional-indemnity-insurance-kenya/guide/` | PI guide | **SEO/support** | Retain; avoid repeating product page verbatim. |
+| 45 | `/public-liability-insurance-kenya/` | Public liability | **Review / SEO-support** | Keep out of primary navigation by default. Retain if offering and search value support it. |
+| 46 | `/savings-and-education-plans-kenya/` | Savings and education plans | **SEO/support** | Retain under Financial Planning; confirm provider/intermediary role. |
+| 47 | `/sme-insurance-kenya/` | SME insurance page | **Consolidate / review** | Move unique small-business examples/package information into Business hub or substantial SME section. Keep separate only if evidence and unique content justify it. |
+| 48 | `/sme-insurance-kenya/checklist/` | SME checklist | **SEO/support / review** | Retain if distinct; otherwise merge into stronger business checklist without losing useful intent. |
+| 49 | `/travel-insurance-kenya/` | Main travel insurance | **Primary product** | Retain under Personal; link to Schengen and corporate variants. |
+| 50 | `/travel-insurance-kenya/corporate/` | Corporate travel | **SEO/support** | Retain under Business & Corporate/Employee Benefits. |
+| 51 | `/travel-insurance-kenya/schengen/` | Schengen travel | **SEO/support** | Retain for specific visa/travel intent; keep requirements current. |
+| 52 | `/wiba-insurance-kenya/` | WIBA product | **Primary product** | Retain under Business & Corporate/Employee Benefits. |
+| 53 | `/wiba-insurance-kenya/guide/` | WIBA guide | **SEO/support** | Retain as educational support; avoid duplicating product page. |
 
-**Inventory reconciliation note:** the generated tree at the time of review contains 53 HTML pages, while the table above initially exposes duplicate references for advisory URLs and includes an extra privacy/utility route. The exact machine-generated inventory is listed below and is the source of truth for route count. The numbered table is a working decision register, not a claim that all rows are unique.
+## Separate functional asset — not included in the 53-page count
 
-## Exact generated page inventory (source of truth)
+- `/motor-insurance-calculator/` is generated from `public/motor-insurance-calculator/index.html`, outside the 53 HTML routes. Treat it as a key conversion tool linked from the homepage, Motor hub and relevant quote journeys.
+- `/blog/admin/` is a CMS utility, not a customer-facing page.
 
-The current generated tree contains these 53 HTML routes:
+## Key findings and cautions
 
-1. `/about/`
-2. `/business-insurance-kenya/`
-3. `/business-insurance-kenya/renewal-checklist/`
-4. `/business-property-insurance/burglary/`
-5. `/business-property-insurance/business-interruption/`
-6. `/business-property-insurance/fire/`
-7. `/business-property-insurance/`
-8. `/business-risk-assessment/`
-9. `/claims-assistance/`
-10. `/contact-us/`
-11. `/contractors-all-risks-insurance-kenya/`
-12. `/contractors-plant-machinery-insurance-kenya/`
-13. `/cyber-insurance-kenya/`
-14. `/directors-officers-insurance-kenya/`
-15. `/employers-liability-insurance-kenya/`
-16. `/engineering-insurance-kenya/`
-17. `/financial-products/`
-18. `/get-a-quote/`
-19. `/goods-in-transit-insurance-kenya/`
-20. `/group-life-insurance-kenya/`
-21. `/home-insurance-kenya/`
-22. `/`
-23. `/insurance-advisory-services/`
-24. `/insurance-guides/comprehensive-vs-third-party-motor-insurance/`
-25. `/insurance-guides/`
-26. `/insurance-guides/public-liability-vs-professional-indemnity/`
-27. `/insurance-portfolio-review/`
-28. `/insurance-solutions/`
-29. `/insurance-tender-support/`
-30. `/marine-insurance-kenya/`
-31. `/medical-insurance-kenya/group/`
-32. `/medical-insurance-kenya/`
-33. `/medical-insurance-kenya/individual-family/`
-34. `/money-market-funds-kenya/`
-35. `/motor-insurance-kenya/commercial-fleet/`
-36. `/motor-insurance-kenya/`
-37. `/motor-insurance-kenya/private-car/`
-38. `/motor-insurance-kenya/psv/`
-39. `/pension-and-retirement-planning-kenya/`
-40. `/personal-accident-insurance-kenya/`
-41. `/personal-insurance/`
-42. `/privacy/`
-43. `/professional-indemnity-insurance-kenya/guide/`
-44. `/professional-indemnity-insurance-kenya/`
-45. `/public-liability-insurance-kenya/`
-46. `/savings-and-education-plans-kenya/`
-47. `/sme-insurance-kenya/checklist/`
-48. `/sme-insurance-kenya/`
-49. `/travel-insurance-kenya/corporate/`
-50. `/travel-insurance-kenya/`
-51. `/travel-insurance-kenya/schengen/`
-52. `/wiba-insurance-kenya/guide/`
-53. `/wiba-insurance-kenya/`
+### 1. Advisory services — strongest consolidation case
 
-The standalone motor calculator is generated from `public/motor-insurance-calculator/index.html`, not included in the 53 HTML page routes above. The CMS admin is a non-public utility and is not part of the customer page architecture.
+The business page currently links to four separate service destinations: portfolio review, claims assistance, business risk assessment and tender/RFQ support. Bring these together on the Advisory Services page, but make the expanded content substantial. Each service section should explain:
+- What the service covers and the problem it helps solve.
+- What Chestnut actually does and what the client receives.
+- How the engagement works.
+- What information the client should prepare.
+- A service-specific enquiry action.
 
-## Important findings and cautions
-
-### 1. Advisory services have the clearest consolidation case
-
-The business hub currently links to four separate advisory destinations: portfolio review, claims assistance, risk assessment and tender support. The advisory page should become the single, detailed service destination with expandable sections. The current individual pages should not be redirected until their useful content has been merged and their search/backlink value checked.
+Do not redirect the four existing service URLs until their useful content is merged and traffic/backlink value has been checked.
 
 ### 2. Business and SME overlap
 
-The business hub already speaks to SMEs and lists broad property, people, liability, operations and specialist risks. The SME page repeats many of those themes but has useful small-business examples. Consolidation is plausible, but the SME page should only be retired if the business hub absorbs its unique material and search data does not justify a separate landing page.
+The Business Insurance hub already speaks to SMEs, employers, organisations and corporate businesses, and groups property, people, liability, operations and specialist exposures. The SME page repeats some themes but has small-business examples. Consolidate only if those examples and useful FAQs are preserved and search data does not justify a separate landing page.
 
-### 3. Keep distinct product intent
+### 3. Preserve distinct product intent
 
-Motor private-car, commercial fleet and PSV; individual/family and group medical; Schengen and corporate travel; WIBA and employer liability; marine and goods-in-transit; and professional indemnity and public liability answer materially different questions. These pages can be visually grouped without being collapsed into one thin generic page.
+Do not flatten these into thin generic pages: private car/commercial fleet/PSV; individual/family and group medical; Schengen and corporate travel; WIBA and employer liability; marine and goods in transit; professional indemnity and public liability; fire, burglary and business interruption. Group them in navigation while keeping individual URLs.
 
-### 4. The business-property cluster is useful
+### 4. Unbuilt industry destinations
 
-Fire, burglary and business interruption have distinct exposures and search intent. Keep their supporting pages and link them clearly to the property hub. Avoid presenting every subpage as a top-level navigation item.
+The Business Insurance page links to `/insurance-by-industry/`, `/insurance-for-hotels-kenya/`, `/insurance-for-contractors-kenya/` and `/insurance-for-schools-kenya/`, but these routes are not in the current 53-route generated tree. The SEO cluster map also references industry destinations. Build them only where unique content is justified, or replace/remove the links. Do not leave links pointing to unbuilt destinations.
 
-### 5. Industry pages are not in the current 53-page generated inventory
+### 5. Legacy redirects
 
-The business page links to `/insurance-by-industry/`, `/insurance-for-hotels-kenya/`, `/insurance-for-contractors-kenya/` and `/insurance-for-schools-kenya/`, but those routes are not in the current generated tree inventory. The SEO cluster map also references them. This is a broken architecture promise that needs a separate decision: build the industry hub/pages where there is genuinely unique content, or remove/replace those links. Do not leave links pointing to unbuilt destinations.
+`MIGRATION.md` records 49 legacy URL mappings and marks several as interim because preferred pages are not built. Reconcile it with approved consolidation. Do not redirect unrelated URLs to the homepage. Use actual search traffic and backlink evidence before changing destinations.
 
-### 6. Legacy migration file is provisional
+### 6. Product and authority checks
 
-`MIGRATION.md` records 49 legacy URLs and explicitly marks several destinations as interim because preferred pages are not built. The architecture changes must be reconciled with that migration register. Do not redirect legacy URLs to a generic homepage. Preserve the closest relevant content and verify old-page search traffic/backlinks before changing destinations.
+The source content flags insurer availability and provider/authority caveats for some products, particularly financial products. This audit does not establish Chestnut's authority or current ability to distribute every listed product. Confirm before elevating a product or making promotional claims.
 
-### 7. Some product routes need availability/authority confirmation
+### 7. Conversion integration
 
-The repository's own content includes caveats about insurer availability and, for financial products, provider/authority arrangements. The architecture audit does not validate whether Chestnut is authorised or currently able to distribute every listed product. Confirm this before elevating a product in navigation or making promotional claims.
+The Phase 4 plan notes that the form endpoint and GA4 ID are blank in central configuration. A conversion-led homepage is still appropriate, but do not claim enquiries are automatically delivered or analytics are live until configured and tested.
 
-### 8. Form and conversion readiness
+## Implementation sequence
 
-The repository's Phase 4 plan notes that the form endpoint and GA4 ID are blank in central configuration. The homepage can be designed around conversion, but the team should not claim enquiries are automatically delivered or analytics are live until those integrations are configured and tested.
+1. Approve architecture; this audit itself removes no URLs.
+2. Strengthen homepage conversion hierarchy while preserving the Google-inspired visual concept.
+3. Build one substantial Advisory Services page from the four existing service pages.
+4. Resolve Business vs SME overlap and simplify discovery/navigation.
+5. Group product pages under Personal and Business & Corporate without flattening distinct SEO landing pages.
+6. Resolve links to unbuilt industry destinations.
+7. Review Search Console, analytics and backlink evidence before redirects/removals.
+8. Update internal links, sitemap, redirect register and regression checks only after decisions are approved.
 
-## Implementation order
-
-1. **Approve architecture only.** No URLs removed yet.
-2. Strengthen homepage conversion hierarchy while preserving the existing visual concept.
-3. Build out the single Advisory Services page using the strongest content from the four service pages.
-4. Decide Business vs SME overlap and update discovery/navigation.
-5. Group product discovery under Personal and Business & Corporate without flattening distinct SEO landing pages.
-6. Resolve missing industry routes linked from the Business page.
-7. Review Search Console, analytics and backlink data before any redirect/removal.
-8. Update sitemap, internal links, redirects and regression tests only after the consolidation decisions are approved.
-
-## Explicit non-goals
+## Non-goals
 
 - No arbitrary target page count.
 - No blanket deletion of product pages.
-- No redirecting unrelated legacy URLs to the homepage.
-- No rewriting of the Google-inspired visual concept as part of this audit.
-- No changes to the live domain or unrelated infrastructure.
+- No redirects to the homepage for unrelated legacy URLs.
+- No redesign of the Google-inspired visual concept as part of this audit.
+- No changes to other sites, domains or hosting.
 - No assumption that every generated page belongs in the main navigation.
