@@ -1792,3 +1792,27 @@ a.bz-sector:hover img { transform: scale(1.04); }
 @media (max-width: 420px) {
   .home-why-panel, .home-process-panel { padding: 1.1rem; }
 }
+
+
+/* Homepage motor calculator conversion feature. */
+.home-motor-promo { overflow: hidden; background: var(--teal); color: var(--white); }
+.home-motor-promo-inner { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(230px,.65fr); gap: 2rem; align-items: center; padding-block: clamp(2.5rem,6vw,5rem); }
+.home-motor-promo-copy { max-width: 690px; }
+.home-motor-promo .eyebrow { color: var(--white); opacity: .78; font: 700 .72rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.home-motor-promo h2 { max-width: 650px; margin: 0 0 1rem; color: var(--white); font-size: clamp(2rem,4.2vw,3.35rem); line-height: 1.08; letter-spacing: -.04em; }
+.home-motor-promo-copy > p:not(.eyebrow) { max-width: 620px; margin: 0 0 1.5rem; color: var(--white); opacity: .9; font-size: 1.02rem; line-height: 1.65; }
+.home-motor-promo-cta { display: inline-flex; align-items: center; gap: 1.5rem; padding: .95rem 1.2rem; border-radius: 7px; background: var(--red); color: var(--white); font-weight: 750; text-decoration: none; }
+.home-motor-promo-cta:hover { color: var(--white); background: var(--red); }
+.home-motor-promo-cta span { font-size: 1.2rem; }
+.home-motor-promo-copy > small { display: block; margin-top: .85rem; color: var(--white); opacity: .75; font-size: .75rem; line-height: 1.45; }
+.home-motor-promo-aside { display: flex; min-height: 245px; flex-direction: column; justify-content: center; padding: 1.6rem; border: 1px solid var(--white-24); border-radius: 12px; }
+.home-motor-promo-number { color: var(--white); opacity: .65; font: 700 .75rem var(--font-mono); }
+.home-motor-promo-label { margin: 1.1rem 0 .65rem; color: var(--white); font: 700 .68rem var(--font-mono); letter-spacing: .13em; }
+.home-motor-promo-aside strong { color: var(--white); font: 750 clamp(1.8rem,3vw,2.5rem)/1.08 var(--font-display); letter-spacing: -.04em; }
+.home-motor-promo-rule { width: 52px; height: 3px; margin-top: 1.25rem; background: var(--red); }
+.home-motor-promo a:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+@media (max-width: 700px) {
+  .home-motor-promo-inner { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .home-motor-promo-aside { min-height: 0; padding: 1.25rem; }
+  .home-motor-promo-aside strong br { display: none; }
+}
