@@ -1750,3 +1750,6 @@ a.bz-sector:hover img { transform: scale(1.04); }
 @media (max-width: 800px) {
   html, body { overflow-x: clip; }
 }
+
+/* Isolate the animated insurer-logo track from document overflow calculations. */
+.partners-section { contain: paint; }
