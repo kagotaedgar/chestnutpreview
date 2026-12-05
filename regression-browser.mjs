@@ -121,12 +121,19 @@ try {
   const navLinks = mobileMenu.locator('a');
   assert.ok(await navLinks.count() >= 50, 'mobile navigation should retain the registered page links');
   for (const route of expectedMobileRoutes) {
-    const link = mobileMenu.locator('a[href$="' + route + '"]').first();
-    assert.equal(await link.count(), 1, 'mobile navigation should include ' + route);
+    const linkIndex = await mobileMenu.locator('a').evaluateAll((links, expectedRoute) => {
+      const normalize = (href) => {
+        const pathname = new URL(href, location.href).pathname;
+        return pathname.replace(/^\\/chestnutpreview(?=\\/)/, '') || '/';
+      };
+      return links.findIndex(link => normalize(link.getAttribute('href') || '') === expectedRoute);
+    }, route);
+    assert.notEqual(linkIndex, -1, 'mobile navigation should include ' + route);
+    const link = mobileMenu.locator('a').nth(linkIndex);
     await menuButton.click();
     await link.click();
     await page.waitForLoadState('domcontentloaded');
-    assert.equal(new URL(page.url()).pathname.replace('/chestnutpreview', ''), route, 'mobile menu link should route correctly');
+    assert.equal(new URL(page.url()).pathname.replace(/^\\/chestnutpreview(?=\\/)/, ''), route, 'mobile menu link should route correctly');
     assert.equal(await page.locator('#mobile-menu').isVisible(), false, 'menu should close after navigation');
     await page.goto(siteBase + '/contact-us/', { waitUntil: 'domcontentloaded' });
   }
