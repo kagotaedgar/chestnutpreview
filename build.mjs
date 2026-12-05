@@ -294,7 +294,10 @@ ${gds.length ? '<div class="product-sidebar-block-v3"><h2>Helpful guides</h2><ul
 <div class="product-sidebar-block-v3"><h2>Need help beyond this page?</h2><ul><li><a href="/insurance-portfolio-review/">Insurance portfolio review</a></li><li><a href="/claims-assistance/">Claims assistance</a></li></ul></div>
 </aside></div>
 <section class="product-endcap-v3"><div class="wrap"><div><p class="eyebrow">Next step</p><h2>Understand the cover before you commit.</h2><p>Share your requirements and Chestnut will help you identify the information needed to discuss suitable options.</p></div><a class="btn btn-primary" href="${isFin ? consultationLink() : quoteLink(p.path)}">${isFin ? 'Speak to an advisor' : 'Request a quote'}</a></div></section>
-${ctaBand()}
+<section class="section homepage-closing-cta"><div class="wrap homepage-closing-cta-inner">
+  <div class="homepage-closing-copy"><p class="eyebrow">Your next step</p><h2>Make your next insurance decision with clarity.</h2><p>Tell us what you need to protect, what you are planning or where you need guidance. We will help you explore the next steps and the options available.</p></div>
+  <div class="homepage-closing-actions"><a class="btn btn-primary" href="/get-a-quote/">Request a quote <span aria-hidden="true">→</span></a><a class="btn btn-light" href="/contact-us/">Speak to our team</a></div>
+</div></section>
 </div>`;
 
   emit(p.path, layout({
