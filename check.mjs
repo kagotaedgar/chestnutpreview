@@ -38,7 +38,7 @@ const appFile = path.join(DIST, 'app.js');
 if (fs.existsSync(cssFile) && /@import\s+url\(['"]https:\/\/fonts\.googleapis\.com/i.test(fs.readFileSync(cssFile, 'utf8'))) {
   errs.push('styles.css: external Google Fonts @import duplicates the HTML font stylesheet and delays CSS processing');
 }
-if (fs.existsSync(appFile) && !/\bdefer\b/.test(files.map(f => fs.readFileSync(f, 'utf8')).join('\n').match(/<script[^>]+src="\/app\.js"[^>]*>/)?.[0] || '')) {
+if (fs.existsSync(appFile) && !/\bdefer\b/.test(files.map(f => fs.readFileSync(f, 'utf8')).join('\n').match(/<script[^>]+src="(?:\\/|)app\.js"[^>]*>/)?.[0] || '')) {
   errs.push('app.js should be loaded with defer');
 }
 const imageAudit = { total: 0, missingDimensions: 0, missingLoading: 0, missingAltAttribute: 0, emptyAlt: 0, informativeAlt: 0 };
