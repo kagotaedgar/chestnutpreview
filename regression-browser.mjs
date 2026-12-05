@@ -124,7 +124,7 @@ try {
     const linkIndex = await mobileMenu.locator('a').evaluateAll((links, expectedRoute) => {
       const normalize = (href) => {
         const pathname = new URL(href, location.href).pathname;
-        return pathname.replace(/^\\/chestnutpreview(?=\\/)/, '') || '/';
+        return pathname.startsWith('/chestnutpreview/') ? pathname.slice('/chestnutpreview'.length) : pathname;
       };
       return links.findIndex(link => normalize(link.getAttribute('href') || '') === expectedRoute);
     }, route);
@@ -133,7 +133,7 @@ try {
     await menuButton.click();
     await link.click();
     await page.waitForLoadState('domcontentloaded');
-    assert.equal(new URL(page.url()).pathname.replace(/^\\/chestnutpreview(?=\\/)/, ''), route, 'mobile menu link should route correctly');
+    assert.equal((new URL(page.url()).pathname.startsWith('/chestnutpreview/') ? new URL(page.url()).pathname.slice('/chestnutpreview'.length) : new URL(page.url()).pathname), route, 'mobile menu link should route correctly');
     assert.equal(await page.locator('#mobile-menu').isVisible(), false, 'menu should close after navigation');
     await page.goto(siteBase + '/contact-us/', { waitUntil: 'domcontentloaded' });
   }
