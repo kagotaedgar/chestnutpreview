@@ -1,26 +1,54 @@
 /* Chestnut site script. Progressive enhancement only: the site reads fine without it. */
 (function () {
-  // Mobile menu
+  // Mobile navigation: full-width menu, Escape dismissal and focus return.
   var btn = document.querySelector('.menu-btn'), menu = document.getElementById('mobile-menu');
   if (btn && menu) {
     function setMenuOpen(open) {
+      menu.hidden = !open;
       menu.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Close' : 'Menu';
+      btn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      var label = btn.querySelector('.menu-label');
+      if (label) label.textContent = open ? 'Close' : 'Menu';
     }
     btn.addEventListener('click', function () {
-      setMenuOpen(!menu.classList.contains('open'));
+      setMenuOpen(menu.hidden || !menu.classList.contains('open'));
     });
     menu.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && menu.classList.contains('open')) {
-        setMenuOpen(false);
-        btn.focus();
-      }
+      if (e.key === 'Escape' && !menu.hidden) { setMenuOpen(false); btn.focus(); }
     });
     menu.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () { setMenuOpen(false); });
     });
   }
+
+  // Desktop dropdowns are real links in the HTML; JavaScript only controls visibility.
+  var navGroups = Array.prototype.slice.call(document.querySelectorAll('.nav-group'));
+  function closeNavGroups(except) {
+    navGroups.forEach(function (group) {
+      if (group === except) return;
+      var trigger = group.querySelector('.nav-trigger'), panel = group.querySelector('.nav-dropdown');
+      if (trigger && panel) { trigger.setAttribute('aria-expanded', 'false'); panel.hidden = true; group.classList.remove('is-open'); }
+    });
+  }
+  navGroups.forEach(function (group) {
+    var trigger = group.querySelector('.nav-trigger'), panel = group.querySelector('.nav-dropdown');
+    if (!trigger || !panel) return;
+    trigger.addEventListener('click', function () {
+      var open = trigger.getAttribute('aria-expanded') !== 'true';
+      closeNavGroups(group);
+      trigger.setAttribute('aria-expanded', String(open)); panel.hidden = !open; group.classList.toggle('is-open', open);
+    });
+    group.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeNavGroups(); trigger.focus(); }
+      if ((e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') && e.target === trigger) {
+        e.preventDefault(); trigger.click(); var first = panel.querySelector('a'); if (first) first.focus();
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.nav-group')) closeNavGroups();
+  });
 
 
   // Client-experience carousel
