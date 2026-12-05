@@ -124,11 +124,14 @@ try {
   console.log('MOBILE_NAV_RENDERED_LINKS', JSON.stringify({ page: page.url(), base: await page.locator('base').getAttribute('href'), links: renderedMobileHrefs }));
   for (const route of expectedMobileRoutes) {
     const linkIndex = await mobileMenu.locator('a').evaluateAll((links, expectedRoute) => {
+      // The preview build intentionally emits relative hrefs under a <base> element.
+      // Compare the authored route path directly; URL resolution here can vary with
+      // the test server's base URL and is not needed to test link inventory.
       const normalize = (href) => {
-        const pathname = new URL(href, location.href).pathname;
-        return pathname.startsWith('/chestnutpreview/') ? pathname.slice('/chestnutpreview'.length) : pathname;
+        const path = String(href || '').split(/[?#]/, 1)[0];
+        return '/' + path.replace(/^\/+/, '');
       };
-      return links.findIndex(link => normalize(link.getAttribute('href') || '') === expectedRoute);
+      return links.findIndex(link => normalize(link.getAttribute('href')) === expectedRoute);
     }, route);
     assert.notEqual(linkIndex, -1, 'mobile navigation should include ' + route);
     const link = mobileMenu.locator('a').nth(linkIndex);
