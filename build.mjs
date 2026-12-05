@@ -617,6 +617,57 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
   </div>
 </section>
 
+<section class="section partners-section"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Our Insurance Partners</p><h2>We Work With Kenya's Established Insurance Companies</h2><p class="lead">We are an independent insurance agency, so we are geared towards serving the interests of our clients.</p><p>We partner with established insurance companies in Kenya, including Britam, CIC Insurance, Old Mutual, and others. Through these partnerships, we compare premiums and coverage, help you identify suitable options, and support you throughout the insurance process, including claims.</p><p><strong>You get access to trustworthy insurers, competitive options, and professional guidance throughout your insurance journey.</strong></p></div>
+  <div class="partners-carousel" aria-label="Insurance partner logos">
+    <div class="partners-track">
+      <div class="partner-logo"><img src="/images/partners/apa.png" alt="APA Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/old-mutual.png" alt="Old Mutual" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/cic.png" alt="CIC Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/britam.png" alt="Britam" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/icea-lion.jpg" alt="ICEA Lion" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/first-assurance.png" alt="First Assurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/ga-insurance.png" alt="GA Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/jubilee.webp" alt="Jubilee Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/fidelity.webp" alt="Fidelity Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/aar.png" alt="AAR Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/sanlam-allianz.png" alt="Sanlam Allianz" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/apa.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/old-mutual.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/cic.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/britam.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/icea-lion.jpg" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/first-assurance.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/ga-insurance.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/jubilee.webp" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/fidelity.webp" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/aar.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/sanlam-allianz.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section home-audience-paths"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Find your starting point</p><h2>What would you like to protect?</h2><p class="lead">Start with the part of your life, work or business you want to protect. We’ll help you identify the relevant insurance solutions.</p></div>
+  <div class="home-audience-grid">
+    <a class="home-audience-card" href="/personal-insurance/">
+      <img src="/images/site/individuals.jpg" alt="Family spending time together at home" width="1200" height="675" loading="lazy" decoding="async">
+      <span class="home-audience-content"><small>01 / PERSONAL</small><strong>You and your family</strong><span>Motor, medical, home and travel insurance</span><b>Explore personal cover <i aria-hidden="true">→</i></b></span>
+    </a>
+    <a class="home-audience-card" href="/business-insurance-kenya/">
+      <img src="/images/site/business.jpg" alt="Small business owner at work" width="1200" height="675" loading="lazy" decoding="async">
+      <span class="home-audience-content"><small>02 / BUSINESS</small><strong>Your business</strong><span>Property, employees, liability, stock and operations</span><b>Explore business cover <i aria-hidden="true">→</i></b></span>
+    </a>
+    <a class="home-audience-card" href="/professional-indemnity-insurance-kenya/">
+      <img src="/images/site/individuals.jpg" alt="Professional working with a client" width="1200" height="675" loading="lazy" decoding="async">
+      <span class="home-audience-content"><small>03 / PROFESSIONAL</small><strong>Your profession</strong><span>Professional indemnity, cyber and management liability</span><b>Explore professional cover <i aria-hidden="true">→</i></b></span>
+    </a>
+    <a class="home-audience-card" href="/projects-and-engineering-insurance/">
+      <img src="/images/site/construction.jpg" alt="Construction and engineering project" width="1200" height="675" loading="lazy" decoding="async">
+      <span class="home-audience-content"><small>04 / PROJECTS</small><strong>Your project or property</strong><span>Construction, engineering, plant and property risks</span><b>Explore project cover <i aria-hidden="true">→</i></b></span>
+    </a>
+  </div>
+</div></section>
 <section class="section popular-covers-section chestnut-solutions"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Our insurance solutions</p><h2>Insurance for the way you live and work in Kenya</h2><p class="lead">Compare cover from Kenyan insurers with an advisor who explains the terms and stays with you at claim time.</p></div>
   <div class="solution-featured">
@@ -651,35 +702,7 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
   <p style="margin-top:1.25rem"><a class="btn btn-ghost" href="/financial-products/">Explore financial planning</a></p>
 </div></section>
 
-<section class="section partners-section"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">Our Insurance Partners</p><h2>We Work With Kenya's Established Insurance Companies</h2><p class="lead">We are an independent insurance agency, so we are geared towards serving the interests of our clients.</p><p>We partner with established insurance companies in Kenya, including Britam, CIC Insurance, Old Mutual, and others. Through these partnerships, we compare premiums and coverage, help you identify suitable options, and support you throughout the insurance process, including claims.</p><p><strong>You get access to trustworthy insurers, competitive options, and professional guidance throughout your insurance journey.</strong></p></div>
-  <div class="partners-carousel" aria-label="Insurance partner logos">
-    <div class="partners-track">
-      <div class="partner-logo"><img src="/images/partners/apa.png" alt="APA Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo"><img src="/images/partners/old-mutual.png" alt="Old Mutual" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo"><img src="/images/partners/cic.png" alt="CIC Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo"><img src="/images/partners/britam.png" alt="Britam" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo"><img src="/images/partners/icea-lion.jpg" alt="ICEA Lion" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo"><img src="/images/partners/first-assurance.png" alt="First Assurance" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo"><img src="/images/partners/ga-insurance.png" alt="GA Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo"><img src="/images/partners/jubilee.webp" alt="Jubilee Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo"><img src="/images/partners/fidelity.webp" alt="Fidelity Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo"><img src="/images/partners/aar.png" alt="AAR Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo"><img src="/images/partners/sanlam-allianz.png" alt="Sanlam Allianz" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/apa.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/old-mutual.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/cic.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/britam.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/icea-lion.jpg" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/first-assurance.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/ga-insurance.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/jubilee.webp" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/fidelity.webp" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/aar.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
-      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/sanlam-allianz.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
-    </div>
-  </div>
-</div></section>
+
 
 
 
